@@ -1,0 +1,4 @@
+All eight columns of the triangle operator agree in units J/2.
+72 spins, 48 faces, 8 flips. All three crystals cancel at magnetization 7/9.
+Changing one amplitude sign breaks cancellation on exactly two faces.
+15 ring configurations give the upper comparison (3 - sqrt(5))/2.

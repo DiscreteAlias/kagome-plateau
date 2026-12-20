@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+    viewBox="0 0 1000 316" width="1000" height="316" role="img"
+    aria-labelledby="title desc">
+  <title id="title">The close-packed kagome magnon crystal</title>
+  <desc id="desc">The highlighted hexagons occupy one color of the triangular lattice of centers. On a chosen hexagon, a single flip has alternating signs. The two contributions on a triangle cancel.</desc>
+  <defs>
+    <!-- Unit hexagon radius 48. Lattice steps are (96,0) and (48,48 sqrt(3)). -->
+    <polygon id="ring" points="48,0 24,-41.5692 -24,-41.5692 -48,0 -24,41.5692 24,41.5692"/>
+    <g id="sites">
+      <circle r="4" cx="48"/><circle r="4" cx="24" cy="-41.5692"/>
+      <circle r="4" cx="-24" cy="-41.5692"/><circle r="4" cx="-48"/>
+      <circle r="4" cx="-24" cy="41.5692"/><circle r="4" cx="24" cy="41.5692"/>
+    </g>
+    <g id="plain">
+      <use xlink:href="#ring" stroke="#92a6b1" stroke-width="1.6" fill="none"/>
+      <use xlink:href="#sites" fill="#687f8a"/>
+    </g>
+    <g id="active">
+      <use xlink:href="#ring" fill="#d2eee9" stroke="#00685e" stroke-width="3.5"/>
+      <use xlink:href="#sites" fill="#00685e" stroke="#00685e" stroke-width="3"/>
+    </g>
+    <pattern id="plane" x="123" y="88" width="288" height="166.2769" patternUnits="userSpaceOnUse">
+      <use xlink:href="#plain" x="0"/><use xlink:href="#plain" x="96"/>
+      <use xlink:href="#plain" x="192"/><use xlink:href="#plain" x="288"/>
+      <use xlink:href="#plain" x="48" y="83.1384"/>
+      <use xlink:href="#plain" x="144" y="83.1384"/>
+      <use xlink:href="#plain" x="240" y="83.1384"/>
+      <use xlink:href="#plain" x="0" y="166.2769"/>
+      <use xlink:href="#plain" x="96" y="166.2769"/>
+      <use xlink:href="#plain" x="192" y="166.2769"/>
+      <use xlink:href="#plain" x="288" y="166.2769"/>
+      <use xlink:href="#active" x="0"/><use xlink:href="#active" x="288"/>
+      <use xlink:href="#active" x="144" y="83.1384"/>
+      <use xlink:href="#active" x="0" y="166.2769"/>
+      <use xlink:href="#active" x="288" y="166.2769"/>
+    </pattern>
+    <g id="plus">
+      <circle fill="#00685e" r="14"/>
+      <path d="M-7 0H7M0 -7V7" stroke="white" stroke-width="2.8"/>
+    </g>
+    <g id="minus">
+      <circle fill="#b94418" r="14"/>
+      <path d="M-7 0H7" stroke="white" stroke-width="2.8"/>
+    </g>
+  </defs>
+  <rect width="1000" height="316" fill="#f7fafb" rx="10"/>
+  <path d="M534 18V298" stroke="#bed0d5"/>
+  <g fill="#142e40" font-family="DejaVu Sans, sans-serif">
+    <text x="23" y="33" font-size="19" font-weight="bold">One occupied hexagon in three</text>
+    <rect x="23" y="50" width="487" height="244" rx="8" fill="url(#plane)"/>
+    <text x="560" y="33" font-size="19" font-weight="bold">One flip shared by six sites</text>
+    <g transform="translate(670 192)">
+      <path d="M-36 -62.3538 L0 -124.7077 L36 -62.3538Z"
+         fill="#e2e9ef" stroke="#647b8a" stroke-width="2.2"/>
+      <circle cy="-124.7077" r="6" fill="#647b8a"/>
+      <use xlink:href="#ring" transform="scale(1.5)"
+         fill="#d2eee9" stroke="#00685e" stroke-width="2"/>
+      <use xlink:href="#plus" x="72"/>
+      <use xlink:href="#minus" x="36" y="-62.3538"/>
+      <use xlink:href="#plus" x="-36" y="-62.3538"/>
+      <use xlink:href="#minus" x="-72"/>
+      <use xlink:href="#plus" x="-36" y="62.3538"/>
+      <use xlink:href="#minus" x="36" y="62.3538"/>
+    </g>
+    <path d="M689 92 H770" stroke="#536b7d" stroke-width="1.4"/>
+    <g font-size="16">
+      <text x="782" y="84">Two amplitudes</text>
+      <text x="782" y="106">cancel here.</text>
+      <text x="782" y="185">The signs alternate</text>
+      <text x="782" y="207">around each ring.</text>
+    </g>
+  </g>
+</svg>
