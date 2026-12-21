@@ -1,0 +1,38 @@
+Independent period ledger
+Primitive lines through radius M across all lattices = 3,144,696
+Distinct Hermite labels = 13,247. Values of r: 28,651 before and 20,426 after r <= s+t.
+  lattices           13,247
+  s>=5               12,161
+  outside               814
+  preliminary        15,653
+  area              110,059
+  two lines           5,474
+  mean                   70
+  components              7
+  strict                  0
+Rejections after the mean test: {'charge': 47, 'components': 16, 'strict': 7}
+Reference matched as a multiset: 70 rows, 14 columns.
+Hand argument
+  14 length rows, 16 integer budgets, two ties with ell=d=2.
+  Every column of the 14-row table in the LaTeX source agrees.
+  Endpoint and slope inequalities for all large-size branches passed.
+  Balls of radius three meet all 24 and 27 cosets in the tied cases.
+  2,596 reduced basis charts through q=127. 16 use the short table.
+Direct placements
+  All residual cases: 203,934 rooted placements. Tree 200,520, walk 3,414, left 0.
+  Last seven cases: 53,096 rooted placements. Tree 52,844, walk 252, left 0.
+  All three regenerated CSVs match the distributed records.
+Triangle algebra without the period argument
+  N=63, (7, 21, 1, 4), 2 lattices, 794 candidates in degree 8 -> 0.
+  N=72, (8, 24, 1, 4), 3 lattices, 2,251 candidates in degree 9 -> 0.
+  N=81, (9, 27, 1, 22), 6 lattices, 13,738 candidates in degree 10 -> 0.
+  N=81, (9, 9, 3, 3), 1 lattices, 25,258 candidates in degree 10 -> 0.
+All 12 small lattices covered. All three crystal controls retained per shape.
+Comparison against the archived verifier
+  Reference verifier: No survivors
+  Exactly 12,161 eligible labels and length pairs agree between constructions.
+  All 3,144,696 period entries agree with the archived verifier, including multiplicity.
+  2,195,982 entries share (length, axial flag) with another line on the same lattice.
+  At the mean test, reversing the equality rule would falsely reject 57 pending cases.
+  Full deficits before and after strictness: q=9, 3 -> 6 once. q=12, 5 -> 8 six times.
+All selected finite checks passed. The general argument needs mathematical review.

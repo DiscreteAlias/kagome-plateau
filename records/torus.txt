@@ -1,0 +1,32 @@
+k=q+1, 7<=q<=24
+  lattices 458
+  eligible 296
+  r tried 6053
+  r after length 3296
+  after area 9439
+  after caps 4
+  diameter 4
+  no remaining cases
+k=q+0, 10<=q<=45
+  lattices 1617
+  eligible 1293
+  r tried 42101
+  r after length 19242
+  after area 95556
+  after caps 211
+  hexagons 141
+  pair 70
+  short n 1
+  no remaining cases
+Eligible HNF labels via shortest charts 1293
+Ledger rows via determinant coordinates and BFS 211
+Tiling and pair counts 141 70
+Every column agrees with the first calculation.
+Seven-cell tile gives 6 internal and 18 boundary triangles.
+All 12 possible adjacent additions increase the total projected width.
+N  HNF count  q candidates  after pruning  rank  nullity  q+1 upper
+63 2 5019 264 261 3 0
+72 3 15748 396 393 3 0
+81 6 71401 912 909 3 0
+81 1 99766 886 883 3 0
+All 12 lattices covered. Use exclusive words for the matching lower bound.

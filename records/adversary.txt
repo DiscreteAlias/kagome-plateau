@@ -1,5 +1,0 @@
-inverse filter: all 1 <= m <= l <= 128, max inverse expectation below 0.8039325
-illegal choice B=A: filter fails for the exact crystal at q=27
-R=2, side=114, k=4333, q=4332, F_8R count=0, sum flat-window D=-114, min at (32, 87) = -1.71084
-R=3, side=147, k=7204, q=7203, F_8R count=0, sum flat-window D=-222, min at (41, 114) = -2.48184
-R=4, side=177, k=10444, q=10443, F_8R count=0, sum flat-window D=-366, min at (85, 136) = -3.38817

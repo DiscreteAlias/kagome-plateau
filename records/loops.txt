@@ -1,0 +1,18 @@
+N 27 code (3, 1, 0, 0) cycles [(6, 18)]
+k 3 configurations 6 rank 6
+N 36 code (1, 12, 4, -1) cycles [(6, 16)]
+k 4 configurations 4 rank 4
+N 36 code (2, 3, 1, -1) cycles [(6, 12)]
+k 4 configurations 3 rank 3
+N 72 code (2, 6, 1, -1) cycles [(6, 24), (8, 36), (10, 120), (12, 196), (14, 600), (16, 2064), (18, 5768)]
+k 8 configurations 3 rank 3
+k 7 configurations 120 rank 84
+k 6 configurations 5894 rank 954
+N 63 code (1, 21, 1, 17) cycles [(6, 21), (10, 126), (12, 420), (14, 882), (16, 2583), (18, 5985)]
+k 7 configurations 3 rank 3
+k 6 configurations 21 rank 21
+k 5 configurations 1029 rank 294
+N 72 code (1, 24, 1, 20) cycles [(6, 24), (10, 120), (12, 340), (14, 888), (16, 2922), (18, 7160)]
+k 8 configurations 3 rank 3
+k 7 configurations 24 rank 24
+k 6 configurations 860 rank 188

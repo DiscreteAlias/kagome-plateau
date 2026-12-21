@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.95in,bottom=.92in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{006760}
+\definecolor{rust}{HTML}{9A4125}
+\definecolor{slate}{HTML}{445D70}
+\definecolor{pale}{HTML}{EDF6F5}
+\hypersetup{pdftitle={A guide to the bulk kagome plateau argument},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}KAGOME\enspace 7/9}
+\fancyhead[R]{\sffamily\small\color{slate}Bulk proof\quad / \quad 21 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Proof guide\quad / \quad AI-assisted working draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[3]{\clearpage\phantomsection\label{sec:#1}\pdfbookmark[0]{#1. #3}{b:#1}
+{\small\sffamily\bfseries\color{sea}#1\quad / \quad #2\par}\vspace{2pt}
+{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\boxout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sw}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\!:\!#1}}
+\newcommand{\ms}{\emph{the submission}}
+\begin{document}
+
+\newcommand{\E}{\mathcal E}
+\newcommand{\Q}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\up}{\mathrm{up}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vol}{\mathop{\rm vol}}
+\pdfbookmark[0]{The six missing units}{first}
+{\sffamily\small\bfseries\color{sea}THE KAGOME PLATEAU\hfill A PROPOSED SHORTER ARGUMENT\par}
+\vspace{8pt}
+{\fontsize{24}{26}\selectfont\bfseries\color{ink}What does one extra spin flip cost?\par}
+\smallskip
+{\large\color{slate}A reader's guide and a new derivation for the two-dimensional limit\par}
+
+Start with 72 spins. A crystal has eight down spins spread over eight separate hexagons on a compatible sample. Each down spin reduces the total longitudinal spin by one, from 36 to 28. That gives $28/36=7/9$ of saturation. Can a ninth flip become arbitrarily cheap if we repeat this question on ever larger lattices?
+
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.59cm]
+\foreach \y/\n/\cap in {1/8/{8 flips},0/9/{9 flips}}{
+\node[anchor=east,font=\sffamily\small] at (-.24,\y){\cap};
+\foreach \i in {0,...,7}{
+\foreach \j in {0,...,5}{\fill[sea!85] (\i*1.4+.188*\j,\y) circle (1.35pt);}}
+\draw[slate!45] (-.13,\y-.29) rectangle (11.02,\y+.29);
+}
+\foreach \j in {0,...,5}{\fill[rust] (11.27+.188*\j,0) circle (1.45pt);}
+\node[anchor=west,font=\sffamily\small,text=sea] at (12.57,1){48 units};
+\node[anchor=west,font=\sffamily\small,text=rust] at (12.57,0){54 units};
+\end{tikzpicture}\par
+{\small\color{slate}Each dot is a unit of counting weight. The box contains one slot per triangle.}
+\end{center}
+
+We count six units for each flip because a localized magnon visits six triangles. A lattice with $N=9q$ spins has $6q$ triangles. At $k=q+1$ there are always six excess units. The 72-spin example illustrates the count. The size condition in this proof starts far beyond 72 spins. In particular, page 4 constructs a word with an extra flip that looks crystalline in every fixed small window.
+
+\boxout{\textbf{Proposed result.} For the nearest-neighbor spin-$1/2$ model, on all color-compatible tori of sufficiently large \emph{shortest period}, there is one $c>0$ such that for all $k>q$,
+\[
+ E_k(3J)-E_{\rm pol}(3J)\ \ge\ cJ(k-q).
+\]
+Here $E_k$ is the minimum energy with $k$ flips, $E_{\rm pol}$ is the all-up energy and $J>0$ is the exchange. The bound would imply a bulk plateau of positive width.}
+
+\sub{Three ways the excess might hide}
+A measurement could reveal a pattern forbidden on a patch. Two crystal colors could both fit a neighborhood. Or a region might have no consistent color at all. We control the first by the patch energy, the second by amplitudes and the third by counting uncovered triangles. The key is to retain the probability of a failure even when that probability is extremely small.
+\sub{How to check the proof without reading it in order}
+\begin{tabular}{@{}p{.16\linewidth}p{.78\linewidth}@{}}
+\textbf{Page 9}&Start with the last three inequalities. Check how each error is paid for.\\[3pt]
+\textbf{Pages 2--3}&Check why a zero-energy patch gives disjoint paths, even at its edge.\\[3pt]
+\textbf{Pages 4--6}&Check the use of quantum amplitudes and the sum over length scales.\\[3pt]
+\textbf{Pages 7--8}&Check a single measurement outcome. One radius works for every center.\\[3pt]
+\textbf{Page 10}&Try to make the estimates fail. See which steps the code can settle.
+\end{tabular}
+
+{\small\color{slate}This stand-alone argument shares the disk algebra and physical setup of the 36-page manuscript. The weighted triangle estimate and the common radius are new proposals for review. The all-size claim, thin cylinders and the gap at fixed magnetization require the separate arguments in the original manuscript.}
+
+\topic{1}{THE PHYSICAL INPUT}{Which local measurements cost energy?}
+Take the triangular lattice of hexagon centers with steps $\pm e_1,\pm e_2,\pm(e_1-e_2)$. The quotient $T$ by two independent periods has $M=3q$ centers. The coordinate vectors here are $e_1,e_2$. The periods preserve the color $x_1-x_2\bmod 3$. A spin is an edge, so there are $N=3M=9q$ spins. The two triangular faces anchored at $y$ are
+\[
+ U_y=(y,y+e_1,y+e_2),\qquad V_y=(y+e_1+e_2,y+e_1,y+e_2).
+\]
+Every spin belongs to one up face $U_y$. Use $y$ as its anchor. Spins sharing a face are neighbors. Let $n_i=\tfrac12-S_i^z$, $\hat k=\sum_i n_i$, and $H(h)=J\sum_{\langle i,j\rangle}\boldsymbol S_i\cdot\boldsymbol S_j-h\sum_i S_i^z$ with $J>0$. Relative to polarization at $h=3J$,
+\[
+ K=\frac{H(3J)-E_{\rm pol}(3J)}{J}=\sum_f K_f,\quad
+ K_f=\tfrac12 Q_f^\dagger Q_f+\sum_{\{i,j\}\subset f} n_i n_j,\quad Q_f=\sum_{i\in f}S_i^+ .
+\]
+Each spin has four neighbors and two incident faces. The net diagonal cost is $3-2=1$ per flip, hopping has coefficient $1/2$, and each occupied pair in a face costs one. These facts give the identity and positivity. The one-flip block of $K_f$ has quadratic form $\tfrac12|a_0+a_1+a_2|^2$.
+
+\lead{A zero at close packing.} On the six edges incident to each center of one color, place one flip with alternating amplitudes $\pm1/\sqrt6$ in cyclic order. Keep all other spins up. These stars are disjoint. Each face sees two opposite signs at its chosen corner and no occupied pair. The resulting product has energy zero at $k=q$. Omitting any stars gives the same at lower $k$.
+
+\sub{A finite patch, fixed before choosing the state}
+Let $B_v(x)$ be the graph ball in $T$, $V(v)=|B_v(x)|$. Use
+\[
+ \tau=2^{20},\qquad R=\tau^5,\qquad s\ge100R,
+\]
+where $s$ is the length of the shortest nonzero period. Here $V(v)=1+3v(v+1)$ for $v\le2R$ by counting the $6j$ sites in shell $j$. At all radii $V(v)\le(2v+1)^2$ by projection from the plane.
+
+At each $x$ use the disk formed by the square $x+[-3R,3R]^2$, triangulated as above. Its vertices embed since their differences have length at most $12R$. Include all sides of its faces, even on the rim. Let $K_x$ sum the face terms on this patch. Every patch is a translate of a single finite matrix with smallest strictly positive eigenvalue $g>0$. Write $L$ for its number of faces and $\Gamma=\max(1,L/g)$.
+
+\lead{A word} is a measured set of down spins. Let $\mathbb P,\mathbb E$ refer to this measurement. For a normalized pure state let $\E=\langle K\rangle$. Write $I_x=1$ when the patch word has zero coefficient in \emph{every} vector in $\ker K_x$, and zero otherwise. The projector onto these words is bounded by $K_x/g$, since their span is orthogonal to that kernel. Every face occurs in at most $L$ patches. Thus
+\[
+ \boxed{\EE I\le\Gamma\E,\qquad I=\sum_x I_x.}\tag{P}
+\]
+Only positivity at this one fixed size is needed. The unknown value of $g$ makes the resulting bound unsuitable as a numerical prediction.
+
+\topic{2}{DISK ALGEBRA}{Why an allowed word can be routed}
+\lead{Claim.} If $I_x=0$, assign each occupied edge a dual honeycomb path ending at the rim or a simple cycle through the edge. The assigned curves visit disjoint sets of triangular faces. Each contains exactly its assigned occupied edge. The path includes the rim crossings.
+
+\sub{First turn cancellation into a polynomial}
+Take a kernel vector with the required coefficient and project to the word's flip number $k$. Each $K_f$ preserves this number. Orient the edges counterclockwise around their up face in the plane. Each oriented face boundary is the sum of its three edge symbols up to overall sign. Extend the amplitudes to a symmetric $k$-linear form on edge symbols, zero on repetitions. In every slot the form kills each face boundary by $Q_f\psi=0$. Face boundaries span the cycle space of a disk, including its outer boundary. Hence the form descends under $uv\mapsto e_v-e_u$ to the zero-sum coordinate space of vertices. Here $e_v$ is the coordinate vector at vertex $v$.
+
+Its diagonal homogeneous polynomial $P$ has degree along $e_v-e_u$ at most the graph distance between $u$ and $v$. This means the degree in $t$ of $P(z+t(e_v-e_u))$ with $z$ variable. A shortest path writes this direction as a sum of signed edges. Any longer product repeats an edge.
+
+\sub{Why the cuts span}
+Use any finite connected multigraph with a nonempty set of terminals $D$, and the zero-sum space on $D$. Ignore loops. We claim degree-$k$ polynomials with these distance caps are spanned by products of $k$ forms $\sum_{u\in A\cap D}z_u$ whose cuts $\delta A$ are pairwise edge-disjoint within a product. A cut consists of edges with one endpoint in $A$.
+
+Constants and linear forms use empty products and singleton cuts. For $k\ge2$ restrict to terminal supports $S$ of size at least two in increasing size order, breaking ties arbitrarily. Subtract the lifts below at each step to kill that restriction. A nonzero restriction is $(\prod_{u\in S}z_u)B$. Indeed, each coordinate hyperplane is an earlier or trivial support. The linear factors are pairwise nonproportional for $|S|\ge3$. For two opposite coordinates use homogeneity. Each pair direction costs two degrees, so $S$ is independent and the caps for $B$ are reduced by two.
+
+Make edges incident to $S$ free. Split a walk between marks in $S$ at every visited mark, discarding returns. Each remaining segment has just its first and last edges free. The reduced cap between its endpoints is at most its paid length. Commuting derivatives add caps along a walk. Thus $B$ obeys the new distances. Zero-cost differences give invariance along the kernel of summing the merged coordinates. Contract free edges and induct on degree with the images of $S$ as terminals. Every quotient difference lifts between representatives. One terminal allows only constants.
+
+Lift cuts by preimage and multiply by the singleton factors for $S$. These cuts are disjoint. Counting crossings along paths gives the original caps. Every earlier support misses a mark, so stays zero. The last support is all of $D$, proving spanning.
+
+\lead{Return to the word.} By polarization some product pairs the occupied edges bijectively with crossing cuts. A cut uses zero or two sides of a triangle. Indeed each factor vanishes on a difference within one side of its cut. Therefore two cuts cannot visit the same face. Retain the component through each paired edge. This proves the claim.
+
+\topic{3}{THE OBSTRUCTION}{A word that fools every fixed local test}
+At site $y$ a color $\alpha$ passes if every occupied edge in $U_y$ touches $\alpha$, and if $y$ itself has that color, exactly one occupied edge is incident to $y$. The test reads only anchors within two steps. A passing color on the whole torus gives $q$ flips. If two colors pass in a region, all occupied edges anchored there join those two colors. Call the pair the edge \emph{type}.
+
+\sub{Move a string of flips}
+Fix any observation radius $D$. Take a square torus of side divisible by three and greater than $4m$ with $m>D+12$. Occupy each edge from a color-0 center in direction $e_1$. This matches every color-0 center to a color-1 center. Set $A_i=(-i,-i)$ and $B_i=A_i+e_1$. Delete $A_iB_i$ for $1\le i<m$. Insert $A_i B_{i+1}$ for $0\le i<m$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=1cm]
+\foreach \i in {1,...,4}{\draw[slate!75,dashed,thick] (2*\i,0)--(2*\i-1,.58);}
+\foreach \i in {0,...,4}{\draw[rust,line width=2pt] (2*\i,0)--(2*\i+1,.58);}
+\foreach \i in {0,5}{\draw[ink,line width=1.5pt] (2*\i,0)--(2*\i-1,.58);}
+\foreach \i in {0,...,5}{
+ \fill[sea] (2*\i,0) circle(3pt);\fill[ink] (2*\i-1,.58) circle(3pt);}
+\draw[rust] (0,0)circle(6pt) (9,.58)circle(6pt);
+\node[below=5pt] at (0,0){$A_0$};
+\node[above=5pt] at (9,.58){$B_m$};
+\node[above=5pt] at (1,.58){$B_1$};
+\node[below=5pt] at (2,0){$A_1$};
+\end{tikzpicture}\par
+{\small\color{slate}Shortened illustration. Remove the dashed bonds and occupy the orange ones.}
+\end{center}
+All inserted edges have step $-e_2$. There is one extra flip. Color 0 fails only at $A_0$ and color 1 only at $B_m$, at distance $2m-1$. Each radius-$D$ ball passes some color. A larger lattice allows unbounded separation. The dots in the diagram are hexagon centers. This is a statement about basis words. Whether the quantum state can give such words appreciable probability is the issue.
+
+\sub{Define the events before estimating their probabilities}
+Let $b_\alpha(y)$ be the distance to the nearest failure of $\alpha$, with infinity allowed. Choose $c(y)$ to maximize this distance, breaking ties in fixed order. Write $b(y)=\max b_\alpha(y)$. Define
+\begin{align*}
+ \F_u&=\{y:b(y)\le u\},\quad \F=\F_\tau,\\
+ \Sw&=\{y\notin\F:\text{some neighbor } z\notin\F\text{ has }c(z)\ne c(y)\},\\
+ \G_{\alpha\beta}(t,u)&=\{y\in\F_u:\alpha,\beta\text{ both pass on }B_{t/2}(y)\},\\
+ \G(t,u)&=\bigcup_{\alpha\beta}\G_{\alpha\beta}(t,u),\qquad \A=\G(\tau,3R).
+\end{align*}
+Write $F=|\F|$ and $Z=|\Sw|+|\A|$. On a shortest path from $y\in\F_u$ to a failure of $c(y)$ one must meet $\F$ or a switch, since otherwise $c$ stays constant and passes at the endpoint. Thus $|\F_u|\le V(u)(F+Z)$.
+
+Here $t=2^j\tau$ with integer $j\ge0$ and $u\ge t$. Every switch belongs to $\G(t,2t)$ at some such scale. A globally passing color would make $c$ constant. Otherwise the distances and their maximum are 1-Lipschitz. Choose $t$ with $t\le b(y)<2t$. The neighbor's color has distance at least $b(y)-2>t/2$ at $y$, as required.
+
+\topic{4}{QUANTUM ESTIMATE, STEP ONE}{Charge an energy term only from outside}
+Fix $y,t,u,\alpha\beta$ from the preceding events. Our target is the probability of $G=\{y\in\G_{\alpha\beta}(t,u)\}$. If it is an empty set of words, take all charges to be zero. Otherwise monitor up faces anchored in $D=B_{t/4}(y)$. These triangles share no spins.
+
+\lead{Many occupied triangles.} A word in $G$ has only empty or single-flip triangles in $D$, with every flip of type $\alpha\beta$. At least $m=V(t/8)/3$ are occupied. The up faces in $B_{t/8}(y)$ have at least this many distinct $\alpha$ corners. Each corner needs a separate flip anchored within $t/8+2\le t/4$. A failure of $\alpha$ beyond $t/2$ gives a geodesic, so $m\ge t/24$.
+
+\lead{Keep one triangle unchanged.} Group words by their exterior outside $D$ and the set of occupied up faces in $D$. Within any group meeting $G$, its unique word in $G$ uses the specified edge on every occupied face. Include this word even when its amplitude is zero. Reserve its first occupied triangle in a fixed order. Keep that flip unchanged. On the other $n\ge m-1\ge m/2$ occupied triangles allow all three one-flip choices. The resulting groups of words are disjoint.
+
+Every resulting word is still in $\{y\in\F_u\}$. The failures of $\alpha$ and $\beta$ beyond $t/2$ survive because $t/4+2<t/2$. The reserved edge witnesses failure of the third color at its anchor.
+
+\sub{The weighted sum}
+On one triangle with exterior fixed, the three amplitudes satisfy
+\[
+ |a_0|^2\le 3|a_0+a_1+a_2|^2+3(|a_1|^2+|a_2|^2).
+\]
+This is Cauchy--Schwarz applied to $a_0=(a_0+a_1+a_2)-a_1-a_2$. The first term is six times the one-flip energy. For each nonreserved occupied triangle $U_a$ and each fixed choice on the others, let $j$ count other flips differing from the specified type. Multiply this inequality by $2^{-j}/n$.
+
+Denote the resulting weight on the exterior by $W_a$, zero when no such choice exists. It is well defined. Inserting the specified flip on $U_a$ reveals the occupied set, the reserve and all other choices, hence at most one contributing group. $W_a$ is diagonal outside $U_a$ and commutes with $K_{U_a}$. Including extra local number sectors only increases the energy side by positivity.
+
+For a word with $i$ differences the left coefficient is $(n-i)2^{-i}/n$. The alternatives on the right contribute $3i2^{-(i-1)}/n$ in total, once for each differing triangle. Subtraction leaves
+\[
+                    (1-7i/n)2^{-i}.
+\]
+This is one at the specified word. Its negative part is at most $6\cdot2^{-n/7}$ since it can be negative only for $i>n/7$. Since $n\ge t/48$, this is at most $t^{-64}$ by $t/336\ge3+64\log_2 t$ at $\tau$ and every doubling. Summing the groups proves
+\[
+ \boxed{\Q(G)\le6\sum_{a\in D}\langle W_aK_{U_a}\rangle+
+                       t^{-64}\Q(y\in\F_u).}\tag{W}
+\]
+
+\smallskip
+\lead{A check on the coefficient.} With $n=8$ and one changed triangle there are seven possible unchanged triangles, giving $7/16$ on the left. Restoring the unique changed triangle gives $3/8$ on the right. Their difference $1/16$ agrees with the formula. For two changes the difference is negative, which explains the remainder.
+\topic{5}{QUANTUM ESTIMATE, STEP TWO}{Why the same energy cannot be spent repeatedly}
+Fix a triangle $U_a$, a pair $\alpha\beta$, and a basis word on the exterior of $U_a$. Complete it with the specified flip on $U_a$ \emph{once for all centers and scales}. First use $u=2t$. Call a scale active if some center $y$ yields positive $W_a$ for this exterior.
+
+\lead{What activity means.} For each such $y$ the completed word differs from its specified word in $G$ on $j$ triangles in $D$. The failure of $\alpha$ at distance in $(t/2,2t]$ from $y$ survives the changes. Its distance from $a$ lies in $(t/4,3t]$. In contrast, the specified word passes $\alpha$ everywhere in $B_{t/4}(a)\subset B_{t/2}(y)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sea!13] (0,0) rectangle (8,.5);
+\fill[rust!55] (.5,0) rectangle (6,.5);
+\draw[ink] (0,0)--(9,0);
+\foreach \a/\s in {0/0,.5/{t/4},6/{3t},8/{4t}}{\draw[ink] (\a,0)--(\a,-.09) node[below]{$\s$};}
+\draw[sea,thick] (0,.58)--(0,.69)--(8,.69)--(8,.58);
+\node[above,sea] at (4,.69){must pass in the specified word at scale $16t$};
+\node[ink] at (3.25,.25){earlier failure};
+\node[slate,anchor=west] at (9.0,.25){distance from $a$};
+\end{tikzpicture}
+\end{center}
+
+Split scales by the dyadic exponent modulo four. In each class list active scales in increasing order, starting with index zero. At index $r$ there are $r$ earlier failure witnesses in the current interior. Select one from each earlier active scale. They are mutually more than four steps apart, since for consecutive such scales $t'\ge16t$ and $t'/4-3t\ge t$. A changed triangle can affect tests only within two steps. Each earlier failure needs its own changed triangle. Thus $j\ge r$ for \emph{every} current center. The weights cost at most $2^{-r}$ apart from $1/n$. All four lists together cost at most eight, since $\sum_{r\ge0}2^{-r}=2$.
+
+\lead{Count centers.} At one scale at most $V(t/4)$ centers can charge $a$. We have $V(t/4)\le256V(t/8)$, even for wrapping balls. Cover the integer square $[-t/4,t/4]^2$ by at most $9^2$ squares of side $t/16$, each within distance $t/8$ of a corner, then project. Thus the cost including the factor six in (W) is at most $12V(t/4)/m\le9216$ times the geometric weight. The extra event $(\tau,3R)$ costs one more such unit. Over three pairs the total is at most $3(8+1)9216<2^{18}$.
+
+This pointwise exterior bound is an operator inequality. Multiply by the commuting positive $K_{U_a}$, take expectation and sum over $a$. For the remainders use $|\F_u|\le V(u)(F+Z)$. The coefficient of $\EE(F+Z)$ is at most
+\[
+ 3\tau^{-64}(6R+1)^2+3\sum_{t=2^j\tau,\ j\ge0}t^{-64}(4t+1)^2
+ \ \le\ 147\tau^{-54}+150\tau^{-62}<2^{-100}.
+\]
+With $f=\EE F$ and $z=\EE Z$, the two event covers on page 4 now give
+\[
+                    \boxed{z\le 2^{-100}(f+z)+2^{18}\E.}\tag{Q}
+\]
+
+\smallskip
+\lead{What must stay fixed.} If the exterior could change with the scale, the old failures could disappear before the next charge. Instead all possible preimages are compared to the same completion. Reconstructing that completion requires no measurement of the charged triangle. This is the step that prevents a factor proportional to the number of scales.
+\topic{6}{COUNTING ONE WORD}{Compare two ways of distributing six units}
+Freeze one measured word with $k$ occupied spins. From here to the end of page 8 there are no quantum expectations. Global choices are allowed to depend on the entire word.
+
+\lead{The global count.} Give each occupied spin anchored at $y$ to its endpoint of color $c(y)$ if possible, and otherwise to either endpoint by a fixed rule. That endpoint delivers one unit to each of its six incident faces. If $\ell$ denotes total load, put
+\[
+ d(y)=2-\ell(U_y)-\ell(V_y),\qquad d(B)=\sum_{y\in B}d(y),\qquad
+ d(T)=2M-6k=6(q-k).
+\]
+Each delivery travels at most three anchor steps. Thus $|d(y)|\le2+6V(3)<2^{10}$. If $B_4(y)$ misses $\F\cup\Sw$, the chosen color is constant there and passes there. Each face at $y$ has one corner of that color. Exactly one occupied edge uses that corner, and every possible sender uses the chosen color. Thus $d(y)=0$.
+
+\lead{The disk count.} At $x$ with $I_x=0$ fix one routing from page 3. Route six units from each occupied spin anchored in $B_{R+10\tau}(x)$. A six-cycle is the elementary hexagon around a center. It delivers one unit per visited face. Any other route delivers $3/4$ to each of eight consecutive faces, four on either side of its occupied crossing. Indeed the honeycomb is bipartite, and a simple plane cycle turns by $\pm60^\circ$ at each step with total turn $\pm360^\circ$. Six is minimal and forces the regular hexagon. Open routes have enough room since face anchors change by at most one per step and the disk rim is far away. Loads travel at most eight steps.
+
+No face receives more than one. A face receiving less is a \emph{hole}, with shortfall at least $1/4$. A full face belongs to an assigned elementary hexagon. Two full faces sharing an edge have centers of the same color. If a center is on the shared edge it covers both faces. Otherwise the two opposite corners have the same color.
+
+\begin{center}
+\begin{tikzpicture}[scale=.64]
+\foreach \x in {0,10}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[pale] (-1.73,0)--(0,1)--(1.73,0)--(0,-1)--cycle;
+ \draw[slate] (-1.73,0)--(0,1)--(1.73,0)--(0,-1)--cycle;
+ \draw[slate] (0,-1)--(0,1);
+ \foreach \a/\b in {-1.73/0,0/1,1.73/0,0/-1}{\fill[ink] (\a,\b)circle(2pt);}
+ \end{scope}}
+\fill[sea] (0,1) circle(5pt);
+\fill[sea] (8.27,0) circle(5pt);\fill[sea] (11.73,0) circle(5pt);
+\node[below,font=\small] at (0,-1.08){One common center};
+\node[below,font=\small] at (10,-1.08){Opposite centers};
+\end{tikzpicture}
+\end{center}
+
+\lead{Consequence.} For $y\in B_{R+8}(x)$ suppose there is no hole anchored in $B_{\tau+10}(y)$. All up faces anchored in $B_\tau(y)$ connect through full faces. Neighboring up faces connect through a down face with anchor at most one step away. A single covering color therefore works throughout. Each occupied side belongs to its covering route by disjointness. Each tested center of that color is the center of its covering route, with exactly one occupied edge. This gives both tests on page 4 and forces the routing at $y$. This argument uses the fullness of both orientations.
+
+\topic{7}{THE COMMON RADIUS}{Choose one shell for the entire word}
+Write $B_v=B_v(x)$ locally. Put $b_i=R/2+4\tau i$, $0\le i\le n=R/(8\tau)$, and $a_i=b_i+2\tau$ for $i<n$. Call a patch active here when $I_x=0$ and $\F$ meets $B_{R+4}$. For an active patch fix the routing once and let $H_{x,i}$ count holes anchored in $B_{b_i}$ in both orientations. Set it to zero on all other patches. Write $H_i=\sum_x H_{x,i}$.
+
+\lead{Compare in one active patch.} Put $F_x=|\F\cap B_{R/4}|$, $Z_x=|{\Sw}\cap B_{R+8}|+|\A\cap B_{R+8}|$. Every site counted by $F_x$ has a hole within $\tau+10$ by page 7. One hole accounts for at most $V(\tau+10)\le9\tau^2$ sites. Hence $H_{x,i}\ge F_x/(9\tau^2)$.
+
+The routed shortfall in $B_{a_i}$ is at least $H_{x,i}/4$. Only senders within eight steps of the radius can change the ball total when we switch to the global assignment. Both counts send six per flip. Each anchor costs at most 18 since it holds at most three flips. A nearby hole within $\tau+10$ of this anchor lies in the shell $(b_i,b_{i+1}]$, since $\tau+18<2\tau$. Without such a hole the routing agrees with a passing color. A different global assignment means two colors pass on the radius-$\tau$ ball. The nearby point of $\F$ gives $b(y)\le\tau+2R+12\le3R$ at that sender, so it belongs to $\A$. Thus
+\[
+ d(B_{a_i})\ge \frac{F_x}{72\tau^2}+\frac{H_{x,i}}8
+ -162\tau^2(H_{x,i+1}-H_{x,i})-2^{17} Z_x-2^{11}V(a_i) I_x .
+\]
+For $I_x=1$ this follows from $|d|\le2^{10}$. With no nearby $\F$, each nonzero deficit needs a switch within four steps, costing at most $2^{10}V(4)\le2^{17}$ per switch. This covers every patch.
+
+\lead{Sum first.} For each fixed $i$, every site belongs to exactly $V(a_i)$ of these balls. Put $V_0=V(R/4)$ and $V_+=V(R+8)$. Summing gives
+\[
+ V(a_i)d(T)\ge\frac{V_0 F}{72\tau^2}+\frac{H_i}8
+ -162\tau^2(H_{i+1}-H_i)-2^{17}V_+ Z-2^{11}V(a_i) I .
+\]
+
+\lead{Choose $i$ only now.} Let $B_*=2^{12}\tau^2$. Some $i<n$ has $H_{i+1}-H_i\le(H_i+F)/B_*$. For $F=0$ no patch is active. Otherwise at most $V(R+4)F$ patches are active. Hence $H_n+F\le(1+2V(R)V(R+4))F<2^{408}F$. Failure at every step would multiply $H_0+F\ge F$ by more than $(1+1/B_*)^n\ge2^{n/B_*}$, impossible since $n/B_*=2^{25}$.
+
+Now $162\tau^2/B_*<1/16$, so the hole terms cost at worst $F/16$. Absorb this using $V_0\ge9\tau^2$. Since $V_0/V(a_i)\ge1/16$ and $V_+/V(a_i)\le16$, division gives
+\[
+                 \boxed{6(q-k)\ge 2^{-52}F-2^{21}Z-2^{11}I.}\tag{D}
+\]
+
+\sub{A sign check on a five-site ring}
+For the artificial signed data $(2,2,2,2,-14)$ the total is $-6$. Sum the ball values over all centers using radius zero or one.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Radius & 0th site & 1st & 2nd & 3rd & 4th & Total\\ \midrule
+Zero everywhere & 2 & 2 & 2 & 2 & $-14$ & $-6$\\
+One everywhere & $-10$ & 6 & 6 & $-10$ & $-10$ & $-18$\\
+Best separately & 2 & 6 & 6 & 2 & $-10$ & $\mathbf{+6}$\\\bottomrule
+\end{tabular}
+\end{center}
+The last row reverses the sign. This is a counterexample to a shortcut in summation. It makes no assertion about which signed data can arise from a physical state.
+\topic{8}{CLOSING THE PROOF}{The one-flip test}
+Return to a normalized quantum state with exactly $k$ flips. The expectation $\E=\langle K\rangle$ is a total energy in units of $J$. The counts $f=\EE F$, $z=\EE Z$ and $\iota=\EE I$ are nonnegative.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Input}&\textbf{Inequality to verify}&\textbf{Page}\\ \midrule
+Forbidden patch words (P)&$\iota\le \Gamma\E$&2\\[3pt]
+Quantum ambiguity (Q)&$z\le2^{-100}(f+z)+2^{18}\E$&6\\[3pt]
+Count of six units (D)&$6(q-k)\ge 2^{-52} f-2^{21}z-2^{11}\iota$&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Move $2^{-100}z$ to the left in (Q). Using $1-2^{-100}\ge1/2$ gives $z\le 2^{-99}f+2^{19}\E$. Substitution into (D) and use of (P) yield
+\begin{align*}
+ 6(q-k)&\ge (2^{-52}-2^{-78})f-(2^{40}+2^{11}\Gamma)\E\\
+       &\ge 2^{-53}f-2^{41}\Gamma\E,\qquad \Gamma\ge1.
+\end{align*}
+\boxout{\textbf{At exactly one extra flip},
+\[
+                  2^{41}\Gamma\E\ge 6+2^{-53}f\ge6.
+\]
+The same six remains as the size grows, even if failures become arbitrarily rare. At $k=q+j$ the six becomes $6j$. No step assumes convexity of the sector energies.}
+
+\sub{Why this yields a plateau}
+Take $c=6/(2^{41}\Gamma)$ and $\mu=3-h/J$. The energy relative to a crystal at field $h$, divided by $J$, is $K-\mu(\hat k-q)$. For $0<\mu<c$ the minimum in a sector $k<q$ costs at least $\mu(q-k)$. For $k>q$ it costs at least $(c-\mu)(k-q)$. A crystal has zero relative cost. Thus every ground state has $q$ flips. The magnetization per spin is $1/2-1/9=7/18$.
+
+For the bulk take squares of side $\ell$ divisible by three and large enough. The ground energy per spin equals $e(h)=J/2-h/2-(3J-h)/9$. Opening seams changes the operator norm by $O(\ell)$ because each omitted exchange has norm $3J/4$. Tile large free boxes by open squares. At fixed $\ell$ the uncovered fraction vanishes, and discarded interactions cost $O(1/\ell)$ per spin. Apply the norm bound in both directions, then let $\ell$ grow. This gives the same limiting energy density.
+
+For any finite box ground state, its mean spin $m_V$ is bracketed by
+\[
+ \frac{e_V(h-\eta)-e_V(h)}{\eta}\le m_V\le
+ \frac{e_V(h)-e_V(h+\eta)}{\eta}
+\]
+by using it as a trial state at neighboring fields. Keep both fields inside the interval. Both bounds tend to $7/18$. The ratio to saturated magnetization is $7/9$. \hfill$\square$
+
+\topic{9}{INDEPENDENT REVIEW}{How to challenge the argument}
+\lead{Scope.} This note tackles the bulk plateau and a uniform excess cost on color-compatible tori with $s\ge100\cdot2^{100}$. The threshold and the positive constant here are chosen for the proof. They have no useful numerical precision. The separate questions of thin tori, small tori, the ground space at fixed $k=q$ and nonperiodic interfaces are outside this proof.
+
+\sub{Four checks that could change the conclusion}
+\lead{1. Follow an individual word.} On page 3 start with one allowed coefficient. After contracting marked edges, verify that each residual cut avoids every reserved edge. Polarize the lifted product and follow this particular word to its own routes. A count of dimensions alone would leave the crucial support implication open.
+
+\lead{2. Freeze exactly the right information.} On page 5 try to produce two distinct contributing groups for the same exterior of one charged triangle. If this were possible the weight could be undercounted. Including words of zero amplitude matters, since a changed word may have nonzero amplitude even when its original has none. On page 6 the exterior and its specified completion stay fixed while centers and scales vary.
+
+\lead{3. Make the errors grow.} Replacing $\Q(y\in\F_u)$ in (W) by one would leave a positive cost per anchor. An arbitrarily small such cost times $M$ can eventually exceed six. There is also another way to retain the third failure. Follow a geodesic from $y$ to a failure of $\alpha$. At distance $3t/8$, the up triangle's $\alpha$ corner needs a flip within two steps of that anchor. Its type is $\alpha\beta$. It lies outside the edited region and inside $B_{t/2}(y)$. This independently checks the role of the reserve.
+
+\lead{4. Swap the quantifiers.} Page 8 needs the same $i$ for all $x$ after fixing one word. Choosing the best radius separately at each $x$ changes the multiplicities of positive and negative terms. The original paper corrects those multiplicities explicitly. Here the global sum of holes gives a common radius. For each patch the routing is fixed while all radii are considered.
+
+\sub{What the accompanying program establishes}
+Run \code{python3 verify.py} in the companion folder. The program checks exact algebraic identities, scale bounds and examples designed to expose false shortcuts. In particular it checks the coefficients of a nonnegative combination of the three input inequalities on page 9. That implication holds for arbitrary real inputs satisfying those hypotheses. The code does not establish those hypotheses on arbitrary lattices.
+
+\sub{How this relates to the longer paper}
+This argument shares the model, disk algebra and basic counting idea of \emph{A uniform energy bound for the kagome 7/9 magnetization plateau}, §§1--4. It offers alternatives for §§5--6. The scale choices differ, so use the constants within each proof consistently. No earlier computational review covers the new arguments. A typographical or logical mistake here need not affect the original proof and conversely. The most useful review report states a page, the precise inference tested and the scope of the check.
+
+{\small\color{slate}Original review tree \texttt{1a2fffefdd0786f535f1e2b3573cdfb15b261109}. This AI-assisted draft has not been independently peer reviewed or verified in a proof assistant.}
+\end{document}

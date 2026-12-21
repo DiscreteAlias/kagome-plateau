@@ -1,0 +1,1359 @@
+% Self-contained manuscript. Compile three times with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1in,right=1in,top=.92in,bottom=.9in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,microtype,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{046C6A}
+\definecolor{amber}{HTML}{A34821}
+\definecolor{mist}{HTML}{EDF5F5}
+\definecolor{slate}{HTML}{465F70}
+
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={A uniform energy bound for the kagome 7/9 magnetization plateau},
+  pdfsubject={Spin one-half Heisenberg antiferromagnet at high field},
+  pdfauthor={},colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  bookmarksopen=true,bookmarksopenlevel=1}
+\colorlet{rust}{amber}
+\newcommand{\runtitle}{Spin one-half at high field}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}The kagome 7/9 plateau}
+\fancyhead[R]{\small\sffamily\color{sea}\runtitle}
+\fancyfoot[L]{\small\sffamily\color{slate}Research manuscript\enspace $\cdot$ \enspace20 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt plus 1pt minus .7pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{itemsep=3pt,topsep=3pt,parsep=0pt,leftmargin=1.5em}
+\raggedbottom
+\linespread{1.036}
+\newcommand{\grouphead}[3]{\clearpage\renewcommand{\runtitle}{#2}\pdfbookmark[0]{#1. #3}{group#1}}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{p:#1}\pdfbookmark[1]{#1. #2}{topic#1}%
+{\Large\sffamily\bfseries\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\loc}[1]{\hyperref[p:#1]{\S#1}}
+\newcommand{\nav}[3]{\hyperref[p:#1]{\textbf{#1}}&\hyperref[p:#1]{\textbf{#2}}&#3&\pageref{p:#1}\\[4pt]}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\par{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\aC}{\mathsf A}
+\newcommand{\bC}{\mathsf B}
+\newcommand{\cC}{\mathsf C}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\gap}{\Delta_\perp}
+\newcommand{\sgn}{\epsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cd}{\mathrm{dist}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\kh}{\widehat k}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pol}{E_{\rm pol}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\cut}{\mathcal P}
+\newcommand{\figtext}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ang}{\Lambda}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\de}{\operatorname{deg}}
+
+\begin{document}
+\thispagestyle{first}\phantomsection\label{p:1.1}\pdfbookmark[0]{1. Main result and physical consequences}{group1}
+{\sffamily\small\bfseries\color{sea}MATHEMATICAL PHYSICS\hfill RESEARCH MANUSCRIPT}\par
+\vspace{4pt}\hrule height .5pt\vspace{13pt}
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}A uniform energy bound for the kagome\\[2pt]7/9 magnetization plateau\par}
+\vspace{4pt}
+{\large\color{slate}The spin-$\tfrac12$ nearest-neighbor Heisenberg antiferromagnet\par}
+\smallskip
+\lead{Abstract}At saturation a crystal of localized magnons accommodates one reversed spin per nine sites at zero energy relative to the polarized state. We give an argument that the energy per excess flip has a positive lower bound, uniformly in the system size, the torus shape and the number of extra flips. Even a single excess flip can evade every bounded test of an individual configuration. We relate local kernel support to disjoint curves and use triangle cancellation equations to control disagreements between crystal colors. A separate finite-volume argument uses short lists of period directions. The resulting field interval persists in the two-dimensional thermodynamic limit.
+\sub{1.1\quad Model and statement}
+Let $T=\ZZ^2/\Lambda$ be the triangular lattice of hexagon centers with steps $\pm e_1,\pm e_2,\pm(e_1-e_2)$. Write $\rho(x,y)=\max(|x|,|y|,|x+y|)$ for the corresponding plane norm. The rank-two period lattice lies in $\{(x,y): x-y\equiv0\bmod 3\}$. Set
+\[
+ s=\min_{\lambda\in\Lambda\setminus\{0\}}\rho(\lambda)\ge5,\qquad
+ M=|T|=3q,\qquad N=3M=9q .
+\]
+A spin sits on each triangular edge. Two spins are neighbors if they belong to the same triangular face. For exchange $J>0$, magnetic field $h$ and flip number $\kh$ let
+\begin{equation}\label{eq:model}
+ H(h)=J\sum_{\langle i,j\rangle}\boldsymbol S_i\cdot\boldsymbol S_j-h\sum_i S_i^z,
+ \qquad n_i=\tfrac12-S_i^z,\qquad \kh=\sum_i n_i .
+\end{equation}
+Write $E_k(h)$ for the minimum energy in the sector $\kh=k$ and $\pol(h)$ for the energy of the all-up state.
+
+\callout{\textbf{Theorem 1\quad Energy above close packing.} There is an absolute $c_*>0$ such that on every torus specified above,
+\begin{equation}\label{eq:target}
+ E_k(3J)-\pol(3J)\ \ge\ c_*J(k-q),\qquad q<k\le N .
+\end{equation}
+For $0\le k\le q$ the difference on the left is zero.}
+
+\lead{Corollary 1}Throughout $(3-c_*)J<h<3J$, every finite-volume ground state is in the sector $k=q$. The bulk magnetization per spin is $7/18$, or $7/9$ of saturation.
+
+\smallskip
+{\small\color{slate}The argument is presented for independent scrutiny. The constant in \loc{2.2} establishes positivity but gives no useful numerical estimate of the width.}
+
+\topic{1.2}{How the argument fits together}
+
+The energy difference in \eqref{eq:target} must control the \emph{total} excess $k-q$. A lower bound only at positive excess density would leave open the cost of the first extra flip. Conversely, a bound only for the first flip could miss binding among several flips.
+\sub{Proof map}
+\begin{center}\small
+\begin{tabular}{@{}l p{3.6cm} p{8.7cm} r@{}}
+\toprule
+&Topic&Role in the proof&Page\\ \midrule
+\nav{1.3}{Saturation}{Derive the triangle form and take the bulk limit.}
+\nav{2.1}{Local tests}{Exhibit a word with one excess flip that passes local tests.}
+\nav{2.2}{Patch scales}{Convert the energy into a bound on forbidden words.}
+\nav{3.1}{Kernel and cuts}{Route a word when the contributing form has no period dependence. Bound its period degrees otherwise.}
+\nav{4.1}{Patch geometry}{Handle winding and show that full local coverage forces a compatible choice of crystal color.}
+\nav{5.1}{Quantum estimate}{Bound color disagreements in an arbitrary quantum state by energy and a small multiple of the number of failures.}
+\nav{6.1}{Counting flips}{Compare each routing with one assignment defined on the whole word. Control the boundary of every counting ball.}
+\nav{6.4}{Conclusion}{Absorb the failure term and conclude Theorem 1.}
+\midrule
+\nav{A.1}{Finite tori}{Exclude a zero mode at $q+1$. Only the bounded remainder of Theorem 1 needs this appendix.}
+\nav{B.1}{Neutral excitations}{A separate consequence at fixed magnetization in the two large regimes.}
+\nav{C.1}{A fixed block}{A complementary operator estimate for a specified set of triangles.}
+\bottomrule
+\end{tabular}
+\end{center}
+The large-square argument alone suffices for the bulk conclusion. Appendix A uses elementary arithmetic displayed in full. No external program or previously established kagome lemma is required. Appendices B and C are independent of each other and neither enters Theorem 1.
+\sub{Relation to earlier work}
+
+Independent localized magnons and the jump at saturation were described by Schulenburg et al.~\cite{jump}. Schmidt~\cite{linear} established linear energy bounds implying the ground-state property of independent magnons in a general setting. Exact diagonalization by Capponi et al.~\cite{capponi} gives an extrapolated $7/9$ width of order $0.1J$. Loop configurations and magnon crystallization have been studied numerically on periodic and open systems~\cite{schnack,honecker}. For planar bipartite graphs, Motruk and Mielke~\cite{motruk} constructed cycle bases for low-filling Bose--Hubbard ground states on line graphs. Here we derive the local support statement directly, including the boundary spins of a patch and a separate treatment of periods.
+
+The question here is strict separation above the linear branch, uniform even as the excess density vanishes. The construction of the localized states is included to fix the normalization.
+
+\topic{1.3}{From the saturation field to the bulk plateau}
+
+Each triangular edge carries one spin. The triangular faces are the $2M$ vertices of the dual honeycomb. A honeycomb edge crosses one spin, and a honeycomb hexagon surrounds one center of $T$. Two spins are kagome neighbors precisely when they belong to a common triangular face. When the distinction is needed we call the triangular edges primal edges.
+
+With $Q_f=\sum_{i\in f}S_i^+$, summing over the three sides of $f$, define
+\begin{equation}\label{eq:H}
+ K=\frac{H(3J)-\pol(3J)}J=\sum_f K_f,\qquad
+ K_f=\tfrac12 Q_f^\dagger Q_f+\sum_{\{i,j\}\subset f}n_i n_j .
+\end{equation}
+Indeed, the diagonal exchange on a bond, relative to the polarized state in units of $J$, is $-(n_i+n_j)/2+n_i n_j$. Coordination four leaves a net linear coefficient $3-2=1$. The hopping is $1/2$. Each spin is in two faces and each bond is in one, giving \eqref{eq:H}.
+
+All terms are positive semidefinite. On each hexagon centered at one chosen color put one spin flip in the normalized alternating-sign superposition over its six edges. These hexagons have disjoint honeycomb vertex sets. At each visited face the two contributing edges cancel in $Q_f$, and adjacent flips never occur. This gives $K=0$ at $k=q$. Any subset of the factors gives the same conclusion at smaller $k$.
+
+\sub{Field interval and bulk limit}
+
+Put $\mu=(3J-h)/J$. Relative to a filled crystal the Hamiltonian in units of $J$ is $K-\mu(\kh-q)$. Assuming Theorem 1, for $0<\mu<c_*$, the sectors below and above $q$ have respective lower bounds $\mu(q-k)$ and $(c_*-\mu)(k-q)$, both strictly positive. The ground-state energy per spin is therefore
+\begin{equation}\label{eq:bulk}
+ e(h)=J/2-h/2-(3J-h)/9 .
+\end{equation}
+On compatible square arrays of side $l$ divisible by three, opening the seams changes the energy by at most $O(l)$ in operator norm. Tiling a large box by these open squares gives the same upper and lower energy densities up to $O(1/l)$ and a vanishing boundary fraction. Letting $l\to\infty$ proves \eqref{eq:bulk} in the bulk. For any choice of box ground states, the variational principle at $h\pm\varepsilon$ bounds their limiting magnetizations by the two secant slopes of $-e$. Both equal $7/18$ inside the interval.
+
+For $h>3J$ any flipped spin costs at least $h-3J$, so $3J$ is the saturation field. At the endpoint $h=3J$ several magnetizations coexist.
+
+\sub{A variational upper comparison}
+
+Freeze the spins outside the disjoint hexagons of one color in the up state. The compression of $K$ is a sum of independent six-site rings. Each flip costs one on the diagonal, each occupied neighboring pair costs one more, and the hopping is $1/2$. In the two-flip space of one ring take normalized uniform sums at separations one, two and three, with respective orbit sizes $6,6,3$. Counting the moves gives
+\[
+ R_2=\begin{pmatrix}3&1&0\\1&2&\sqrt2\\0&\sqrt2&2\end{pmatrix},
+ \qquad \det(tI-R_2)=(t-4)(t^2-3t+1).
+\]
+Use the lowest vector on $j$ rings and the alternating one-flip state on the others. Thus $E_{q+j}(3J)-\pol(3J)\le Jj(3-\sqrt5)/2$ for $1\le j\le q$. The extensive choice $j=q$ also bounds the bulk plateau width from above. A lower bound on a comparable numerical scale remains open in this analysis.
+
+\grouphead{2}{Configurations and scales}{Configurations and patch estimates}
+
+\topic{2.1}{A local test that one extra spin can evade}
+
+A \emph{word} $\sigma$ lists the occupied edges (down spins) in a measurement along $z$. Write $B_u(y)$ for the closed graph ball in $T$, and $V(u)=|B_u(y)|\le(2u+1)^2$ for integer $u\ge0$. The two faces with anchor $y$ are
+\[
+ U_y=(y,y+e_1,y+e_2),\qquad V_y=(y+e_1+e_2,y+e_1,y+e_2).
+\]
+Every spin belongs to exactly one up face $U_y$ and takes its anchor. The up faces partition the spins. Color centers by $y_1-y_2\bmod3$, naming the colors $\aC,\bC,\cC$ in this order. The \emph{type} of an edge is the unordered pair of endpoint colors.
+
+\lead{Passing at a site}A color $\alpha$ passes at $y$ when both tests below hold.
+\begin{enumerate}
+\item If $y$ has color $\alpha$, exactly one edge incident to $y$ is occupied.
+\item Every occupied side of $U_y$ touches an endpoint of color $\alpha$.
+\end{enumerate}
+It passes on a set if it passes at every site of the set. A test reads only spins anchored within two steps. If two colors pass, every occupied spin anchored there has their type. A globally passing color gives exactly one occupied spin on each star of that color, and thus $q$ flips.
+
+\sub{A configuration at $k=q+1$}
+
+
+
+Fix a radius $D$. Choose integers $m\ge D+12$ and $l>4m$ with $3\mid l$, and use the square torus of side $l$. Occupy every edge from a center of color $\aC$ in direction $e_1$. This is a matching of all $\aC$ and $\bC$ centers. Put $A_i=(-i,-i)$ and $B_i=A_i+e_1$. Delete $A_iB_i$ for $1\le i<m$ and insert $A_iB_{i+1}$ for $0\le i<m$.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=1.12cm]
+\foreach \i in {1,...,4}{\draw[slate!78,thick,dashed] (2*\i,0)--(2*\i-1,.58);}
+\foreach \i in {0,...,4}{\draw[rust,line width=2pt] (2*\i,0)--(2*\i+1,.58);}
+\foreach \i in {0,5}{\draw[ink,line width=2pt] (2*\i,0)--(2*\i-1,.58);}
+\foreach \i in {0,...,5}{
+ \fill[sea] (2*\i,0)circle(3pt);
+ \fill[ink] (2*\i-1,.58)circle(3pt);}
+\draw[rust,thick] (0,0)circle(5.6pt) (9,.58)circle(5.6pt);
+\node[below=4pt] at (0,0){$A_0$};
+\node[above=4pt] at (-1,.58){$B_0$};
+\node[above=4pt] at (1,.58){$B_1$};
+\node[below=4pt] at (2,0){$A_1$};
+\node[above=4pt] at (9,.58){$B_m$};
+\node[below=4pt] at (10,0){$A_m$};
+\end{tikzpicture}
+\end{center}
+\figtext{Delete the dashed edges and insert the orange edges. The circled centers are the two exceptions.}
+
+All inserted edges have step $-e_2$, so every occupied edge still has type $\aC\bC$. There are $q+1$ flips. The only failures for $\aC$ and $\bC$ occur at $A_0$ and $B_m$, respectively, at distance $2m-1$. Thus every $D$-ball passes at least one color. In fact, for every $x$ the restriction to spins anchored in $B_{D+8}(x)$ extends to a word of a filled crystal. Choose the color with exceptional center outside $B_{D+10}(x)$, retain the chosen edge at each star of that color meeting the restriction, and complete the remaining stars arbitrarily.
+
+Consequently, bounded exclusions on individual words cannot rule out one excess spin. To see the role of amplitudes, compress $K$ at fixed $k$ to the span of words in which every flip has type $\aC\bC$. This compression is $kI$, since each triangle has just one such edge and every hop leaves the subspace.
+
+The initial matching itself passes two colors globally. Even perfect local data need not distinguish a unique color. The example also explains why the argument below must use the amplitudes of the state.
+
+\topic{2.2}{The scales and the cost of inadmissible words}
+
+Fix a normalized state. Set $\cE=\langle K\rangle$, and use $\PP,\E$ for probabilities and expectations of the measured word. The state may be entangled and need not be translation invariant. Choose a shortest period and let $t_2$ denote the least length of a period independent of it.
+\sub{Absolute constants}
+The test radius is $\tau$. The integer $h_0$ limits the number of changes to a word in \loc{5.2}. All parameters below are fixed before the state and the volume are chosen.
+\begin{equation}\label{eq:constants}
+\begin{gathered}
+ \tau=2^{128},\qquad h_0=1024,\qquad P=\tau^{32},\qquad C=P^8,\qquad L=2^{40}C^2,\\
+ g=(100L)^{-2^L},\qquad c_*=\frac{g}{2^{12}L}.
+\end{gathered}
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition&Geometry&Radius or size\\ \midrule
+$s\ge100P$&Disk&$R=P$\\
+$s<100P,\ t_2>1000C$&Annulus&$R=C$\\
+$s<100P,\ t_2\le1000C$&Whole torus&$N<L$\\ \bottomrule
+\end{tabular}
+\end{center}
+Call the first two cases the \emph{large regimes}. There set $T_0=R^{1/16}\ge\tau$. In \loc{4.1} we construct a patch $\Omega_x$ about each $x$, always by translation of one fixed patch. It contains the ball of radius $R+10T_0+100$ with incident faces. Both its number of spins and its number of faces are at most $L$.
+
+\sub{A local spectral estimate}
+Include all sides of the patch faces, including rim edges. Put $K_\Omega=\sum_{f\subset\Omega}K_f$. A patch word is \emph{admissible} if some vector in $\ker K_\Omega$ has nonzero coefficient on it. Let $I_x$ indicate that the measured restriction to $\Omega_x$ is inadmissible. Then
+\begin{equation}\label{eq:patch}
+                        \sum_x\E I_x\le (L/g)\cE.
+\end{equation}
+Indeed, $2K_\Omega$ has integer entries and norm at most $15L$, using $\|Q_f\|\le3$ in \eqref{eq:H}. For rank $a>0$ the product of its nonzero eigenvalues is the absolute value of a nonzero integer coefficient of the characteristic polynomial. Every positive eigenvalue of $K_\Omega$ is therefore at least $\tfrac12(15L)^{1-a}\ge g$, as $a\le2^L$.
+
+The span of inadmissible basis words is orthogonal to the kernel. Its projector is bounded by $K_\Omega/g$, also after tensoring with the exterior identity. Each face appears in at most $L$ translated patches. Summation proves \eqref{eq:patch}. The same eigenvalue argument applies to the bounded whole tori in the last row once their zero modes above $q$ are excluded.
+
+\grouphead{3}{Local kernel and cuts}{Polynomials, disjoint cuts and closed walks}
+
+\topic{3.1}{From triangle cancellations to a polynomial}
+
+On a connected triangulated patch $\Omega$ include all sides, even those meeting just one face. In units of the exchange the local positive operator at saturation is
+\[
+ K_\Omega=\sum_{f\subset\Omega}\left(\tfrac12 Q_f^\dagger Q_f+
+            \sum_{\{i,j\}\subset f} n_i n_j\right),\qquad
+ Q_f=\sum_{i\in f}S_i^+,\qquad n_i=\tfrac12-S_i^z.
+\]
+For an admissible word of $k$ occupied edges, project its witnessing kernel vector to degree $k$. The operator preserves the number of flips, so the result is still in the kernel.
+
+\sub{The boundary signs and the quotient}
+Orient each spin edge counterclockwise about its up face in the full lattice. Reversing an orientation negates its symbol. In these orientations each face boundary is a sum of three symbols up to one overall sign. This remains true on the rim. Let $V$ be the complex edge space modulo face boundaries. Use the commutative graded algebra
+\[
+       \RR=\sym(V)/(e^2:\ e\text{ a spin edge}).
+\]
+Assign to each square-free monomial the amplitude of its word. Set values on repeated edges to zero. For a given face, multiplication of its boundary relation by a degree-$(k-1)$ monomial gives exactly the coefficient equation for $Q_f\psi=0$. A repeated edge in the multiplier gives a trivial equation. If $e+e'=-e''$, squaring yields $2ee'=0$. Thus all same-face pair exclusions hold too. Conversely positivity forces these equations on every kernel vector. This identifies the degree-$k$ kernel with $\RR_k^*$.
+
+\sub{Which information survives projection}
+Write $D$ for the vertices, $\bb_u$ for the coordinate vectors and $U_D=\{z\in\CC^D:\sum z_u=0\}$. The boundary $\partial e_{uv}=\bb_v-\bb_u$ maps $V$ onto $U_D$ since paths connect vertices. Its kernel $\HH$ consists of cycles modulo face boundaries. The disk, annulus and torus have respectively zero, one and two independent periods.
+
+Regard a nonzero functional as a symmetric $k$-linear form $f$. Write powers in its arguments for repeated slots. Maximize the number $r$ of slots in $\HH$ in any nonzero evaluation. Set $n=k-r$. Then
+\[
+ G(\xi,z)=f(\xi^r,\widetilde z^{\,n}),\qquad \xi\in\HH,\quad\partial\widetilde z=z
+\]
+is independent of the lifts by maximality and is nonzero by separate polarization. A shortest $u,v$ path lifts $\bb_v-\bb_u$. Its sum of signed edge symbols has power $\dist_\Omega(u,v)+1$ equal to zero. Consequently the degree of $G$ along that difference is at most $\dist_\Omega(u,v)$, at a variable base point. For $r=0$ the entire form descends. For $r>0$ a specified coefficient need not survive.
+
+\lead{A check on this last point}On an annulus take a one-particle functional that detects the period and add the functional $e\mapsto(\partial e)_v$ at a vertex $v$. The value on the period stays fixed, but the amplitude of a spin incident to $v$ can be changed arbitrarily. Thus the leading term alone cannot recover that amplitude.
+
+\lead{Periods as displacements}On the torus a lifted walk from a point to its translate by $\lambda$ gives a class $h_\lambda$, identified linearly with $\lambda$. On an annulus there is only the row direction. Indeed the displacement vanishes on face boundaries, and a closed lift bounds a sum of triangular faces in the plane or the lifted strip. A spanning tree expands every cycle into closed walks. Conversely the defining periods are realized by walks. On a disk every cycle bounds.
+
+\topic{3.2}{A basis of edge-disjoint cut products}
+
+Let $\Gamma$ be any finite connected graph and $D$ any nonempty set of its vertices, called terminals. Ignore loops and allow parallel edges. Define $\cut_n(\Gamma,D)$ as the homogeneous degree-$n$ polynomials on $U_D$ with degree at most $\dist_\Gamma(u,v)$ along every terminal difference $\bb_v-\bb_u$. Use $D$ as an index set with $U_D$ as above. Write $p_n$ for the dimension. For a vertex set $A$ use $L_A(z)=\sum_{u\in A\cap D}z_u$ and let $\delta A$ be the edges crossing $A$.
+
+\callout{\textbf{Basis theorem.} A basis can be chosen from products of $n$ forms $L_A$ with pairwise edge-disjoint cuts within each product. One has $p_0=1$, $p_1=|D|-1$ and, for $n\ge2$,
+\[
+ p_n(\Gamma,D)=
+ \sum_{\substack{S\subseteq D\ \mathrm{independent}\\2\le |S|\le n}}
+ p_{n-|S|}(\Gamma_S,\bar S).
+\]
+Here $\Gamma_S$ contracts every edge incident to $S$, and $\bar S$ is the set of images of $S$. Several marks may have the same image.}
+
+\lead{Restriction}Order subsets $S$ of size at least two by increasing size, breaking ties arbitrarily. At each step restrict to $U_S$, setting all other coordinates to zero, on the subspace that vanished at every earlier step. If the restriction is nonzero, it has the form
+\[
+                 \left(\prod_{u\in S}z_u\right) B(z).
+\]
+Indeed it vanishes on each coordinate hyperplane. With at least three marks the linear factors are pairwise nonproportional. For two marks they are opposite, and homogeneity with $n\ge2$ gives both factors. This also forces $|S|\le n$.
+
+\lead{The exact residual metric}Directional degrees add on nonzero products, so each pair difference spends two degrees. Thus $S$ is independent and the caps for $B$ are $\dist_\Gamma(u,v)-2$. Give edges incident to marks zero cost. Between marks the new metric is the shortest-path closure of these caps. An old geodesic saves at least its first and last steps. Conversely split a least-cost walk at successive marks, deleting returns to the same mark. Each remaining segment has exactly its first and last steps free. These two comparisons prove equality.
+
+The degree along a sum of directions is at most the sum of the degrees, by the binomial expansion of commuting derivatives. Hence the closed caps hold. Zero-cost pairs give invariance along the kernel of the map summing coordinates in each merged fiber. The descended polynomial obeys the quotient caps by lifting differences between fibers. This bounds the dimension of the restriction image by the indicated summand.
+
+\lead{Lifting}Induct on $n$, starting with constants and a basis of singleton forms. Lift the smaller basis by preimages of cuts and multiply by the singleton forms of $S$. The lifted cuts avoid all contracted edges. The singletons are disjoint by independence. Any such product satisfies the original caps since every separating cut consumes a distinct edge of any connecting path. These lifts realize the entire restriction image and vanish at every earlier step. The last restriction is the identity on the remaining space. This proves both spanning and independence of the selected lifts.
+
+\topic{3.3}{From a coefficient to a family of disjoint curves}
+
+\sub{What contraction preserves}
+On the path $0,1,2,3,4$ mark $0,2,4$. The endpoint cap after subtracting two is still two. The intermediate caps are both zero. All three marks merge, so the residual polynomial is constant. The closure in the proof accounts for this forced invariance.
+
+With only the two endpoints distinguished on the same path, four disjoint single-edge cuts give the same form up to sign on the terminal line. Its fourth power is allowed. Repeated \emph{linear forms} must be retained when their edge supports are disjoint. 
+
+For a polynomial with auxiliary period variables, take a minimal support on which the restriction is nonzero before specializing those variables. The singleton factors then divide every coefficient. Derivatives in the periods retain the factors whenever they are nonzero.
+
+\sub{Routing a specified word}
+Suppose a word has a nonzero amplitude in a form with $r=0$. This is automatic on a disk. Apply the basis theorem with all patch vertices as terminals. Polarization of one product on the occupied edges is a sum over bijections of its cuts to those edges, up to a common normalization. A nonzero amplitude requires at least one nonzero summand across the whole expansion. Each paired edge crosses its cut, because $L_A(\partial e)$ is zero off the cut and $\pm1$ on it.
+
+Each triangle has either zero or two sides in a cut. Two edge-disjoint cuts therefore never visit the same triangle. In the honeycomb dual put a vertex at each face and terminate exposed half-edges at boundary midpoints. The cut components are simple cycles or simple paths ending on the boundary. Keep the component through the assigned spin of each cut. It contains just that occupied spin. All retained components are vertex-disjoint.
+
+\sub{A converse independent of the basis}
+Given such routes, put one particle on each route, with alternating coefficients on successive crossed spins, including the boundary spins. The honeycomb is bipartite, so the signs close on every cycle. Every visited triangle sees two opposite contributions from one route, and no others. Multiplying these one-particle states gives a kernel vector in which the specified configuration has nonzero amplitude.
+
+\callout{\textbf{On a disk this characterizes support exactly.} It does not identify amplitudes of a given state, which may cancel. On an annulus the converse construction still works. The forward argument uses $r=0$ and cannot simply discard winding terms.}
+
+ 
+\begin{center}
+
+\begin{tikzpicture}[scale=.86]
+  \begin{scope}[shift={(-3.8,0)}]
+    \foreach \i in {0,...,5}{
+       \draw[slate!48] (60*\i:1)--(60*\i:1.48);
+    }
+    \draw[sea,line width=1.25pt] (0:1)\foreach \i in {1,...,5}{--(60*\i:1)}--cycle;
+    \draw[rust,line width=3pt] (60:1)--(120:1);
+    \foreach \i in {0,...,5}{\fill[sea] (60*\i:1) circle(2.9pt);}
+    \node[font=\small\sffamily,slate] at (0,-1.75) {Six vertices at full load};
+  \end{scope}
+  \begin{scope}[shift={(2.4,0)}]
+    \foreach \i in {-2,...,1}{
+      \draw[slate!48] ({1.73205*\i},-.22)--++(0,-.9);
+      \draw[slate!48] ({1.73205*\i+.866},.28)--++(0,.9);
+    }
+    \draw[dashed,slate!65] (-4.330,.28)--(-3.464,-.22);
+    \draw[dashed,slate!65] (2.598,.28)--(3.464,-.22);
+    \draw[sea,line width=1.25pt] (-3.464,-.22)--(-2.598,.28)--(-1.732,-.22)--(-.866,.28)--(0,-.22)--(.866,.28)--(1.732,-.22)--(2.598,.28);
+    \draw[rust,line width=3pt] (-.866,.28)--(0,-.22);
+    \foreach \i in {-2,...,1}{
+       \foreach \x/\y in {0/-.22,.866/.28}{
+        \begin{scope}[shift={({1.73205*\i+\x},\y)}]
+         \fill[white] (0,0) circle(3.3pt);
+         \fill[sea] (0,0)--(0:3.3pt) arc (0:270:3.3pt)--cycle;
+         \draw[sea] (0,0) circle(3.3pt);
+        \end{scope}
+       }
+    }
+    \node[font=\small\sffamily,slate] at (-.433,-1.75) {Eight vertices at three-quarter load};
+  \end{scope}
+\end{tikzpicture}
+
+\end{center}
+\figtext{A thick edge marks the occupied spin in the honeycomb drawing. The dots show the two load assignments of \loc{4.4}.}
+
+\topic{3.4}{A degree bound along any closed walk}
+
+Consider a closed walk of length $a$ in the primal graph. Its signed edge sum $h$ is a period, possibly zero. The first bound $\deg_h G\le a$ follows from $h^{a+1}=0$ in $\RR$. For $0\le j\le r$ the sharper claim is that, when nonzero,
+\[
+        f(h^j,\xi^{r-j},\widetilde z^{\,n})
+\]
+has total degree at most $\lfloor(a-j)/2\rfloor$ in the span of differences among visited vertices. This is a simultaneous degree bound in that subspace at arbitrary base points.
+
+\sub{A square-free identity}
+Temporarily work in $A=\CC[t_1,\ldots,t_a]/(t_i^2)$, giving each occurrence of a step its own variable. Put $X=\sum t_i$, $t_I=\prod_{i\in I}t_i$ and $b=|I|$. If $2b+j>a$ then
+\[
+ \frac{X^j}{j!}\,t_I
+ =\sum_{J\subsetneq I}(-1)^{b-|J|+1}
+       \frac{X^{b+j-|J|}}{(b+j-|J|)!}\,t_J .
+\]
+Indeed, the coefficient of any $t_T$ with $|T|=b+j$ in the normalized term for $J$ is $\ind_{\{J\subseteq T\}}$. Such $T$ meets $I$ by the strict inequality. Thus $\sum_{J\subseteq I\cap T}(-1)^{|J|}=0$. Isolating the term $J=I$ gives the formula. When $b+j>a$ both sides vanish.
+
+Every proper subset on the right contributes at least $j+1$ powers of $X$. Hence, writing $A_b$ for the homogeneous component and $A_{-1}=0$,
+\[
+                     X^j A_b\ \subseteq\ X^{j+1}A_{b-1}.
+\]
+\sub{Back to the walk}
+Map $t_i$ to the signed symbol of step $i$ in $\RR$. Squares vanish even when steps repeat, reverse, or retrace a whole segment. Each difference of visited vertices lifts to a segment sum and $X$ maps to $h$. Consequently $j$ copies of $h$ and $b$ such lifted differences can be rewritten with at least $j+1$ period slots. Alongside the other $r-j$ slots the evaluation is zero by maximality of $r$. Polarization yields the claimed bound, also at $j=0$. For $h=0$ all positive-$j$ evaluations are already zero.
+
+\sub{Why the inequality is strict}
+At $a=2b+j$, take $p=\prod_{i=1}^{b}(t_{2i-1}-t_{2i})$. The paired sums kill $p$, so $X^{j+1}p=0$, but
+\[
+       p X^j p=j!\,p^2\,t_{2b+1}\cdots t_{2b+j}\ne0 .
+\]
+Multiplication by $p$ therefore separates $X^jp$ from the entire ideal $(X^{j+1})$. Indeed $p^2=(-2)^b t_1\cdots t_{2b}$. The threshold is sharp in the free square-zero algebra. Specific patches can have extra relations.
+
+\grouphead{4}{Patches and rigidity}{Geometry of the patches and local color rigidity}
+
+\topic{4.1}{Embedded disks and annuli}
+
+We construct the patches specified in \loc{2.2}, first at the origin and then at an arbitrary translate. Every patch includes the faces in its interior and all their sides.
+
+If $s\ge100P$, set $R=P$. The triangulated square $[-3R,3R]^2$ embeds, since differences have length at most $12R<s$. It contains the ball of radius $R+10T_0+100$ and its incident faces. Its face and edge counts are bounded by $3(6R+1)^2<L$.
+
+\sub{Rows on a cylinder}
+For $s<100P$ and $t_2>1000C$ set $R=C$. Rotate the chart to make a shortest period $\lambda=(a,b)$ nonnegative, with $a+b=s$. It is primitive in $\Lambda$ by minimality. The coordinates $a,b$ need not be coprime. A lattice symmetry can permute the colors and exchange up and down. We return to the original anchor convention for the color tests.
+
+Take a path from $0$ to $\lambda$ consisting of $a$ steps $e_1$ followed by $b$ steps $e_2$. Write its vertices as $p_i$, extended by $p_{i+s}=p_i+\lambda$. On the cylinder modulo $\ZZ\lambda$ every vertex is uniquely
+\[
+                  p_i+j\delta,\quad 0\le i<s,\quad\delta=(-1,1).
+\]
+Indeed the coordinate sum fixes $i$ modulo $s$. After translating by $\lambda$ to make that sum $i$, the remaining displacement is a unique multiple of $\delta$. The unit cells between two successive rows tile their strip. For bottom vertices $A,B$ in path order and top translates $C',D'$, the diagonal is $AD'$ on an $e_1$ step and $BC'$ on an $e_2$ step. Each triangle has precisely one row edge. Its two other sides connect neighboring triangles around a dual cycle of length $2s$ within the strip.
+
+\sub{Sizes, lifting and the second period}
+Use rows $-J_0,\ldots,J_0$ with $J_0=R+100(T_0+s+1)$. The height $\det(\lambda,v)/s$ is invariant modulo $\lambda$, changes by at most one per step and differs from the row index by at most $s$. A vertex of row $j$ has a representative of length at most $|j|+s$. Thus the claimed ball and its incident faces fit. Any extra identification would give an independent period of length at most $2(J_0+s+100)<t_2$. Primitivity excludes additional parallel identifications.
+
+There are $F=4sJ_0$ triangles, $2s$ rim edges and $(3F+2s)/2$ edges in total, each count below $L$ since $J_0<2R$. For integer $R/2\le v\le R+8$, the same estimates give the bounds used by the discrete energy argument,
+\begin{equation}\label{eq:row}
+         s(2(v-s)+1)\le V(v)\le s(2(v+s)+1).
+\end{equation}
+On the disk $V(v)=1+3v(v+1)$ for $0\le v\le R+8$, by counting hexagonal shells.
+
+\sub{The two alternatives}
+Take a form nonzero on an admissible word. If its period degree is zero, \loc{3.3} gives a routing by disjoint curves. This covers every disk. For an annulus, a form with positive period degree instead forces the numerical loss in \loc{4.3}. The alternatives can overlap. We need only one for each word.
+
+\topic{4.2}{A winding term forces three empty faces per strip}
+
+Choose a functional nonzero on the given word of $k_\Omega$ occupied spins. For $r=0$, \loc{3.3} applies. Otherwise $\HH$ is a line generated by a row period $h$. The length bound of \loc{3.4} gives $1\le r\le s$ since $G$ has period degree $r$ on that line. Suppose $n=k_\Omega-r\ge2$. Choose a smallest terminal support $S$ on which $G(h,z)$ remains nonzero. Its $\ell$ marks are independent. The restriction has the $\ell$ singleton factors and yields $d=n-\ell$ additional edge-disjoint cuts separating marks by \loc{3.2} and \loc{3.3}.
+
+\sub{No winding through the marked stars}
+There is no winding walk using only edges incident to marks. Otherwise split the walk at repeated vertices until a simple cycle with nonzero winding remains. Winding adds under splitting, and a backtrack contributes zero. By independence every edge of the cycle has exactly one marked end. The cycle alternates, visiting $b'$ distinct marks in $2b'$ steps. Since $2b'\ge s\ge5$, in particular $b'\ge2$.
+
+Its period $h'$ is a nonzero multiple of $h$. Consequently $f((h')^r,\widetilde z^{\,n})$ remains nonzero on $U_S$. In the subspace of differences of the visited marks, each of their $b'$ coordinate factors has degree one. The other factors cannot cancel that degree in a nonzero product. The walk estimate with $j=r$ gives an upper bound
+\[
+                  \left\lfloor(2b'-r)/2\right\rfloor < b',
+\]
+a contradiction. The period \emph{line} matters. On a rank-two torus, a homogeneous polynomial in the periods can vanish on one specific nonzero direction.
+
+\sub{Three empty triangles in every strip}
+Here an empty face has no marked corner. These faces are counted before adding the other cuts. A hole in the later spin assignment is a different object.
+
+\lead{Both sides}If every triangle on the bottom row edges has a mark, traverse the row. Replace each edge with no marked end by the other two sides of its triangle, through its marked third corner. The resulting walk winds and all its edges touch marks. This is impossible. Repeat on the top row. Thus each side has an empty face.
+
+\lead{Suppose just two are empty}If they are nonadjacent in the strip's dual cycle, replace the sole empty bottom edge by the other two sides of its triangle. Each has a covered neighbor across it. Replace each of those sides via the neighbor's marked third corner. Handle the other bottom edges as before. The detours change the walk by face boundaries, preserving winding even if vertices repeat. This is again impossible.
+
+If the two empty faces are adjacent, the remaining covered faces form a single arc. Adjacent covered triangles have the same mark color. A mark on their shared edge covers both, and opposite corners have the same color. Let the common color be $\alpha$. Each vertex belongs to two triangles of its own row, one for each incident row edge. At most one of these two is empty. Every vertex of color $\alpha$ must therefore be marked, contradicting the $\alpha$ corner of either empty face.
+
+\topic{4.3}{Counting the loss at the two rims}
+
+Write $U$ for the number of faces without marks. We have $U\ge 6J_0$. Of the $\ell$ singleton cuts let $b_1$ meet the rims, and of the $d$ additional cuts let $b_2$ do so. A cut crosses each rim cycle an even number of times. A boundary cut uses at least two of the $2s$ rim edges, which belong to different faces. Since cuts are edge-disjoint,
+\[
+                 b_1+b_2\le s,\qquad
+                 6\ell\le F-U+4b_1.
+\]
+The second estimate uses six faces per interior mark and at least two per rim mark. No two marks share a face.
+
+\sub{An additional interior cut costs at least ten faces}
+All components of a cut disjoint from the rims are simple dual cycles. A winding cycle has length at least $2s$, because two dual steps move a like-oriented face anchor by at most one primal step. A contractible cycle lifts to a simple plane polygon. The honeycomb is bipartite, and each turn is $\pm60^\circ$. Total signed turn is $\pm360^\circ$, so the shortest possibility is the elementary six-cycle. An eight-cycle would have seven turns of one sign and one of the other sign. Five consecutive equal turns already close a six-edge subpath, contradicting simplicity.
+
+A single elementary cycle as a whole cut isolates its central vertex. The six neighbors remain joined by their ring, so deleting that vertex leaves the rest connected. The vertex cannot be marked since all singleton cuts were reserved. Such a cut cannot separate two marks. Multiple components cost at least twelve faces. All additional cut faces have no mark since two disjoint cuts cannot use a common face. Thus
+\[
+                        10d\le U+8 b_2.
+\]
+\sub{The annular alternative}
+Adding these estimates with weights $1$ and $3/5$ gives
+\begin{align*}
+ 6k_\Omega &=6\ell+6d+6r\\
+ &\le F-\tfrac25 U+4b_1+\tfrac{24}{5}b_2+6r\\
+ &\le F-\tfrac{12}{5}J_0+\tfrac{24}{5}s+6r\\
+ &\le F-\tfrac{12}{5}J_0+\tfrac{54}{5}s .
+\end{align*}
+For $n=0,1$ the same final inequality follows directly from $k_\Omega\le r+1$, $r\le s$ and $F=4sJ_0$.
+
+\callout{\textbf{Consequence used below.} On the winding branch the number of occupied patch spins satisfies
+\begin{equation}\label{eq:annloss}
+ 6k_\Omega\le F-\tfrac{12}{5}J_0+\tfrac{54}{5}s
+             \le F-J_0/2+21s .
+\end{equation}
+The weaker last expression leaves room for all boundary terms in \loc{6.2}.}
+
+\lead{Why there is a rim term}For two strips of circumference five, use one path per column crossing the bottom edge, first diagonal, middle edge, second diagonal and top edge. The five paths have disjoint face sets. Alternating signs give five independent factors at zero energy. Thus one can have $6k_\Omega=30$ on only $20$ faces. The annular estimate is used at the long scale of \loc{4.1}.
+
+\topic{4.4}{A full up-face neighborhood forces one color}
+
+Return to the original anchor labels
+\[
+ U_z=(z,z+e_1,z+e_2),\qquad
+ V_z=(z+e_1+e_2,z+e_1,z+e_2).
+\]
+Each face has anchor $z$. A spin has the anchor of its up face. For color $\alpha$ to pass at $z$, every occupied side of $U_z$ must have an endpoint of color $\alpha$. If $z$ itself has color $\alpha$, exactly one of its six incident spins must also be occupied.
+
+\sub{What full load certifies}
+For a routed word give every occupied spin anchored in $B_{R+5T_0+50}(x)$ six units. On an elementary six-cycle give one per face. Otherwise give $3/4$ to each of eight consecutive faces surrounding the crossed spin. Longer cycles suffice by \loc{4.3}. An open path cannot reach the patch rim this early because the patch contains the larger ball and incident faces in \loc{4.1}. Adjacent face anchors differ by at most one, so the range is at most eight. Disjointness gives load at most one. Call a face of load less than one a \emph{hole}. Its shortfall is at least $1/4$. Full load forces a unique assigned elementary loop through that face.
+
+\callout{\textbf{Local rigidity.} Take $y\in B_{R+8}(x)$ and $0\le u\le T_0$. If every $U_z$ with $z\in B_u(y)$ has full load, some color passes throughout $B_u(y)$. Every occupied spin anchored in this ball is routed on its hexagon of that color.}
+
+\sub{Propagation from seven up faces}
+Lift to the plane. Elementary loop centers are independent, since adjacent centers share a face. Suppose the up face at $0$ and its six up neighbors are all full. By rotating in multiples of $120^\circ$ about the centroid of $U_0$ we may put its covering center at $0$. This permutation of the local stencil preserves color equality. It need not preserve the period lattice.
+
+\begin{center}
+\begin{tikzpicture}[x={(.84cm,0cm)},y={(.42cm,.7275cm)}]
+ \foreach \x/\title in {0/All seven up faces full,9/Central up face missing}{
+ \begin{scope}[shift={(\x,0)}]
+  \foreach \a/\b in {1/0,0/1,-1/1,-1/0,0/-1,1/-1}{
+   \draw[slate,fill=mist] (\a,\b)--(\a+1,\b)--(\a,\b+1)--cycle;
+  }
+  \node[below=5pt,ink,font=\sffamily\small] at (1,-1) {\title};
+ \end{scope}}
+ \draw[sea,fill=sea!15] (0,0)--(1,0)--(0,1)--cycle;
+ \foreach \a/\b in {0/0,1/1,2/-1,-1/2}{\fill[sea] (\a,\b) circle(3pt);}
+ \begin{scope}[shift={(9,0)}]
+  \draw[slate,dashed] (0,0)--(1,0)--(0,1)--cycle;
+  \draw[amber,line width=1.6pt] (-1,1)--(0,1) (1,-1)--(2,-1) (1,1)--(1,0);
+  \foreach \a/\b in {-1/1,1/-1,1/1}{\fill[ink] (\a,\b) circle(3pt);}
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\figtext{Dots mark covering centers. On the left, choosing the origin forces the other three centers. On the right, the three orange choices of occupied spins defeat every color (\loc{4.5}).}
+
+The up faces at $-e_1,-e_2$ already meet this center. In $U_{e_1-e_2}$ the corners $e_1-e_2$ and $e_1$ are adjacent to $0$. The center must be $2e_1-e_2$. Interchanging coordinates forces $2e_2-e_1$ as well. In $U_{e_1}$ the corner $e_1$ is excluded by $0$ and $2e_1$ by $2e_1-e_2$. Thus $e_1+e_2$ is forced, also covering $U_{e_2}$. All four centers have the color of $0$. This reasoning applies to lifted routes since $s\ge5$ and the local corners lie within radius two.
+
+Along a shortest path from $y$ to any point of the ball, each predecessor has its whole one-step neighborhood in the ball. The stencil propagates one covering color $\alpha$ throughout, including the final layer. Radius zero uses just $U_y$. At a site $z$ of color $\alpha$, the unique such corner of $U_z$ is $z$. Its assigned hexagon carries exactly one occupied spin. A second would require another route on a used face. Every occupied side of any tested $U_z$ must use its covering loop by the same disjointness. This proves both tests. The collar is required to construct the assignment.
+
+\topic{4.5}{Two boundary examples}
+
+\sub{A strip with exactly three empty faces}
+
+Take $\lambda=(4,1)$, hence $s=5$. The bottom row is numbered $0,\ldots,4$ and the top $5,\ldots,9$. Use marks $0,2$. The three empty faces are $(1,6,7)$, $(3,4,9)$ and $(3,8,9)$.
+\begin{center}
+\begin{tikzpicture}[x=1.91cm,y=1.45cm]
+ \fill[mist] (0,0) rectangle (5,1);
+ \fill[amber!19] (1,0)--(1,1)--(2,1)--cycle;
+ \fill[amber!19] (3,0) rectangle (4,1);
+ \draw[slate,thick] (0,0)--(5,0) (0,1)--(5,1);
+ \foreach \i in {0,...,3}{\draw[slate] (\i,0)--(\i+1,1);}
+ \draw[slate] (4,1)--(5,0);
+ \foreach \i in {1,...,4}{\draw[slate] (\i,0)--(\i,1);}
+ \foreach \i in {0,5}{\draw[slate,dashed] (\i,0)--(\i,1);}
+ \foreach \i/\j/\k in {0/0/5,1/1/6,2/2/7,3/3/8,4/4/9,5/0/5}{
+   \fill[ink] (\i,0) circle(1.5pt) node[below=3pt] {\small$\j$};
+   \fill[ink] (\i,1) circle(1.5pt) node[above=3pt] {\small$\k$};}
+ \foreach \i in {0,2,5}{\fill[sea] (\i,0) circle(4pt);}
+ \draw[amber,line width=1.6pt] (3.5,0)--(3.67,.33)--(3.33,.67)--(3.5,1);
+ \foreach \j in {0,.5,1}{\fill[amber] (3.5,\j) circle(2.6pt);}
+\end{tikzpicture}
+\end{center}
+\figtext{A strip drawn flat. Identify the dashed sides. Teal vertices are the marks. The three peach triangles are empty. The orange path crosses the spins $(3,4),(3,9),(8,9)$.}
+
+Put coefficients $+,-,+$ on those three spins. This one-particle factor annihilates the face sums and is nonzero on the bottom row period, since it uses one bottom spin. Multiply by the two star factors $L_{\{0\}}\circ\partial$ and $L_{\{2\}}\circ\partial$, which vanish on periods. These three factors have disjoint face supports, so their product gives an actual kernel vector. Its maximal period degree is one, and its leading restriction is proportional to $z_0z_2$. This realizes the minimum in \loc{4.2} even with the algebraic constraints.
+
+\sub{One missing up face can defeat every color}
+Take the radius-one ball about $0$. Put elementary loops at the three centers below and choose one occupied spin on each loop.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Loop center & Other endpoint & Spin anchor & Endpoint colors\\
+\midrule
+$(-1,1)$ & $(0,1)$ & $(-1,1)$ & $1,2$\\
+$(1,-1)$ & $(2,-1)$ & $(1,-1)$ & $2,0$\\
+$(1,1)$ & $(1,0)$ & $(1,0)$ & $0,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three centers are pairwise at distance two and their loops are face-disjoint. The first loop covers the up faces at $(-1,0),(-1,1)$, the second those at $(0,-1),(1,-1)$ and the third those at $(1,0),(0,1)$. Only the central up face is missing. The three spin types have empty common intersection, so no color passes. The alternating product of the three loops is a zero-energy state containing this word. This is a counterexample to allowing one arbitrary missing up face in the stronger hypothesis.
+
+This distinction will matter when we count holes near the boundary of a ball. We use full coverage to infer a color and pay explicitly for any anchor where the hypothesis may fail.
+
+\grouphead{5}{Quantum control of color changes}{A quantum estimate for changes of color}
+
+\topic{5.1}{Choosing colors and detecting switches}
+
+We now choose one color at each center and bound how often it changes without a nearby failure.
+
+For a word define $b_\alpha(y)$ to be the distance from $y$ to the nearest failed test of color $\alpha$, taking value $\infty$ when there is none. Let
+\[
+ b(y)=\max_\alpha b_\alpha(y),\qquad
+ c(y)=\text{first maximizing color in a fixed order},\qquad
+ \cF_u=\{y:b(y)\le u\}.
+\]
+Thus $y\in\cF_u$ means that no color passes on $B_u(y)$. If any color passes globally, $c$ is constant. Otherwise each distance and their maximum are 1-Lipschitz. Define
+\begin{align*}
+ \cF&=\cF_\tau,\\
+ \cS&=\{y\notin\cF:\text{some neighbor }z\notin\cF\text{ has }c(z)\ne c(y)\},\\
+ \cD&=\cF\cup\cS .
+\end{align*}
+We call the sites in $\cS$ switches. The choice may use the entire word. No quantum estimate conditions on it.
+
+\lead{Deterministic covering}For any integer $u\ge0$,
+\begin{equation}\label{eq:cover}
+ |\cF_u|\le V(u)|\cD|.
+\end{equation}
+Indeed, from $y\in\cF_u$ walk at most $u$ steps to a failed test of $c(y)$. If the walk misses $\cD$, the selected color is constant along it and passes at its endpoint, a contradiction. This supplies a point of $\cD$ in $B_u(y)$. Count the possible starting points.
+
+\sub{Which events must cost energy?}
+For $t\ge \tau$ a dyadic multiple of $\tau$, $u\ge t$, and a fixed unordered pair $\alpha\beta$, put
+\[
+ \cG_{\alpha\beta}(t,u)=
+ \{y:\alpha,\beta\text{ pass on }B_{t/2}(y),\ y\in\cF_u\},
+ \qquad \cG(t,u)=\bigcup_{\alpha\beta}\cG_{\alpha\beta}(t,u).
+\]
+We need two sets. The first counts switches at all distances. The second allows local disagreements inside a patch near a failure.
+\begin{equation}\label{eq:S}
+ \cS\subseteq\bigcup_{j\ge0}\cG(2^j\tau,2^{j+1}\tau),
+ \qquad \cA=\cG(\tau,3R).
+\end{equation}
+For $y\in\cS$ take $t\le b(y)<2t$. A neighbor $z$ witnessing the switch has $b_{c(z)}(y)\ge b(z)-1\ge b(y)-2>t/2$. Both colors therefore pass on the required ball. No switch exists when $b$ is infinite.
+
+\callout{\textbf{Quantum estimate.} With $\varepsilon=2^9\tau^{-256}$, we will show
+\begin{equation}\label{eq:quantum}
+ \E(|\cS|+|\cA|)\ \le\ \varepsilon\,\E|\cD|+2^{36}\cE .
+\end{equation}
+The small coefficient is multiplied by a count that vanishes in a perfect crystal. An additive term $\varepsilon M$ here would defeat the one-spin estimate.}
+
+For the path in \loc{2.1} with $D\ge\tau$, the set $\cF$ is empty. At $A_0$ the selected color is $\bC$ and at $B_m$ it is $\aC$, since the third color fails within one step of both ends. Connectedness forces a switch. This is why a bound on $\cF$ alone would be insufficient.
+
+\topic{5.2}{Changing one up triangle at a time}
+
+Fix $y,t,u,\alpha\beta$ as in \loc{5.1}. Write $\cL_0$ for the words with $y\in\cG_{\alpha\beta}(t,u)$. If none exist the estimate is trivial and all associated projectors can be taken zero. Monitor the up triangles with anchors $a\in D=B_{t/4}(y)$.
+
+\lead{Many choices}Each monitored triangle is empty or has just one flip on its $\alpha\beta$ edge. At least $m=V(t/8)/3$ are occupied. Indeed, the up faces anchored in $B_{t/8}(y)$ have at least this many distinct $\alpha$ corners, since any corner lies on three up faces. Each corner requires its own occupied edge, anchored within $t/8+2\le t/4$ of $y$. The event requires a failed test of $\alpha$ beyond $t/2$, so a geodesic gives $m\ge t/24$.
+
+\lead{Layers of words}Include every word of $\cL_0$, even those with zero amplitude. From each such word change $i$ distinct occupied monitored triangles to either of their other one-flip choices. Let $\cL_i$ be the union of all resulting words and $p_i=\PP(\cL_i)$. Each such word has exactly $i$ changed types in $D$ and at least $m-i$ unchanged occupied triangles. A word in $\cL_{i+1}$ has at most $i+1$ predecessors, since the $\alpha\beta$ choice to restore is unique.
+
+For each anchor $a\in D$, let $\Pi_a$ be the diagonal projector on the spins \emph{outside} $U_a$ onto the restrictions of words in any $\cL_i$, $0\le i<h_0$, with $U_a$ still occupied on its $\alpha\beta$ edge. Dependence on the fixed parameters $y,t,u,\alpha\beta$ is implicit. Put $E_D=\sum_{a\in D}\langle\Pi_a K_{U_a}\rangle$.
+
+\lead{The energy comparison}Fix the exterior of one triangle and write $a_0,a_1,a_2$ for its three one-flip amplitudes, with $a_0$ on the specified edge. Then
+\[
+ |a_0|^2\le 3|a_0+a_1+a_2|^2+3(|a_1|^2+|a_2|^2).
+\]
+For complex amplitudes the slack is exactly
+\[
+ |a_0+2a_1+a_2|^2+|a_0+a_1+2a_2|^2+|a_1-a_2|^2 .
+\]
+The first term on the right of the inequality is six times the local one-flip energy by \eqref{eq:H}. For this exterior only one word can supply $a_0$. The other flip-count blocks are positive. Summing over unchanged occupied triangles and using the predecessor count gives
+\begin{equation}\label{eq:layer}
+ (m-i)p_i\le 6E_D+3(i+1)p_{i+1},\qquad 0\le i<h_0 .
+\end{equation}
+Here $m-i\ge m/2$ and $\lambda=6h_0/m\le 2^{18}/t\le t^{-3/4}<1/2$. Hence $p_i\le 12 E_D/m+\lambda p_{i+1}$. The same exterior projectors work for every layer, so
+\[
+ p_0\le\frac{12E_D}{m}\sum_{i=0}^{h_0-1}\lambda^i+\lambda^{h_0}p_{h_0}
+ \le\frac{24E_D}{m}+t^{-768}p_{h_0}.
+\]
+
+Each failed test witnessing $\alpha$ or $\beta$ in $B_u(y)$ lies beyond $t/2$ and survives all edits, since $t/4+2<t/2$. An unchanged occupied $\alpha\beta$ edge still witnesses failure of the third color in $D$. Hence $\cL_{h_0}\subseteq\{y\in\cF_u\}$, and
+\begin{equation}\label{eq:edit}
+ \boxed{\displaystyle\PP(y\in\cG_{\alpha\beta}(t,u))\le
+ \frac{24}{m} E_D+t^{-768}\PP(y\in\cF_u).}
+\end{equation}
+
+\topic{5.3}{Bounding how often each triangle is charged}
+
+For fixed $a$ and $\alpha\beta$, first use $u=2t$. Hold the outside word of $U_a$ fixed and fill $U_a$ arbitrarily, once for all scales. Suppose $\Pi_a=1$ on this exterior for some center $y$ at scale $t$. This completed word differs from a word of $\cL_0$ on at most $h_0$ triangles, all anchored in $B_{t/4}(y)$. Indeed, the defining restriction came from at most $h_0-1$ edits before the arbitrary filling.
+
+\lead{An interior count and a surviving witness}The completed word satisfies both
+\begin{enumerate}
+ \item at most $25h_0$ failed $\alpha$ tests in $B_{t/4}(a)$,
+ \item at least one failed $\alpha$ test in $B_{3t}(a)\setminus B_{t/4}(a)$.
+\end{enumerate}
+For the first claim, $B_{t/4}(a)\subset B_{t/2}(y)$ and each edited triangle affects at most $V(2)\le25$ tests. For the second, the original witness has distance in $(t/2,2t]$ from $y$ and survives. The distance from $a$ is therefore greater than $t/4$ and at most $9t/4$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[mist] (0,0) rectangle (9.6,.48);
+ \fill[sea!25] (0,0) rectangle (.6,.48);
+ \fill[amber!25] (.6,0) rectangle (7.2,.48);
+ \draw[ink] (0,0)--(9.6,0);
+ \foreach \a/\b in {0/0,.6/{t/4},7.2/{3t},9.6/{4t}}{
+ \draw[ink] (\a,0)--(\a,-.09) node[below] {$\b$};}
+ \node[amber] at (3.9,.24){failed test at scale $t$};
+ \draw[sea,thick] (0,.58)--(0,.69)--(9.6,.69)--(9.6,.58);
+ \node[sea,above] at (4.8,.68){interior count at scale $16t$};
+ \node[slate,right] at (9.92,.24){distance from $a$};
+\end{tikzpicture}
+\end{center}
+Split $t=2^j\tau$ by $j\bmod4$. In each class, every earlier witness lies inside the next interior, since $3t<16t/4$. The witness annuli are disjoint, so there are at most $4(25h_0+1)$ active scales across all four classes. This remains true if a ball wraps around a torus. The word used for this count is the same for every $y$ and $t$. Its preimage before the edits may be different for every event.
+
+\lead{Sum before taking the expectation}At fixed $t$ there are at most $V(t/4)$ centers $y$ per anchor $a$. A cover of $[-t/4,t/4]^2$ by at most $9^2$ integer squares of side $t/16$, projected to $T$, gives $V(t/4)\le 2^8 V(t/8)$. Thus $24 V(t/4)/m<2^{15}$. The count just proved is pointwise on the exterior basis, so
+\[
+ \sum_{t,y:\,a\in B_{t/4}(y)}\frac{24}{m(t)}\Pi_a(y,t,2t,\alpha\beta)
+ \le 2^{15}\cdot4(25h_0+1)I .
+\]
+These operators commute with $K_{U_a}$. Multiply by it and sum over $a$ and three pairs. The extra scale $(\tau,3R)$ costs at most $3\cdot 2^{15}\cE$. Together the energy terms cost less than $2^{36}\cE$.
+
+Finally, \eqref{eq:cover} bounds the coefficient of $\E|\cD|$ from the probability terms by
+\[
+ 3\tau^{-768}(6R+1)^2+3\sum_{j\ge0}(2^j\tau)^{-768}(4\cdot2^j\tau+1)^2
+ \le 2^9\tau^{-256},
+\]
+since $R\le \tau^{256}$. This proves \eqref{eq:quantum} with no factor of $\log M$.
+
+\grouphead{6}{From local counts to the uniform bound}{Counting the excess and closing the proof}
+
+\topic{6.1}{An integer deficit and a local comparison}
+
+For each word choose the following global assignment, regardless of local admissibility. Give each occupied spin with anchor $y$ to its endpoint of color $c(y)$ if present. Otherwise choose either endpoint by a fixed rule. The selected endpoint sends one unit to each of its six incident faces. This assignment is defined on every word. With $\ell(f)$ its total load, put
+\begin{equation}\label{eq:charge}
+ d(y)=2-\ell(U_y)-\ell(V_y),\qquad
+ d(B)=\sum_{y\in B}d(y),\qquad
+ \sum_y d(y)=2M-6|\sigma|=6(q-|\sigma|).
+\end{equation}
+The choice of endpoint may depend on distant spins. Each delivery nevertheless travels at most three anchor steps. A face anchored at $y$ has corners within two steps, and an incident edge has anchor within one further step.
+
+\lead{Support of the deficit}If $B_4(y)$ misses $\cD$, then the chosen color is constant there by connectivity and passes the tests. Each face at $y$ has one corner of that color. Exactly one occupied edge touches the corner and all possible senders use the chosen color. Thus each face gets one unit. The general bound $|d(y)|\le 2+6 V(3)<2^{10}$ gives
+\begin{equation}\label{eq:lone}
+ \sum_y |d(y)|\le 2^{10}V(4)|\cD|\le 2^{17}|\cD| .
+\end{equation}
+
+\sub{Comparing two counts inside a ball}
+Put $\Delta=\tau^5$, $w=2\tau$. Fix a patch at $x$ that admits the routing and has $\cF\cap B_{R-\Delta+4}(x)\ne\varnothing$. Abbreviate $B_a=B_a(x)$. Fix one routing throughout this argument and let $H(b)$ count its holes anchored in $B_b$, counting both faces at each anchor. For $R-\Delta\le a\le R$ with $a+w\le R$, we claim
+\begin{align}
+ d(B_a)\ \ge\ &\tfrac14 H(a-w)-18|\cA\cap B_{R+8}|\nonumber\\[-2pt]
+ &-18V(\tau+10)\big[H(a+w)-H(a-w)\big].\label{eq:sharp}
+\end{align}
+The routed shortfall in $B_a$ is at least $H(a-w)/4$. Both assignments give the same total of six per occupied spin. Thus a discrepancy in the ball total can come only from spins anchored at $y$ with $|\cd(x,y)-a|\le8$. The collar in \loc{4.4} covers these spins in both assignments. Each costs at most six, and at most three spins have a given anchor.
+
+If $B_{\tau+10}(y)$ contains a hole, its anchor lies in $B_{a+w}\setminus B_{a-w}$, since $\tau+18<w$. Each hole can be used by at most $V(\tau+10)$ anchors. Otherwise \loc{4.4} ensures the fixed routing agrees at $y$ with some color passing on $B_\tau(y)$. The maximizing color also passes there. If the assignments differ these are two distinct passing colors. Further, $b(y)\le 3R$ by proximity to a point of $\cF\cap B_{R-\Delta+4}$ and the Lipschitz bound. Thus $y\in\cA$. This proves \eqref{eq:sharp}.
+
+\lead{Sign of the comparison}If $L_{\rm route}$ and $L_{\rm global}$ are the loads summed over both faces at each anchor in the ball, then
+\[
+ d(B_a)=(2V(a)-L_{\rm route})+(L_{\rm route}-L_{\rm global}).
+\]
+It is the second difference that can be negative. A sender whose entire load lies inside the ball contributes zero to that difference, even if the two assignments use different faces.
+
+\topic{6.2}{Choosing a radius with few new holes}
+
+Keep the hypotheses of \eqref{eq:sharp}. For $b_0=R-\Delta+2\tau$ we have
+\begin{equation}\label{eq:seed}
+ H(b_0)\ge1,\qquad
+ H(b_0)\ge\frac{|\cF\cap B_{R/2}|}{V(\tau+10)} .
+\end{equation}
+Indeed, each site of $\cF$ in $B_{R-\Delta+4}$ forces a hole within $\tau+10$ by \loc{4.4}. These holes lie in $B_{b_0}$, and any one can account for at most $V(\tau+10)$ sites.
+
+Set $b_i=b_0+4\tau i$, $n=\lfloor(\Delta-2\tau)/(4\tau)\rfloor$ and $B_*=2^{12}\tau^2$. There is an $i<n$ with
+\begin{equation}\label{eq:shell}
+ H(b_{i+1})-H(b_i)\le H(b_i)/B_* .
+\end{equation}
+Otherwise $H(b_n)>(1+1/B_*)^n\ge 2^{\lfloor n/B_*\rfloor}$. But $n\ge \tau^4/8$, so $\lfloor n/B_*\rfloor>65541$, whereas $H(b_n)\le 2(2R+1)^2<2^{65541}$. This contradiction uses the seed in \eqref{eq:seed} and the fixed patch size, independently of $M$.
+
+Use $a=b_i+2\tau$. Then $a-w=b_i$, $a+w=b_{i+1}$. Since $18V(\tau+10)/B_*\le 162/4096<1/8$, equations \eqref{eq:sharp}--\eqref{eq:shell} yield
+\[
+ d(B_a)\ge \tfrac18 H(b_i)-18|\cA\cap B_{R+8}|
+ \ \ge\ \frac{|\cF\cap B_{R/2}|}{72\tau^2}-18|\cA\cap B_{R+8}|.
+\]
+\sub{One inequality for all patches}
+Set $\alpha_R=2^{-8}\tau^{-2}$ on disks and $\alpha_R=2^{-16}/P$ on annuli. For every word and center $x$, some integer $a_x\in[R-\Delta,R]$ satisfies
+\begin{align}
+ d(B_{a_x})\ge{}&\alpha_R|\cF\cap B_{R/2}|-18|\cA\cap B_{R+8}|\nonumber\\
+ &-2^{17}|\cS\cap B_{R+8}|-2^{12}V(R) I_x .\label{eq:local}
+\end{align}
+The routing case with a seed was just proved. There are three other cases. Here a seed means a point of $\cF\cap B_{R-\Delta+4}$.
+\begin{itemize}
+\item If there is no seed, take $a_x=R-\Delta$. The positive term is zero. Each nonzero $d(y)$ then requires a switch within four steps. Each switch can be charged at most $2^{10}V(4)\le2^{17}$, as in \eqref{eq:lone}.
+\item If $I_x=1$, choose $a_x=R$. Use $|d(y)|\le 2^{10}$ and $\alpha_R\le1$.
+\item In the annular loss case take $a_x=R$. All spins sending to $B_R$ lie in the patch. By \eqref{eq:row} and \eqref{eq:annloss},
+\begin{align*}
+ d(B_R)&\ge 2V(R)-6k_\Omega\\
+ &\ge J_0/2-21s-4s\big(100(T_0+s+1)+s\big)\ge R/4.
+\end{align*}
+Here $s<100P$, $R=P^8$, $T_0=P^{1/2}$. Since $V(R)\le4sR$, this pays the positive term of \eqref{eq:local}.
+\end{itemize}
+
+\topic{6.3}{Summing balls without a volume error}
+
+The selected radii may be completely correlated with the word. To sum \eqref{eq:local}, first fix the word, with no expectation. Let $n_y$ count the centers $x$ for which $y\in B_{a_x}(x)$. Regardless of how the radii were chosen,
+\[
+ V(R-\Delta)\le n_y\le V(R).
+\]
+Put $\delta_R=1-V(R-\Delta)/V(R)$. For this particular word,
+\begin{equation}\label{eq:coverage}
+ \sum_y d(y)\ge \frac1{V(R)}\sum_x d(B_{a_x}(x))
+             -\delta_R\sum_y |d(y)|.
+\end{equation}
+This is the identity $\sum_x d(B_{a_x}(x))=\sum_y n_y d(y)$ followed by the triangle inequality. The last term in \eqref{eq:coverage} is small relative to the counts in \eqref{eq:local}, even in the one-spin sector.
+
+\lead{Geometry of the loss}In both regimes $V(R/2)/V(R)\ge 1/8$ and $V(R+8)/V(R)\le 8$. The disk formula and \eqref{eq:row} respectively give
+\[
+ \delta_R\le
+ \begin{cases}
+ 4\Delta/R &\text{on disks},\\
+ (2\Delta+4s)/R &\text{on annuli}.
+ \end{cases}
+ \qquad 2^{17}\delta_R\le\alpha_R/16 .
+\]
+For disks $\Delta/R=\tau^{-27}$. For annuli $(2\Delta+4s)/R\le 402\tau^{-224}$. These bounds also show why the annular estimate can spend a coefficient of order $1/P$.
+
+\lead{Summation}Now sum the right side of \eqref{eq:local} over $x$. Each count at a fixed radius $u$ has total $V(u)$ times the size of its set. Substituting in \eqref{eq:coverage}, using \eqref{eq:lone} and $\cD=\cF\sqcup\cS$, gives
+\begin{equation}\label{eq:det}
+ 6(q-|\sigma|)\ge
+ \frac{\alpha_R}{16}|\cF|-2^{22}(|\cA|+|\cS|)-2^{12}\sum_x I_x .
+\end{equation}
+In detail the coefficient of $|\cF|$ is at least $\alpha_R/8-2^{17}\delta_R$, and the costs per switch and per ambiguity are bounded by $8\cdot2^{17}+2^{17}\delta_R$ and $8\cdot18$.
+
+\callout{\textbf{Why the support estimate is essential.} Bounding $|d(y)|$ by a constant at every site in \eqref{eq:coverage} would cost as much as $2^{10}\delta_R M$. The factor $\delta_R$ is fixed when the lattice grows. Instead, the actual error is at most $2^{17}\delta_R(|\cF|+|\cS|)$. The failed-site term has already been absorbed in \eqref{eq:det}. The switch term is controlled in \loc{6.4}.}
+
+For example, if $\cF$ is empty and the deficit is negative, \eqref{eq:det} still retains the contributions from switches, ambiguities and inadmissible patches. To omit all three would amount to assuming that every locally acceptable coloring extends globally.
+
+No quantum projector has been conditioned on the radii, the selected colors or the chosen routings. All choices in \loc{6.1}--\loc{6.3} occur in an inequality for a single classical word.
+
+\topic{6.4}{The uniform bound, including a single excess flip}
+
+Write $f=\E|\cF|$ and $z=\E(|\cA|+|\cS|)$. Equation \eqref{eq:quantum} gives $z\le\varepsilon(f+z)+2^{36}\cE$. Since $\varepsilon=2^9\tau^{-256}<1/2$,
+\[
+ z\le 2\varepsilon f+2^{37}\cE.
+\]
+Take the expectation of \eqref{eq:det} and use \eqref{eq:patch}. This gives
+\begin{align}
+ 6(q-\langle\kh\rangle)
+ &\ge (\alpha_R/16-2^{23}\varepsilon) f
+               -(2^{59}+2^{12}L/g)\cE \nonumber\\
+ &\ge (\alpha_R/32) f-2^{13}(L/g)\cE .\label{eq:finish}
+\end{align}
+Here $2^{23}\varepsilon\le\alpha_R/32$ even for $\alpha_R=2^{-16}/P$, and $L/g\ge2^{47}$. Dropping the remaining positive term proves \eqref{eq:target} in both large regimes, with room in the constant. The estimate applies to arbitrary pure states, hence also by linearity to mixtures.
+
+\sub{A sequence with exactly one extra spin}
+Take any sequence of the stated tori with $N\to\infty$, and any sequence of normalized states with $k=q+1$. For all sufficiently large members, \eqref{eq:finish} gives
+\begin{equation}\label{eq:one}
+ 2^{13}(L/g)\langle K\rangle\ge6+(\alpha_R/32)\E|\cF|\ge6 .
+\end{equation}
+There is no division by $M$ and no limit of a difference of extensive error bounds. In particular even states with $\E|\cF|\to0$ cannot have energy tending to zero. This is where a calculation of positive costs on individual finite lattices would be insufficient.
+
+\sub{Remaining volumes}
+The only tori left have $s<100P$ and $t_2\le1000C$. The determinant of the two periods is a nonzero multiple of $M$. The norm bound in \loc{A.4} implies $M\le st_2$, hence $N=3M<L$. This also shows that any sequence with $N\to\infty$ eventually lies in the large regimes.
+
+Appendix A excludes a zero mode in degree $q+1$ on these tori. A nonzero kernel vector of higher degree would give one in degree $q+1$ by successive applications of single-site raising operators. Indeed each $S_i^+$ commutes with all $Q_f$ and preserves the absence of occupied pairs on faces. Some $S_i^+$ acts nontrivially in positive degree since $\sum_i\|S_i^+\psi\|^2=k\|\psi\|^2$.
+
+The integral eigenvalue estimate of \loc{2.2} now gives $\cE\ge g$ in each sector above $q$, since the whole torus has fewer than $L$ spins and faces. Thus $\cE\ge(g/L)(k-q)$. Together with the crystal construction in \loc{1.3}, this proves Theorem 1. \hfill$\square$
+
+\callout{\textbf{Logical scope.} Equation \eqref{eq:one} is uniform for all large tori, including long thin ones. The all-sizes assertion also uses Appendix A. The plateau conclusion follows before any analysis of excitations at fixed $k=q$.}
+
+\grouphead{A}{Appendix A   /   Finite tori}{Excluding finite zero modes by short period lists}
+
+\topic{A.1}{A budget for the two period variables}
+
+\callout{\textbf{Proposition A.} On every torus of \loc{1.1}, the degree-$q+1$ kernel of $K$ is zero.}
+
+The open real norm ball of radius $s/2$ injects into the real torus. Its coordinate area is $3s^2/4\le M=3q$, so $5\le s\le2\sqrt q$ and $q\ge7$. Suppose a nonzero functional in degree $k=q+1$ exists. Use $G(\xi,z)$, $r$ and $n=q+1-r$ from \loc{3.1}. Here $\HH$ has two period coordinates. We will use two bounds on $r$ at different stages. First work on all vertices, before any restriction.
+
+\lead{Binary forms}A line of periods has one primitive representative $\lambda$ up to sign, primitive in $\Lambda$ even when its two coordinates have a common divisor. Set $A_\lambda=\rho(\lambda)$ and $p_\lambda=\de_{h_\lambda}G$ in the period variable, measured by translation at a variable base point. This degree is unchanged by scaling a nonzero direction. For any finite list of distinct lines,
+\begin{equation*}
+     \sum_\lambda(r-p_\lambda)\le r,\qquad
+     p_\lambda\le\min(r,A_\lambda).                                      \tag{A.1}\label{a:1}
+\end{equation*}
+Take one nonzero coefficient of $G$ in the $z$ variables. It is homogeneous of degree $r$ in two period coordinates. In a basis starting with $h_\lambda$, its exponent in the first variable is at most $p_\lambda$. The linear form vanishing on $h_\lambda$ therefore divides it to order at least $r-p_\lambda$. Distinct lines give relatively prime factors. A shortest walk proves the length cap by nilpotence. The same proof applies after any restriction in $z$ that leaves a nonzero polynomial, with degrees recomputed on that restriction.
+
+\sub{The improvement for nonaxial directions}
+By \loc{3.4}, on every translated shortest walk for $\lambda$, the order-$p_\lambda$ derivative in the period variable has degree at most $\floor{(A_\lambda-p_\lambda)/2}$ in the differences of the visited vertices. Coefficients and derivatives below are taken at variable base points.
+
+Suppose $n>0$ and $p_\lambda\ge A_\lambda-1$. The derivative of order $p_\lambda$ is nonzero and invariant in differences along every translated shortest path. For a nonaxial period, meaning $xy(x+y)\ne0$, two nonparallel step orientations occur. They form an integral basis and their translates generate all vertex differences. This contradicts $n>0$.
+
+\sub{The exceptional axial case}
+For an axial period the derivative depends only on sums on parallel rows, since all within-row differences are annihilated. Primitivity gives $A_\lambda$ vertices per row. Consecutive row differences span the row-sum space, sum to zero and each lift to one edge. Inserting a given consecutive difference twice gives zero since it lifts to two copies of the same edge. Thus evaluations factor through the square-zero algebra on $M/A_\lambda$ variables modulo their sum. The identity in \loc{3.4} with $j=0$ gives $2n\le M/A_\lambda$. All axial lengths are multiples of three and at least six. In particular,
+\[
+       n>q/4\quad\Longrightarrow\quad p_\lambda\le A_\lambda-2
+       \quad\text{on every line}.                                      \tag{A.2}\label{a:2}
+\]
+
+\lead{Order of application}The nonaxial improvement needs only $n>0$. The uniform two-step improvement \eqref{a:2} needs $n>q/4$. The lattice analysis in \loc{A.5}--\loc{A.7} verifies this prerequisite before applying any bound that uses it.
+
+\topic{A.2}{The area required by the additional cuts}
+
+Suppose $n\ge2$. Choose a smallest set of centers $S$ such that $G$ on $U_S$ is nonzero, keeping $\xi$ variable. Call its $\ell$ centers marks. The restriction, extending coordinates by zero off $S$, has the form
+\[
+                    G|_{U_S}=\left(\prod_{u\in S}z_u\right) B(\xi,z),
+                    \qquad d=\deg_z B=n-\ell .
+\]
+A coordinate hyperplane gives a smaller support. Its linear factor must divide every coefficient. For $\ell\ge3$ the factors are pairwise nonproportional. For $\ell=2$ they are opposite and homogeneity with $n\ge2$ suffices. A one-point support is impossible. Degrees in any direction add on nonzero products. A pair difference uses two degrees in the prefactor. Therefore $S$ is independent and, for any tree $\mathcal T$ on $S$,
+\begin{equation*}
+                 d\le\sum_{uv\in\mathcal T}(\dist_T(u,v)-2).               \tag{A.3}\label{a:3}
+\end{equation*}
+The tree differences are a basis. The degree of $B$ in each basis direction is bounded by that edge's summand.
+
+\sub{Reserving the stars of the marks}
+Apply the construction in \loc{3.2} to a nonzero coefficient of the restriction, after fixing the period variable so that the product is nonzero. Reserve all singleton cuts of the independent marks. The residual $B$ descends to the graph obtained by contracting the edges incident to the marks. A nonzero lifted product provides $d$ additional disjoint cuts, each separating two of the original marks. No such cut uses an edge of a reserved star.
+
+A mark has six incident spins. Since the faces incident to distinct marks are disjoint, there are $6\ell$ faces already in use. To pay for additional factors we need a stronger per-cut estimate than the six faces of an elementary loop.
+
+\sub{A discrete perimeter proof}
+Every triangle has zero or two sides in a cut. Disjoint cuts use disjoint triangles, and each cut gives disjoint simple honeycomb cycles. A winding component costs at least $2s$ faces because two dual steps move a like face at most one center step. An oriented cut bounds a union of dual cells, so a single winding component cannot occur with only contractible components. Its homology would be nonzero. Two cost at least $4s\ge20$.
+
+Otherwise, for an extra cut, some component bounds a disk containing a mark. If all marks lay outside the outermost disks they would be on the same side. Lift that disk to the plane. It contains the marked cell and its six neighbors since the star edges are reserved. In each of the three primal line directions these seven centers meet three parallel lines. Each such line must leave the disk at both ends through distinct crossing edges. This gives $3\cdot3\cdot2=18$ faces per extra cut. Singleton stars use six. Thus with $m=q-\ell$,
+\begin{equation*}
+  6\ell+18d\le6q,\qquad 2d\le r-1,\qquad
+  m=r-1+d\le\tfrac32(r-1).                                               \tag{A.4}\label{a:4}
+\end{equation*}
+
+In particular $\ell\ge2$, $m\le q-2$ and $r\ge1$. In the perimeter count each crossing edge corresponds to one edge of the dual cycle, whose length equals its number of visited faces. Even if the disk wraps far in its planar lift, all counted steps belong to that one lifted boundary and project injectively on it.
+
+\topic{A.3}{The price of a winding walk after restriction}
+
+Assume $n>q/4$ for this section, so $n\ge2$. From now on $p_\lambda$ in a restricted argument is the degree on $U_S$. The budget \eqref{a:1} still holds and the caps \eqref{a:2} can only improve. For a nonprimitive displacement use the degree on its line.
+
+\sub{Free moves around marks}
+Assign cost zero to a primal edge incident to a mark and one to every other edge. A closed walk of displacement $\lambda$ has cost at least $p_\lambda$, with zero assigned to zero displacement. Indeed, take a simple essential cycle of length $A$ through $b$ marks. They are independent, so its cost is $A-2b$. With at most one mark use \eqref{a:2} on the primitive line. Otherwise the restricted derivative of order $p_\lambda$ is nonzero and retains every singleton factor. Along differences among the $b$ visited marks, each visited coordinate has degree one. Their product forces degree at least $b$. The walk estimate in \loc{3.4} gives $2b+p_\lambda\le A$.
+
+General walks split at repeated vertices. Displacements add, and the directional degree is subadditive. Backtracking only adds nonnegative cost. We may also make an edge between two neighbors of a mark free. The two steps via the mark preserve displacement, since the detour bounds a triangle. The local incidence holds without wraparound because $s\ge5$.
+
+\sub{Averaging the walks}
+The two triangles sharing a spin of orientation $v$ have third corners separated by $D_v$ up to sign. Put
+\[
+\begin{array}{c|ccc}
+ v &(1,0)&(0,1)&(1,-1)\\ \hline
+ D_v &(1,-2)&(2,-1)&(1,1)
+\end{array}
+\qquad b_v=|\{u\in S:u-D_v\notin S\}|.
+\]
+Each mark makes two incident and two opposite edges free in orientation $v$. The two groups cannot overlap by independence. Of the opposite edges, $\ell-b_v$ were counted twice, once per predecessor pair. The two opposite corners are distinct and $2D_v$ is not a period since $\rho(2D_v)=4<s$. Exactly $3\ell+b_v$ of the $3q$ edges in that orientation are free.
+
+Translate a shortest path for $\lambda$ through all $3q$ centers. At each step, every edge in its orientation occurs once, even when steps or vertices of the projected walk repeat. For its orientations $v_i$ we obtain
+\begin{equation*}
+          3q\,p_\lambda \le 3m A_\lambda-\sum_i b_{v_i}.                  \tag{A.5}\label{a:5}
+\end{equation*}
+For $t_2$ the shortest independent length relative to a shortest period, the two corresponding degrees sum to at least $r$ by \eqref{a:1}. Dropping the deduction in \eqref{a:5} gives
+\[
+                        rq\le m(s+t_2),\qquad m>0 .                      \tag{A.6}\label{a:6}
+\]
+\smallskip
+\begin{minipage}{.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.06]
+ \fill[mist] (-.6,0)--(0,1.039)--(.6,0)--(0,-1.039)--cycle;
+ \draw[slate] (-.6,0)--(0,1.039)--(.6,0)--(0,-1.039)--cycle;
+ \draw[ink,line width=1.7pt] (-.6,0)--(.6,0);
+ \draw[amber,->,densely dashed,thick] (0,.93)--(0,-.91);
+ \node[amber] at (.78,-.56){\small$D_v$};
+ \foreach \i in {-1,1}{\fill[sea] (0,1.039*\i) circle(2.8pt);}
+ \node[left,ink] at (-.6,0){\small$0$};
+ \node[right,ink] at (.6,0){\small$e_1$};
+ \node[right=2pt,sea] at (0,1.039){\small$e_2$};
+ \node[right=2pt,sea] at (0,-1.039){\small$e_1-e_2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}
+\small\color{slate}
+For $v=e_1$ the horizontal edge is opposite to both teal marks. The detour through either mark costs zero. The same edge therefore appears twice among the free opposite edges. The downward displacement is $D_v=(1,-2)$. A vanishing $b_v$ would require a complete orbit of these displacements.
+\end{minipage}
+
+\topic{A.4}{Why every orientation has a missing predecessor}
+
+\sub{Two short independent directions}
+The inequality $|\det(x,y)|\le\rho(x)\rho(y)$ follows by testing the vertices of the two unit hexagons. By a lattice symmetry put a shortest period at $w=(a,b)$ with $a\ge b\ge0$, $a+b=s$. It is primitive in $\Lambda$, hence extends to a basis of determinant $M=3q$. Shift the second vector by a multiple of $w$ until its coordinate sum is $h\in[0,s)$. All vectors completing this oriented basis have the form
+\begin{equation*}
+ v(t)=\left(\frac{at-M}{s},\frac{bt+M}{s}\right),\quad t=h+js,\quad
+ A(t)=\max\left\{|t|,\frac{M+bt}{s},\frac{M-at}{s}\right\}.                 \tag{A.7}\label{a:7}
+\end{equation*}
+Here $A(t)$ is the norm. The vectors are primitive and give distinct lines, also distinct from $w$. For $t=h,h-s$ the smaller of $bh$ and $a(s-h)$ is at most $ab$. Thus
+\[
+ t_2\le\max\{s,M/s+ab/s\}\le\max\{s,3q/s+s/4\}<2q/3+1.
+\]
+Indeed $2\sqrt q<2q/3+1$ for $q\ge7$. The second entry decreases on $[5,2\sqrt q]$ and $3q/5+5/4<2q/3+1$.
+
+\sub{Why every component pays}
+Assume again $n>q/4$. From \eqref{a:4}--\eqref{a:6}, $m\le q-2$ and
+\[
+              \frac{qr}{m}\ge\frac{2q}{3}+\frac qm>\frac{2q}3+1.
+\]
+By \eqref{a:5} each of the two short independent lines has $p_\lambda\le m A_\lambda/q<r$. If any period line had degree zero, it would consume the entire budget in \eqref{a:1}, leaving no room for a deficit on a different line. At least one of the two short lines would be different. Thus \textbf{every nonzero period direction has positive degree}.
+
+Join marks at graph distance two. In any fixed orientation each component has a missing predecessor. Otherwise iteration of $-D_v$ stays in the component and returns to the starting mark on the finite torus. Realize each step as two unit edges between its marked ends, of total cost zero. This gives a zero-cost walk with nonzero lifted displacement $-jD_v$, contradicting the walk bound in \loc{A.3}. If $d>0$, \eqref{a:3} requires at least two components. Hence $b_v\ge2$ for every $v$ in this case.
+
+\sub{What a short list of periods must accomplish}
+For $l\ge2$ distinct period lines of lengths $A_i$ define $H=(\sum_{i=1}^l A_i)/(l-1)$. Before restriction, \eqref{a:1} always gives $r\le H$. After restriction, \eqref{a:1} and \eqref{a:5} require $H\ge qr/m$. For $d=0$ the latter is $q+q/m>q+1$. For $d>0$ every $b_v\ge2$, so
+\begin{equation*}
+ H\ \ge\ \frac{3qr}{3m-2}\ \ge\
+ Z(q):=\frac{2q}{3}+\frac{13q}{9q-24}.                                  \tag{A.8}\label{a:8}
+\end{equation*}
+The last inequality uses $r\ge1+2m/3$ and $m\le q-2$. Indeed $(l-1)r\le\sum_i p_i\le(3m-2)\sum_i A_i/(3q)$, and $q(3+2m)/(3m-2)$ decreases with $m$.
+
+\topic{A.5}{Covering lattice shapes by short lists}
+
+Choose the list from the lattice alone before applying the restriction argument. If $q\ge11$ and $H<Z(q)$, then $H<3q/4+1$ because $13q/(9q-24)\le q/12+1$. Thus the \emph{unrestricted} bound $r\le H$ gives $n=q+1-r>q/4$. Now \loc{A.2}--\loc{A.4} apply and give a contradiction for both $d=0$ and $d>0$. We give explicit lists for the remaining shapes in \loc{A.6} and \loc{A.7}.
+
+\sub{A generic list of three}
+Take $w,v(h),v(h-s)$ in \eqref{a:7}. The sum $A(h)+A(h-s)$ is convex on $[0,s]$. At either endpoint it is at most $2M/s+a$, since $M/s\ge3s/4$ and $a\ge s/2$. Hence
+\begin{equation*}
+            H\le(s+a)/2+3q/s\le s+3q/s.                                 \tag{A.9}\label{a:9}
+\end{equation*}
+For $s\ge9$, $q\ge25$, convexity of $s+3q/s$ on $[9,2\sqrt q]$ gives the upper bound $\max(9+q/3,7\sqrt q/2)<2q/3+13/9<Z(q)$. The difference from $7\sqrt q/2$ is already positive at $25$ and increasing. For $21\le q\le24$ only $s=9$ remains in this range. A shortest axial vector would have $A(h)=\max(h,3q/s)<s$. Thus compatibility forces $(a,b)=(6,3)$, and $H\le15/2+q/3<Z(q)$.
+
+\sub{Shorter circumferences}
+The following estimates leave just a short range for each $s$. They concern the torus itself. The determinant bound gives $s^2\le4q$ by the area argument in \loc{A.1}.
+\begin{itemize}
+\item For $s=8$ the possibilities are $(4,4)$ and $(7,1)$. The former gives $6+3q/8<Z(q)$ for $q\ge16$. The latter gives $15/2+3q/8<Z(q)$ for $q\ge21$.
+\item For $s=7$ we have $(5,2)$, giving $6+3q/7<Z(q)$ for $q\ge19$.
+\item For $s=6$ and $(3,3)$, $H\le9/2+q/2<Z(q)$ for $q\ge18$. For $(6,0)$, $q$ is even, $q\ge12$ and $A(h)=q/2$. As third line use the shorter of $v(h-s),v(h+s)$. Its excess over $q/2$ is
+\[
+       \min(6-h,\max(0,h+6-q/2))\le\max(0,6-q/4).
+\]
+Thus $H\le(6+q+\max(0,6-q/4))/2<Z(q)$ for $q\ge16$.
+\end{itemize}
+All comparisons with $Z$ here can be checked at the indicated lower endpoint and by slopes, using $Z'(q)=2/3-312/(9q-24)^2$. In the axial case $q\ge12$ follows from shortest length since $h<6$.
+
+\sub{Circumference five}
+Now $(a,b)=(4,1)$. Put $B=\lceil3q/5\rceil$, $h=5B-3q$. For $q\ge21$, the four companions $v(h+5j)$ for $j=-1,0,1,2$ have lengths $B+4-h,B,B+1,B+2$. This follows by substitution, since $B\ge13$ and $h\le4$. With $w$, they give $H=(12+4B-h)/4\le3+3q/5<Z(q)$, the last comparison holding at 21 with increasing margin.
+
+\topic{A.6}{The remaining short circumferences}
+
+For transparency, the entries below can be regenerated using only
+\[
+ 0\le h<s,\qquad ah\equiv3q\pmod s,\qquad
+ u=(ah-3q)/s,\quad 2u\equiv h\pmod3 .
+\]
+The last condition enforces color compatibility of $(u,h-u)$. Reject a proposed shortest period if $A(h)$ or $A(h-s)$ is less than $s$. Other translates have absolute coordinate sum at least $s$. A vector of determinant magnitude at least $2M$ against $w$ has norm at least $2M/s>s$ by the determinant bound in this norm. That bound follows by checking the vertices of the unit hexagon.
+
+\sub{Residual shapes at circumferences six through eight}
+Each list includes $w$. The other entries are chosen from $A(h+js)$ for $-2\le j\le2$. A dash means the proposed shortest length is impossible. The label \emph{Done} means $H<Z(q)$ and $q\ge11$. A number directs the reader to a row in \loc{A.7}.
+\begin{center}\small
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$(a,b)$&$q$& $h$ & Lengths or contradiction & Result\\ \midrule
+$(7,1)$ &16,17,18&0,5,2&$A(h)=6,7,7$ respectively& ---\\
+        &19,20&7,4&$(8,8,8)$ or $(8,8,11)$&Done\\
+$(5,2)$ &13&5&$7,7,7$&11\\
+        &14&0&$A(h)=6$&---\\
+        &15&2&$7,7,9$&Done\\
+        &16,17&4,6&$7,8,9$&Done\\
+        &18&1&$7,8,10$&Done\\
+$(6,0)$ &12&0,3&$6,6,6$ or $6,6,9,9$&Done or 8\\
+        &14&2,5&$6,7,8$&Done\\
+$(3,3)$ &9&1,3&$A(1)=5$ or $6,6,6$&--- or 4\\
+        &12&0,2&$6,6,9,9$ or $6,7,8,10$&8 or 9\\
+        &15&1,3&$6,8,10,11$ or $6,9,9$&Done or 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last three rows, $3\mid q$ by compatibility and $h\equiv q\bmod2$. Exchanging coordinates and negating the second vector allows $h$ to be replaced by $-h\bmod6$, so only $h\le3$ is shown.
+
+\sub{The remaining length-five lists}
+For $7\le q\le20$ use $h=5B-3q$ as in \loc{A.5}. The four companion lengths in the same order are exactly
+\[
+ B+4-h,\quad B,\quad \max(B+1,h+5),\quad \max(B+2,h+10).
+\]
+Take the smallest entries needed for the indicated list. For $q=7,\ldots,14$ these are rows $1,2,3,5,6,7,10,12$, respectively. For $q=16$ use row 14. The other possibilities, all with $H<Z(q)$, are
+\[
+\begin{array}{c|ccccc}
+ q&15&17&18&19&20\\ \hline
+ \text{lengths}&5,9,10,11&5,11,11,12&5,11,12,13&5,12,13,13&5,12,13,14 .
+\end{array}
+\]
+
+\topic{A.7}{Fourteen arithmetic rows and two ties}
+
+In every row below $H<q+1$, so $n>0$ before restriction. At least two listed lines are nonaxial by \eqref{a:7} and the values of $h$ in \loc{A.6}. In particular, length six at $q=9$ cannot be axial since $6\nmid27$. The nonaxial improvement in \loc{A.1} therefore gives
+\[
+     r\le H-4/(l-1)<3q/4+1,\qquad l=\text{number of listed lines}.
+\]
+Thus $n>q/4$ in every remaining case. This proves the prerequisite used in \loc{A.3}. The case $d=0$ is excluded by $H<q+1$.
+
+For $d>0$, insert $m\le 3(r-1)/2$ and $m\le q-2$ separately in \eqref{a:8}. Set $m_0=\min(q-2,\lfloor3(r-1)/2\rfloor)$. The possible integer range and a lower bound on the deficit are
+\[
+ \ceil{\frac{13H}{9H-6q}}\le r\le\floor{\frac{(3q-8)H}{3q}},\quad
+ D(r)=\sum_i\left[r-\min\left(r,A_i-2,\floor{\frac{(3m_0-2)A_i}{3q}}\right)\right].
+\]
+The range follows by solving $3qr\le (3m-2)H$ with each upper bound for $m$. By \eqref{a:1}, \eqref{a:2} and \eqref{a:5}, only $D(r)\le r$ can survive. The last column follows the order of $r$.
+\begin{center}\small
+\begin{tabular}{@{}rrlcrl@{}}
+\toprule
+Row&$q$ & Period lengths & $H$ & $r$ & $D(r)$\\ \midrule
+1&7&5,5,5&$15/2$&4&6\\
+2&8&5,5,6&8&5&\textbf{5}\\
+3&9&5,6,7,8&$26/3$&5,6&7,8\\
+4&9&6,6,6&9&5,6&6,\textbf{6}\\
+5&10&5,6,7&9&6&8\\
+6&11&5,7,8,9&$29/3$&6,7&9,8\\
+7&12&5,8,8,9&10&none&---\\
+8&12&6,6,9,9&10&none&---\\
+9&12&6,7,8,10&$31/3$&7,8&9,10\\
+10&13&5,8,9&11&7,8&8,10\\
+11&13&7,7,7&$21/2$&none&---\\
+12&14&5,9,10,10&$34/3$&9&10\\
+13&15&6,9,9&12&9&11\\
+14&16&5,10,11,12,12&$25/2$&10&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the ties $m=m_0=6,7$ respectively, since reducing it by one violates $3qr\le(3m-2)H$. Both have $\ell=d=2$. Equation \eqref{a:3} would require marks at distance at least four.
+
+\lead{Row 2}The basis $(4,1),(-4,5)$ gives quotient label $x-4y\bmod24$. At radius three, rows $y=0,-1,-2,-3$ contain labels $0$--$3$, $2$--$7$, $7$--$11$, $12$--$15$. Negation covers the rest.
+
+\lead{Row 4}The basis $(3,3),(-3,6)$ generates three times the color lattice. Reduce both coordinates to $-1,0,1$. For nonnegative residues use the pair and the two choices decreasing one coordinate by three. All have norm at most three and realize the three lifts modulo the period lattice. Negate for nonpositive residues. For $(1,-1)$ use it, $(-2,-1)$ and $(-2,2)$, and negate for the reverse. Both diameters are at most three. This contradicts \eqref{a:3} and proves Proposition A.\hfill$\square$
+
+\grouphead{B}{Appendix B   /   Neutral excitations}{Neutral excitations and the three crystal states}
+
+\topic{B.1}{A separate comparison at fixed magnetization}
+
+Theorem 1 compares different sectors. We now consider changes within $k=q$. Let $E=\langle\psi,K\psi\rangle$ and let $\psi(w)$ be the amplitude on the word $w$. The area bound of \loc{A.1} gives $q\ge7$.
+
+\sub{The three product spaces}
+A star consists of the six edges incident to a triangular site. Let $W_a$ be the set of words choosing one edge on every star of color $a$ and no others. Same-color stars are disjoint as spin sets. Label the choices on each star cyclically from 0 to 5. Thus $W_a$ is a copy of the Cartesian graph $C_6^{\square q}$. The normalized crystal $X_a$ has amplitudes
+\[
+ X_a(w)=6^{-q/2}\sgn_a(w),\qquad
+ \sgn_a(w)=(-1)^{\sum_j i_j(w)}\qquad (w\in W_a)
+\]
+and zero elsewhere. Every face has a unique corner of color $a$. The two choices on that corner cancel, and a word has at most one occupied edge per face. Hence $KX_a=0$.
+
+Set $W=\bigcup_a W_a$, $\X=\operatorname{span}\{X_a\}$, and let $P_{\out}$ project off the coordinate space of $W$. Let $H$ be the words occurring in two supports and $\mathcal U_a=W_a\setminus H$. A word in $W_a\cap W_b$ is exactly a perfect matching of the $a$ and $b$ sites using edges of type $ab$. Triple overlaps are impossible. A word using both incident types in $W_a$ lies only there, so the three crystal vectors are linearly independent.
+
+\lead{Physical rows}For a face $f$ and a set $\xi$ of $q-1$ edges outside $f$, let
+\begin{equation}\label{eq:physical}
+ R(f,\xi)=\sum_{e\in f}\psi(\xi\cup\{e\}).
+\end{equation}
+This is exactly the coefficient of $Q_f\psi$ at the word $\xi$. Half the sum of $|R|^2$ over any set of distinct pairs $(f,\xi)$ is at most $E$. This uses positivity of the other terms. Distinctness concerns the physical pair, even when two colors select the same equation.
+
+\callout{\textbf{Proposition B.} Write $o=\|P_{\out}\psi\|^2$. For every vector in the sector $k=q$, on all the tori under consideration,
+\begin{equation}\label{eq:neutral}
+       \dist(\psi,\X)^2\le 7E+8o .
+\end{equation}
+In the two large regimes, the argument of \loc{B.5} controls $o$ by a constant times $E$. There the sector kernel is exactly $\X$, and the gap above it has a uniform positive lower bound.}
+
+The distinction between the two statements is essential. With $o=0$ one obtains a bound on the compression to the coordinate space of $W$. A vector in the full sector can also use amplitudes outside $W$ to cancel terms in the rows. We keep this third amplitude throughout.
+
+\topic{B.2}{Removing the shared configurations}
+
+Fix a color $a$. Call the vertices in $H\cap W_a$ the removed vertices of the product graph. The subgraph induced by $\mathcal U_a$ retains precisely the edges joining two exclusive words.
+
+\lead{Disjoint neighborhoods}A removed word of type $ab$ has $2q$ distinct product neighbors. Each has $q-1$ edges of type $ab$ and one of type $ac$, with $c$ the third color. Its majority type determines $b$, and the minority edge identifies the changed star. The remaining $q-1$ edges identify the unique missing $b$ site. The only possible reverse move joins that site to the changed star. Thus the neighbors are exclusive, and no exclusive vertex neighbors two removed vertices. The period assumption ensures the two adjacent $ab$ options have distinct $b$ endpoints.
+
+\sub{A Poincaré inequality on the remaining graph}
+Let $u:\mathcal U_a\to\mathbb C$ have zero sum. Write $D(u)$ for the sum of $|u(x)-u(y)|^2$ over unordered internal edges. We prove
+\begin{equation}\label{eq:graph}
+ \sum_{\mathcal U_a}|u|^2\le \left(1+\frac{2}{q-1}\right)D(u).
+\end{equation}
+Extend $u$ to $F$ on the whole graph by assigning to each removed vertex $h$ the mean of $u$ on its neighbors $N_h$. The full graph Laplacian has first positive eigenvalue one. Indeed, each cycle has eigenvalues $0,1,1,3,3,4$, and Fourier products add them. Therefore
+\[
+ \sum_{\mathcal U_a}|u|^2\le\sum_{W_a}|F-\operatorname{avg} F|^2
+ \le D(u)+\sum_h\sum_{x\in N_h}|u(x)-F(h)|^2 .
+\]
+The first inequality follows by restricting the variance to $\mathcal U_a$ and using the zero mean there.
+
+\lead{Cost of extending across a removed vertex}Group $N_h$ into $q$ pairs by changed coordinate. Join two neighbors in an auxiliary graph if they changed different coordinates. Its Laplacian is $(2q-2)I-\mathbf1\mathbf1^*+\bigoplus_{j=1}^q\mathbf1_2\mathbf1_2^*$. On mean-zero data this is at least $(2q-2)I$. Hence
+\[
+ \sum_{x\in N_h}|u(x)-F(h)|^2\le
+ \frac{1}{2q-2}\sum_{\{x,y\}\text{ joined in }N_h}|u(x)-u(y)|^2 .
+\]
+For a joined pair perform both coordinate moves from $h$ to obtain $z$. It has $q-2$ majority choices and two minority choices, hence belongs to $\mathcal U_a$. Use the path $x,z,y$, bounding its squared endpoint difference by twice the sum of the two edge costs.
+
+Each directed step $x\to z$ from a neighbor toward the double change determines $h$ by the disjoint-neighborhood property, and then determines $y$ by undoing the first change. Thus an undirected edge is charged at most twice over all $h$, once per orientation. The extension cost is at most $4D(u)/(2q-2)$, proving \eqref{eq:graph}.
+
+\topic{B.3}{Counting each physical equation once}
+
+Subtract from $\psi$ a vector in $\X$ so that the signed amplitudes on each $\mathcal U_a$ have mean zero. Explicitly, take
+\[
+ \phi=\psi-\sum_a m_a X_a,\qquad
+ m_a=\frac{6^{q/2}}{|\mathcal U_a|}\sum_{w\in \mathcal U_a}\sgn_a(w)\psi(w).
+\]
+The supports $\mathcal U_a$ are exclusive, so these choices work simultaneously. Neither the outside amplitudes nor the energy change. The subtraction need not be an orthogonal projection. With $u_a=\sgn_a\phi$ on $\mathcal U_a$, write
+\[
+ S=\sum_a\sum_{\mathcal U_a}|\phi|^2,\qquad T_H=\sum_H|\phi|^2,\qquad
+ \dist(\psi,\X)^2\le \|\phi\|^2=S+T_H+o .
+\]
+All rows below use $\phi$. Signs reverse across a product edge, so $D(u_a)$ uses the squared \emph{sum} of its two physical amplitudes.
+
+\sub{Internal rows}
+An internal product edge at an $a$ star changes the chosen spin between consecutive edges $ab$ and $ac$ on a face $f$. The other $q-1$ choices form the exterior $\xi$. The third word adds the $bc$ edge. It cannot lie in $W_a$. If it belonged to $W_b$, replacing $bc$ by $ab$ would retain exactly the same $b$ endpoint and give a shared word. The same applies to $W_c$. Thus the third word lies outside $W$.
+
+The two exclusive words of the same color and the outside word specify a unique internal row in the sum over colors. Conversely the face and exterior identify the product edge. An outside word contributing at color $a$ has exactly one edge missing $a$. Removing that edge identifies the unique omitted $a$ star, hence at most one incident face and one row. Across colors the three counts of edges missing each color sum to $q$. Since $q\ge7$, at most two counts can be one. This proves a total multiplicity of at most two.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \dx/\labeltext in {0/{Internal row},6.9/{Shared row}}{
+\begin{scope}[xshift=\dx cm]
+ \draw[ink,thick] (0,0)--(4,0)--(2,1.45)--cycle;
+ \node[above,ink] at (2,1.48){$a$};
+ \node[below left,ink] at (0,0){$b$};
+ \node[below right,ink] at (4,0){$c$};
+ \node[below,ink,font=\small\bfseries] at (2,-.55){\labeltext};
+\end{scope}}
+\node[fill=white,text=sea] at (1,.74){$\mathcal U_a$};
+\node[fill=white,text=sea] at (3,.74){$\mathcal U_a$};
+\node[fill=white,text=amber] at (2,0){outside};
+\node[fill=white,text=amber] at (7.9,.74){$H$};
+\node[fill=white,text=sea] at (9.9,.74){$\mathcal U_a$};
+\node[fill=white,text=sea] at (8.9,0){$\mathcal U_b$};
+\end{tikzpicture}
+
+{\small\color{slate}Each edge label describes the word obtained by adding that edge to the fixed exterior.}
+\end{center}
+Let $E_i$ be half the sum of squared moduli of internal rows. For endpoint amplitudes $x,y$ and third amplitude $v$, use $|x+y|^2\le 2|x+y+v|^2+2|v|^2$. Thus
+\begin{equation}\label{eq:exclusive}
+ S\le \left(1+\frac{2}{q-1}\right)\sum_a D(u_a)
+ \le \left(1+\frac{2}{q-1}\right)(4E_i+4o).
+\end{equation}
+
+\topic{B.4}{Restoring the shared amplitudes}
+
+Each shared word $h$ of type $ab$ gives $2q$ physical rows, from its $q$ edges and the two incident faces of each. Changing the $ab$ edge on such a face to $ac$ gives an exclusive word of $\mathcal U_a$, and changing it to $bc$ gives an exclusive word of $\mathcal U_b$. Both facts follow from the remaining $q-1$ edges of type $ab$ and the unchanged endpoint at the selected star.
+
+These rows are distinct since each has exactly one shared word and each pair $(f,\xi)$ fixes the changed edge of that word. The rows are disjoint from the internal rows in \loc{B.3}. Each exclusive neighbor occurs in at most one shared row by the disjoint-neighborhood property in \loc{B.2}, since the two consecutive choices determine one face.
+
+Let $E_h$ be half the sum of squared shared rows, counted once, so $E_i+E_h\le E$. With $v$ the amplitude on the shared word and $x,y$ its two exclusive companions,
+\[
+ |v|^2\le 2|x+y+v|^2+4(|x|^2+|y|^2).
+\]
+Summing the $2q$ rows per word gives
+\begin{equation}\label{eq:shared}
+ 2q T_H\le 4 E_h+4S .
+\end{equation}
+Combining \eqref{eq:exclusive} and \eqref{eq:shared}, and writing $A_q=(1+2/q)(1+2/(q-1))$, yields
+\begin{align*}
+ \dist(\psi,\X)^2
+ &\le (1+2/q)S+(2/q)E_h+o\\
+ &\le 4 A_q E_i+(2/q)E_h+(4 A_q+1)o\\
+ &\le \tfrac{48}{7}E+\tfrac{55}{7}o
+ \le 7E+8o .
+\end{align*}
+Here $A_q\le A_7=12/7$. This proves \eqref{eq:neutral}. All comparisons are homogeneous in the original vector.
+
+\sub{A precise test for possible counterexamples}
+For one torus define $\gap$ as the minimum of $E$ over unit vectors perpendicular to $\X$ in $k=q$, and $B_{\rm opt}$ as the least nonnegative constant in $o\le B_{\rm opt} E$, allowing infinity. The two estimates
+\[
+ \frac{1}{7+8 B_{\rm opt}}\le\gap,\qquad
+ B_{\rm opt}\le \frac{1}{\gap}
+\]
+hold with the usual extended-value conventions. The second follows because $P_{\out}$ annihilates $\X$ and $K$ annihilates $\X$. Thus uniform boundedness of $B_{\rm opt}$ is equivalent to a uniform positive $\gap$.
+
+\callout{\textbf{Necessary condition for gap collapse.} A normalized state perpendicular to the three crystals with $E\to0$ must have $\liminf o\ge 1/8$. In particular, concentration on the union of the three supports cannot yield such a sequence.}
+
+\topic{B.5}{Controlling the weight outside all three supports}
+
+\sub{The missing term in the full space}
+Work in either large regime. For a normalized vector in $k=q$ let $f=\E|\cF|$ and $z=\E(|\cA|+|\cS|)$. The retained term in \eqref{eq:finish} and the switch bound in \loc{6.4} give
+\[
+ f\le\frac{2^{18}L}{g\underline\alpha}E,\qquad
+ z\le 2\varepsilon f+2^{37}E,\qquad
+ \underline\alpha=2^{-16}/P\le\alpha_R .
+\]
+If a word has no failures in $\cF$ and no switches, the selected color is constant by connectivity. It passes at every site and hence the word lies in $W$. Thus on individual words $\ind_{\sigma\notin W}\le|\cF|+|\cS|$. Taking expectations, then using homogeneity, yields
+\begin{equation}\label{eq:outside}
+ o\le B E,\qquad B=\frac{2^{20}L}{g\underline\alpha}.
+\end{equation}
+This step uses the full inequality \eqref{eq:finish}. Its weaker consequence \eqref{eq:target} alone gives no bound on $o$.
+
+\callout{\textbf{Conclusion in the two large regimes.} Every vector of unit norm orthogonal to $\X$ in $k=q$ has energy above the crystals at least $J/(7+8B)$ by \eqref{eq:neutral}. The three independent crystals therefore span the sector kernel. For a fixed $\mu=(3J-h)/J\in(0,c_*)$, the full finite-volume gap above their span is at least
+\[
+ J\min\{\mu,\ c_*-\mu,\ (7+8B)^{-1}\}.
+\]
+The first two quantities follow by comparing sectors as in \loc{1.3}.}
+
+We make no claim that the kernel in $k=q$ has dimension three on the bounded remainder. Appendix A rules out higher degrees there. It does not identify all vectors at equality.
+
+\sub{Why a simpler bound would fail}
+Take the exact crystal $X_b$ and view its amplitudes on the whole product graph $W_a$ for $a\ne b$. They are nonzero precisely on shared matchings. At least one exists by using a single edge direction throughout. Each such vertex is isolated from the other matchings and has $2q$ product neighbors at which those amplitudes vanish. The sum of squared signed differences is strictly positive even though $KX_b=0$. Thus it cannot be controlled by energy alone. Separating shared rows in \loc{B.3}--\loc{B.4} avoids this obstruction.
+
+\grouphead{C}{Appendix C   /   Fixed blocks}{An alternative estimate for a specified block}
+
+\topic{C.1}{A filter on a fixed block of triangles}
+
+This appendix gives a useful independent check on the quantum mechanism. It treats one block at a time. The summation over scales in \loc{5.3} relies instead on its exterior multiplicity estimate.
+
+\lead{Lemma C}Let $\mathcal U$ be any set of up triangles. For an integer $m\ge1$ let $A$ project onto words with at least $m$ flips on these triangles, all of a single \emph{specified} edge type. Let $B$ be any orthogonal projector on spins outside these triangles. Then
+\begin{equation}\label{eq:filter}
+ \langle AB\rangle\le
+ 2(2/3)^m\langle B\rangle+\frac8m\sum_{f\in\mathcal U}\langle K_f\rangle .
+\end{equation}
+
+Put
+\[
+ H_{\mathcal U}=\tfrac12\sum_{f\in\mathcal U}Q_f^\dagger Q_f,\qquad
+ \delta=2(2/3)^m,\qquad G_m=\delta I+8H_{\mathcal U}/m.
+\]
+We prove $A\le G_m$ on the triangle spins. Up triangles are disjoint and both operators preserve the flip count on each of them. In a block with fixed counts, $A$ vanishes or is a rank-one projector $|v\rangle\langle v|$ onto the unique allowed word. In the latter case $\ell\ge m$ triangles have one flip each and all others are empty.
+
+On a one-flip triangle $\tfrac12 Q_f^\dagger Q_f$ is $3/2$ times the projector onto the uniform vector. The squared overlap of a specified occupied edge with this vector is $1/3$. Since the basis word $v$ factors over triangles, the spectral distribution of $H_{\mathcal U}$ in $v$ is $\tfrac32 X$, where $X\sim\operatorname{Bin}(\ell,1/3)$. The input state in the lemma is unrestricted.
+
+Conjugating the rank-one inequality by $G_m^{-1/2}$ reduces it to $\langle v,G_m^{-1}v\rangle\le1$. For $j\ge1$ use $1/j\le2/(j+1)$. Separating $X=0$ gives
+\begin{align*}
+ \langle v,G_m^{-1}v\rangle
+ &=\E\left[\frac{1}{\delta+12X/m}\right]\\
+ &\le \frac{(2/3)^\ell}{\delta}
+       +\frac{m}{12}\sum_{j=1}^{\ell}\frac{\Prob(X=j)}j\\
+ &\le \frac12+\frac m6\,\E\!\left[\frac1{X+1}\right]
+  =\frac12+\frac{m}{2(\ell+1)}\left(1-(2/3)^{\ell+1}\right)<1.
+\end{align*}
+The last equality follows by integrating $(2/3+t/3)^\ell$ over $[0,1]$. This proves the blockwise operator inequality. Tensor with the exterior projector and use $H_{\mathcal U}B\le H_{\mathcal U}\le\sum_{f\in\mathcal U}K_f$.
+
+\sub{Why the exterior condition matters}
+
+One cannot simply insert an event on the same spins for $B$ in \eqref{eq:filter}. Take the filled $\aC$ crystal and let $A$ specify $q$ flips, all of type $\aC\bC$, on the set of all up triangles. Then $\langle A\rangle=2^{-q}$ and $\langle K\rangle=0$. Setting $B=A$ would give $1\le2(2/3)^q$, false already for $q\ge2$.
+
+\topic{C.2}{Keeping the probability of a failure}
+
+Let $x$ be independent of the measured word and uniform on $T$. Write $\mathcal M_u(y)$ for the event that two or more colors pass on $B_u(y)$ and $F_D(x)$ for $x\in\cF_D$. Set $p_D=\PP(F_D(x))$ and $\eta=\cE/M$.
+\lead{Joint estimate}For each fixed offset $z\in T$, radius $D\ge0$ and integer $u\ge2^{12}$,
+\begin{equation}\label{eq:joint}
+ \Prob\big(\mathcal M_u(x+z)\cap F_D(x)\big)
+ \le 2^{32}\big(e^{-u/2^{32}}p_D+\eta\big).
+\end{equation}
+
+If $u$ is at least the diameter, any color passing on $B_u(x+z)$ passes globally, so the intersection is empty. Otherwise choose once and for all a geodesic of length $u$ starting at zero. Translate it by $x+z$ and place four balls $C_i$ of radius $v=\floor{u/20}$ at distances $\floor{iu/5}$, $1\le i\le4$, along it. All lie in $B_u(x+z)$ and their radius-$(v+2)$ enlargements are pairwise disjoint.
+
+\lead{Exterior witnesses}For each $i$ define $B_i$ to be the event that for every color there exists a failed test in $B_D(x)$ outside the enlargement of $C_i$. This event depends only on spins anchored outside $C_i$ and implies $F_D(x)$. On $F_D(x)$ select a witness for each of the three colors. At least one enlarged ball misses all three. Consequently $F_D(x)\subseteq\bigcup_i B_i$. The operators in this union were fixed before measuring the word.
+
+\lead{How many flips are forced}If $\alpha,\beta$ pass on $B_u(x+z)$, every occupied spin anchored in $C_i$ has type $\alpha\beta$. The up faces with anchors in its concentric radius-$(v-3)$ ball have at least $V(v-3)/3$ distinct corners of color $\alpha$, since a corner belongs to three up faces. Each requires its own flip anchored in $C_i$, since no edge joins two corners of one color. Thus we may use
+\[
+ m=\ceil{V(v-3)/3}\ \ge\ V(u)/2^{20}\ \ge\ u/2^{20}.
+\]
+For the first inequality cover $[-u,u]^2$ by at most $106^2$ integer squares of side $\floor{u/50}$. Each lies in a ball of radius $v-3$, also after projection to $T$. The second follows from the geodesic.
+
+Apply Lemma C to the up faces anchored in $C_i$, with exterior event $B_i$. Take the union bound over four balls and three pairs of colors. Under uniform translation each energy sum averages to at most $V(v)\eta$, whereas $\Prob(B_i)\le p_D$. The resulting upper bound is $24(2/3)^m p_D+96V(v)\eta/m$. Since $\log(3/2)>1/3$ and $V(v)\le V(u)$, this implies \eqref{eq:joint}.
+
+\sub{What this estimate controls}
+The exponentially small term still carries $p_D$. Replacing this probability by one could introduce an error proportional to volume when the inequalities are summed over centers. Also, the energy term above has no summable decay in $u$. Using this bound separately at every doubled radius in \loc{5.1} could introduce a logarithmic loss. The changes of one triangle in \loc{5.2} and the multiplicity bound in \loc{5.3} address exactly this issue.
+
+\clearpage
+\renewcommand{\runtitle}{References and scope}
+\renewcommand{\refname}{\sffamily\color{ink}References}
+\pdfbookmark[0]{References and scope}{biblio}
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{7pt}
+\bibitem{jump}
+J.~Schulenburg, A.~Honecker, J.~Schnack, J.~Richter and H.-J.~Schmidt,
+\emph{Macroscopic magnetization jumps due to independent magnons in frustrated quantum spin lattices},
+\doi{10.1103/PhysRevLett.88.167207}{Phys.\ Rev.\ Lett.\ \textbf{88}, 167207 (2002)}.
+\arxiv{cond-mat/0108498}.
+
+\bibitem{linear}
+H.-J.~Schmidt,
+\emph{Linear energy bounds for Heisenberg spin systems},
+\doi{10.1088/0305-4470/35/31/302}{J.\ Phys.\ A\ \textbf{35}, 6545 (2002)}.
+\arxiv{cond-mat/0203270}.
+
+\bibitem{capponi}
+S.~Capponi, O.~Derzhko, A.~Honecker, A.~M.~L\"auchli and J.~Richter,
+\emph{Numerical study of magnetization plateaux in the spin-$1/2$ kagome Heisenberg antiferromagnet},
+\doi{10.1103/PhysRevB.88.144416}{Phys.\ Rev.\ B\ \textbf{88}, 144416 (2013)}.
+\arxiv{1307.0975}. See Fig.~3 and the accompanying discussion.
+
+\bibitem{schnack}
+J.~Schnack, J.~Schulenburg, A.~Honecker and J.~Richter,
+\emph{Magnon crystallization in the kagome lattice antiferromagnet},
+\doi{10.1103/PhysRevLett.125.117207}{Phys.\ Rev.\ Lett.\ \textbf{125}, 117207 (2020)}.
+\arxiv{1910.10448}.
+
+\bibitem{honecker}
+A.~Honecker, J.~Richter, J.~Schnack and A.~Wietek,
+\emph{Loop-gas description of the localized-magnon states on the kagome lattice with open boundary conditions},
+\doi{10.5488/CMP.23.43712}{Condens.\ Matter Phys.\ \textbf{23}, 43712 (2020)}.
+\arxiv{2008.10614}.
+
+\bibitem{motruk}
+J.~Motruk and A.~Mielke,
+\emph{Bose--Hubbard model on two-dimensional line graphs},
+\doi{10.1088/1751-8113/45/22/225206}{J.\ Phys.\ A\ \textbf{45}, 225206 (2012)}.
+\arxiv{1112.0131}.
+\end{thebibliography}
+
+\sub{Scope and reproducibility}
+The model has nearest-neighbor isotropic exchange at zero temperature and spin $1/2$. The field interval is a lower bound. We do not infer its exact width, a gap at the saturation point or the structure of phases at lower fields. The bulk assertion concerns the derivative of the ground-state energy density in the open interval.
+
+The argument uses no numerical spectrum of a macroscopic system. Appendix A gives all lists, rounding rules and last cases for the finite step. The accompanying code tests individual implications, including adverse examples, and recomputes the numerical tables. These checks do not certify the general mathematical estimates.
+
+\smallskip
+\hrule
+\smallskip
+{\small\color{slate}The derivation, exposition and computational checks were developed with AI assistance. This manuscript is offered for independent review. No priority or external certification is claimed.}
+\end{document}

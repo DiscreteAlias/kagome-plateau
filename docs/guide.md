@@ -1,62 +1,54 @@
-# A guide to the argument
+# Reading and revision guide
 
-[Overview](../README.md) · [Paper](../paper/kagome-plateau-review.pdf) · [Verification](testing.md)
+[Overview](../README.md) · [Manuscript](../paper/kagome-79.pdf) · [Source](../paper/kagome-79.tex) · [Checks](testing.md)
 
-There are two logical routes through the paper. Sections 1–12 establish the slope for sufficiently large tori, including long thin ones. Large compatible squares already give the two-dimensional bulk statement. Appendices A and B extend the same constant to the remaining finite tori. If the enumeration failed, that would put the all-sizes extension in question. The argument on large squares would still need to be assessed on its own merits.
+## A shorter route to the bulk question
 
-## The energy comparison
+Start with the [ten-page bulk guide](../paper/kagome-bulk-guide.pdf) and [its three estimates](bulk.md). Page 3 shares the disk argument with the manuscript. Pages 5–6 weight changes on disjoint triangles. Page 8 sums over centers before choosing a single shell. The guide uses its own constants and a large shortest-period hypothesis. It leaves the thin and bounded cases to the paper.
 
-Let $J>0$ denote the exchange, $h$ the magnetic field and $k$ the number of down spins. The saturated state has magnetization $N/2$. At $q=N/9$ the magnetization is $N/2-N/9=7N/18$. Divide by $N/2$ to obtain $7/9$.
+## What the plateau proof needs
 
-The key dimensionless quantity is the minimum energy per additional spin flip,
+Theorem 1 is on page 1. Section 1.3 derives the bulk consequence, assuming the theorem. For the proof itself, read pages 4–21, then Appendix A for the bounded remainder. Appendices B and C can be read separately. The same source contains every proof, figure, arithmetic row and reference.
 
-$$
-\inf_{T,\ k>q(T)}
-\frac{E_k(3J)-E_{\rm pol}(3J)}{J(k-q(T))}.
-$$
-
-Theorem 1 asserts this infimum is strictly positive. Even if every individual finite system has a positive cost, the infimum could in principle vanish as the size grows. And even a bound for the first added flip would leave open the possibility of binding many of them.
-
-Write $\delta=3J-h$. Relative to a filled crystal, a state with fewer flips costs at least $\delta(q-k)$. The proposed theorem gives a cost at least $(cJ-\delta)(k-q)$ for more flips. Both margins are positive for $0<\delta<cJ$. The thermodynamic step in [Section 1.1](../paper/kagome-plateau-review.pdf#page=2) passes to the energy density and takes its field derivative inside this open interval.
-
-## Four questions for a referee
-
-| Question | Argument to inspect | What would invalidate it? |
+| Pages | Question to check | Where the dependence ends |
 |---|---|---|
-| Can an allowed word avoid a six-vertex cost? | [Sections 3–6, pp. 4–7](../paper/kagome-plateau-review.pdf#page=4) | A polynomial obeying the distance constraints outside the cut span, a failure of the walk bound, or an annulus escaping both alternatives. |
-| How can a word pass every local test and still be overfilled? | [Example 7.2 and Lemma 7.3, pp. 8–9](../paper/kagome-plateau-review.pdf#page=8) | No contradiction arises from multiple colors passing. The lemma needs at least one color agreeing with the routing. |
-| Does the quantum estimate survive conditioning? | [Lemma 8.1 and Proposition 8.2, pp. 9–10](../paper/kagome-plateau-review.pdf#page=9) | Using an exterior event that reads even one spin in the chosen block voids the argument. Check each fixed event before taking the union. |
-| Can a small boundary error hide one extra magnon? | [Sections 9–12, pp. 11–15](../paper/kagome-plateau-review.pdf#page=11) | Any uncompensated positive error per unit volume can overwhelm a single excess flip. Check the factors in (18), (27), (30) and (31). |
+| [3–5](../paper/kagome-79.pdf#page=3) | Is the field normalization right? Why does an inadmissible restriction cost energy? | Equations (3)–(6) and the exact zero-energy crystals |
+| [6–9](../paper/kagome-79.pdf#page=6) | Which monomials can occur? What survives dropping period variables? | A route for a specified word when the form descends. A degree bound in the other case |
+| [10–14](../paper/kagome-79.pdf#page=10) | Can a patch wind? How many faces are lost at its rims? Does full load determine a color? | Equation (8) or disjoint routes with the local conclusion in §4.4 |
+| [15–17](../paper/kagome-79.pdf#page=15) | Does charging the same up triangle on many scales cost a logarithmic factor? | Equation (11), proved from (12)–(13) using a fixed exterior word |
+| [18–21](../paper/kagome-79.pdf#page=18) | Can choices of different radii change a signed sum? | Equations (14)–(23). The last inequality keeps a positive cost for one extra flip |
+| [22–28](../paper/kagome-79.pdf#page=22) | Can a bounded torus have a zero mode at degree q + 1? | Proposition A, proved with short period lists and two diameter tests |
+| [29–33](../paper/kagome-79.pdf#page=29) | What happens within the same sector? | Proposition B and (29), restricted as stated to the two large regimes for the full gap |
+| [34–35](../paper/kagome-79.pdf#page=34) | Can the event on triangle spins be combined with an exterior condition? | The complementary fixed-block inequalities (30)–(31) |
 
-### 1. Convert amplitudes into disjoint curves
+## The single extra flip
 
-At saturation the energy relative to the polarized state is a sum of positive triangle terms. Their zero-energy conditions are linear cancellation and absence of double occupancy on a triangle. Square-zero edge variables encode these constraints. A disk has no periods. Lemma 4.1 expresses the relevant polynomials as sums of products of disjoint cuts. For each nonzero word, at least one product supplies curves through all its occupied spins. This allows interference between the quantum amplitudes.
+Every flip sends six units to nearby faces. The choice of where to send them may depend on distant spins. In a word of degree q + 1 the signed sum over all anchors is exactly −6 even when every bounded ball passes some color test. Section 2.1 gives such a word. For this reason neither a forbidden-word list nor an allowance of a tiny fixed error per center is enough.
 
-A cylinder can carry a winding term. The walk bound and the marked-star count imply a loss of available vertices in that case. The argument needs a quantitative loss including the ends of the cylinder.
+Section 5 controls color disagreements with terms proportional to the energy and to a count of failed tests. Section 6 controls all errors from the varying radii by the support of the signed deficit. Combining them gives (22). In (23) the left side is a fixed multiple of the **total** energy, and the right side is at least six. Its constant is independent of the number of spins.
 
-### 2. Try the counterexample
+## How the earlier arguments were combined
 
-Start with a matching of two center colors A and B. Switch the occupied edges along an alternating path and leave one extra edge. Only an A center at one end and a B center at the other end see a double occupation. Separate the ends enough and any fixed ball can be completed to a legal crystal of at least one color. The third color never occurs on an occupied edge.
+| Earlier material | Consolidated treatment |
+|---|---|
+| Original §§1–2 and variational comparison | §§1–2 derive the positive triangle operator, the field interval, the bulk derivative, the trial upper bound and the determinant estimate. |
+| Kernel and cut audit | §§3.1–3.3 retain the rim spins, maximal period degree, shortest-path closure after contracting marks, merged fibers, and the distinction between a nonzero word and a nonzero leading form. |
+| Walk and annulus audit | §§3.4 and 4.1–4.3 use separate variables for repeated steps, a strict threshold, the staircase construction, three empty faces per strip, and explicit rim costs. Equation (8) displays both the stronger and the sufficient bound. |
+| Local color audit | §§2.1, 4.4–4.5 use the seven up faces. The proof needs an agreeing color, and allows several passing colors. The missing-face example shows why full coverage matters. |
+| Original §§8–12 and discrete supplement | §§5–6 use the discrete argument throughout. It fixes exterior projectors before averaging, limits energy multiplicity, holds a routing fixed while changing the radius, and accounts for signed coverage. The older smooth weight argument is unnecessary here. The stronger fixed-block operator filter remains in Appendix C. |
+| Original Appendices A–B and finite audit | Appendix A uses the analytic short-list reduction. It recalculates the binary degree budget after restriction, proves the axial prerequisite, and treats ties explicitly. Earlier exhaustive computation is retained only for cross-checks. |
+| Neutral audit | Appendix B treats overlaps with deleted product-graph vertices, counts each shared physical row once, and keeps the third amplitude. The outside weight is bounded directly from (22) and the switch estimate. |
 
-This defeats any proof relying only on forbidden finite words. An actual quantum state must also satisfy the triangle cancellation equations. In a fixed flip-count block on disjoint up triangles, the single-type event selects at most one local basis word. The inverse-operator estimate in Lemma 8.1 gives the factor $2(2/3)^m$ for at least $m$ flips. Four predetermined balls allow three witnesses of color failure to remain outside at least one of them.
+## Scope
 
-### 3. Account for every unit of mass
+The large-square argument suffices for the bulk plateau. The extension to every specified finite size requires the zero-mode exclusion. An error confined to Appendix B would affect the neutral-gap claim, with no implication for the plateau proof. The statement about exactly three ground states applies to the two large regimes at fields strictly inside the interval. The main paper leaves the smaller tori open at close packing. At saturation, additional sectors have zero energy.
 
-Each flip sends six units to nearby honeycomb vertices. There are $6q$ such vertices, so one excess flip gives six more units than capacity. The local routings may disagree on overlaps. The proof assigns one common reference to the measured word, then compares each local choice with it.
+## Separate review materials
 
-The reference **can depend on distant spins**. Only the reach of each contribution is bounded. Summing the weighted deficit over all translations gives exactly $-6W(k-q)$ for a fixed word. A word with one excess flip has mean deficit per center $-6W/M$, which tends to zero as $M$ increases at fixed patch size. This explains the need for two controls.
+- [Clarifications](clarifications.md) supply intermediate arguments for the 36-page paper, whose source and PDF are unchanged from the version sent for AI review.
+- [The three close-packed kagome crystals](../paper/crystals.pdf) proposes a classification of periodic infinite-plane states at maximum zero-energy density. It derives the one-sided saturation limit separately from the width question. The final page states the assumptions needed to go further.
+- [Three crystals on finite kagome tori](../paper/tori.pdf) proposes extending the degree-$q$ kernel classification to every allowed torus. It uses the cut and period methods of the main paper. The explicit states on page 6 can be checked on their own. The two new notes have yet to undergo the same scrutiny as the main paper.
 
-- Near a failure, the exponentially small error carries the probability of a failure. The patch energy controls inadmissible words.
-- Far away, a change of color weights costs a factor proportional to $R/d$ at distance scale $d$. Across $d=8R,16R,32R,\ldots$, these factors sum to $1/4$.
+## Version history
 
-The result is an error proportional to the energy after a positive failure term absorbs the residual exponential losses.
-
-### 4. Separate the finite calculation
-
-For tori outside the analytic size regimes the number of spins is bounded by an absolute constant. A nonzero kernel form above $q+1$ contracts to a nonzero one at $q+1$. Thus it suffices to exclude a zero mode at $q+1$. Integrality gives a positive lower bound for the remaining bounded matrices. This is where the extremely small explicit constant enters.
-
-Appendix A derives necessary inequalities for a hypothetical form on any compatible torus. All $q\ge128$ are excluded analytically. The remaining calculation enumerates **lattices and polynomial degree data**. It never diagonalizes the many-body Hamiltonian. The [worked example](testing.md#walk-through-one-case) shows how a single candidate fails.
-
-## Scope and provenance
-
-The proof concerns a zero-temperature field interval in the ideal spin-1/2 nearest-neighbor model. It does not give a neutral spectral gap inside the crystal sector, count all crystal ground states, address finite-temperature order or resolve the low-field kagome problem. The paper's [references](../paper/kagome-plateau-review.pdf#page=22) distinguish the earlier localized-magnon, loop-gas and numerical results from the present claim. The supporting checks use the same mathematical reductions as the manuscript. A successful run cannot replace independent review of those reductions.
+The original public version is [the December 2026 review manuscript](https://github.com/DiscreteAlias/kagome-plateau/tree/ed46b8878602baca6c7594771d06dc535363b809). Its repository tree was `eeea63f17cc8365f8ed15e49abe6dcc6972877f4`. The two files in the finite reference directory preserve its verifier and trace. Here the constant is $c_*=g/(2^{12}L)$ from the discrete argument. The same project produced the audits, so their agreement leaves common dependencies open to scrutiny. No higher-spin or anisotropic claim is part of this release.

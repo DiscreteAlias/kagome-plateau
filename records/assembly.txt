@@ -1,0 +1,3 @@
+Manuscript cross-references, bibliography and selected printed constants agree.
+Both regimes, the one-flip constant and the neutral outside-weight coefficient passed.
+Negative control: an additive 2^-40 per center permits one excess flip at zero cost.

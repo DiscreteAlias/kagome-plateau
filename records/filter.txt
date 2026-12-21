@@ -1,0 +1,2 @@
+inverse filter: all 1 <= m <= l <= 128, max inverse expectation below 0.8039325
+illegal choice B=A: filter fails for the exact crystal at q=27

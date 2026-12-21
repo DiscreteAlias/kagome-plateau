@@ -1,53 +1,72 @@
 # The 7/9 magnetization plateau on kagome
 
-**Can the magnetization stay at exactly 7/9 of saturation over a nonzero range of magnetic fields, even in an infinite lattice?** This repository presents a proposed proof for the nearest-neighbor spin-1/2 kagome Heisenberg antiferromagnet.
+**Can one extra spin flip cost a positive amount of energy even as the lattice grows without bound?** We propose a proof for the nearest-neighbor spin-1/2 kagome Heisenberg antiferromagnet. The same bound covers any number of extra flips, including bound groups.
 
-[Read the paper (22 pages)](paper/kagome-plateau-review.pdf) · [Follow the proof](docs/guide.md) · [Reproduce the calculations](docs/testing.md) · [LaTeX source](paper/kagome-plateau-review.tex)
+[Start here, 10 pages](paper/kagome-bulk-guide.pdf) · [Main paper, 36 pages](paper/kagome-79.pdf) · [Proof guide](docs/guide.md) · [Clarifications](docs/clarifications.md) · [Reproduce the work](docs/testing.md)
 
-**Status** · Research manuscript for independent review. The derivation, writing and tests used AI assistance. The analytic argument has undergone internal scrutiny. It has no independent peer review or formal proof certificate.
+**Status** · Research drafts for independent review. The arguments, software and writing used AI assistance. Internal audits and separate AI reviews have informed the project. There is no independent human validation or formal proof certificate. The short guide and the two crystal notes introduce arguments written after the AI reviews of the main paper. Corrections and relevant earlier work are welcome.
 
-## Run it
+## First check for readers
 
-From the repository root, with Python 3.10 or newer, run
+Open [page 9 of the bulk guide](paper/kagome-bulk-guide.pdf#page=9). With one extra flip, the counting deficit is exactly −6 at every size. Can any of the three estimates on that page lose an amount that grows with the lattice?
+
+The guide gives a shorter proposed argument for tori with sufficiently large shortest period and for the bulk plateau. It shares the disk argument with the main paper and uses a weighted triangle estimate and one radius for the whole lattice. The main paper also treats thin and small tori.
+
+[Check the three estimates](docs/bulk.md) · [Guide source](paper/kagome-bulk-guide.tex) · [Run the tests](docs/testing.md)
+
+![One of three colors of kagome hexagons is occupied. Signs alternate around each highlighted hexagon.](docs/crystal.svg)
+
+One highlighted hexagon carries **one** spin flip distributed over six sites. Its amplitudes cancel in each adjacent triangle. Filling one color gives $q=N/9$ flips on $N$ sites. The magnetization is then $1-2q/N=7/9$ of saturation.
+
+## Three questions for reviewers
+
+| Question | Proposed answer | Where to start |
+|---|---|---|
+| Is there a plateau of positive width? | A common energetic penalty per excess flip. | [Main paper](paper/kagome-79.pdf) · [TeX](paper/kagome-79.tex). Try to break the fixed-exterior count in (11) or the signed sum leading to (22). The large-square case suffices for the bulk claim. |
+| Which periodic states reach maximum density at zero energy? | On the infinite plane, precisely the mixtures of the three crystals. Full translation invariance selects the equal mixture. | [Periodic states, 6 pages](paper/crystals.pdf) · [TeX](paper/crystals.tex). Check the disk argument on pp. 2–3 and conditioning on p. 4. The classification uses no plateau bound. |
+| Are there any more close-packed states on a finite torus? | A computer-assisted argument gives dimension three in the $k=q$ kernel for every compatible torus with $s\ge5$. Other sectors behave differently. | [Finite tori, 6 pages](paper/tori.pdf) · [TeX](paper/tori.tex). Check the equality case on p. 3, the finite reduction on pp. 4–5 or the independent witnesses on p. 6. |
+
+## The proposed energy bound
+
+Let $J>0$ be the exchange and $E_k(h)$ the minimum energy with $k$ down spins. At the saturation field $3J$, the all-up energy is $E_{\rm pol}(3J)$. The main paper proposes one constant $c_*>0$ such that
+
+$$
+E_k(3J)-E_{\rm pol}(3J)\ \ge\ c_* J(k-q)\quad\text{for every }k>q.
+$$
+
+The periods in the triangular lattice of hexagon centers must preserve $x-y$ modulo three. Their shortest nonzero graph length $s$ must be at least five. The same constant must work for every allowed shape and size. For $k=q+1$ a fixed error per site would swamp the entire proposed bound. This is why the error estimates in Sections 5–6 matter.
+
+The bound would pin the bulk magnetization for $(3-c_*)J<h<3J$. The constant is far too small to estimate the physical width. At $3J$ there are also zero modes with fewer flips. Statements about the full ground space inside the plateau require an additional argument within the $q$ sector.
+
+## Run the checks
+
+Python 3.10 or newer, standard library only. Run from the repository root. The first command tests the short guide, the second runs eight groups, and the last runs all fifteen. Each checks the release manifest.
 
 ```sh
+python3 reproduce.py --only bulk --verbose
+python3 reproduce.py --quick
 python3 reproduce.py
 ```
 
-The suite uses only the standard library and runs offline. A successful run prints `All recorded checks reproduced` and exits with status zero. On Windows use `py -3 reproduce.py`.
+The tests verify finite calculations and conditional implications. The analytic inputs still need review.
 
-| If you have time for one check | Command | What to expect |
-|---|---|---|
-| See the physics on 72 spins | `python3 checks/physics.py` | All three crystals cancel. Changing one sign breaks two cancellations. |
-| Inspect one difficult finite case | `python3 explain.py` | Three period directions force a deficit of 6 against a budget of 3. |
-| Run just the proof computation | `python3 verify.py` | `No survivors` from the 65 lines printed in Appendix B.3. |
+For a short, independent test, run `python3 checks/extensions/certificate.py`. This checks two explicit zero modes and an obstruction to writing each as a sum of products of vertex-disjoint simple loop states. It reads the vectors directly and needs no rank calculation. [Instructions and limits](docs/testing.md) · [Data](checks/extensions/records)
 
-The programs test the finite enumeration and specific intermediate claims. **The thermodynamic argument is analytic.** Its most important steps still need to be checked by readers.
+### Why the shape matters even at 72 spins
 
-## What is being claimed?
+Here $q=8$. All entries are exact dimensions from integer calculations. The two shapes agree at close packing.
 
-![A kagome crystal highlights one hexagon in three. Alternating amplitudes on a single hexagon cancel on each adjacent triangle.](docs/crystal.svg)
+| Period basis | $s$ | Flips | Full zero-energy space | Disjoint-loop span |
+|---|---:|---:|---:|---:|
+| $(12,0),(2,2)$ | 4 | 6 | 1,077 | 954 |
+| Same | 4 | 7 | **85** | **84** |
+| $(24,0),(4,1)$ | 5 | 6 | **253** | **188** |
+| Same | 5 | 7 | 24 | 24 |
 
-A magnon here is one spin flip spread over a hexagon. The signs mark amplitudes, so a highlighted hexagon carries **one** flip. At saturation these magnons can fill a crystal without an energy penalty. On 72 sites there are eight such flips. The total spin along the field drops from 36 to 28, giving the ratio 28/36 = 7/9.
+The first shape matches the hard-hexagon counts in [Schnack et al., Table VI](https://arxiv.org/pdf/1910.10448#page=13) under the conventions in the finite note. It lies outside the shortest-period hypothesis. The second lies inside. Both examples concern fewer than eight flips.
 
-The question is what it costs to go further. At field $h=3J$, let $E_k$ be the least energy with $k$ down spins, and let $E_{\rm pol}$ be the all-up energy. With $N=9q$ sites, the proposed bound is
+## Context and feedback
 
-$$
-E_k(3J)-E_{\rm pol}(3J)\ \ge\ cJ(k-q),\qquad k>q.
-$$
+[Schulenburg et al.](https://arxiv.org/abs/cond-mat/0108498) described localized magnons and the saturation jump. [Capponi et al.](https://arxiv.org/abs/1307.0975) studied the threefold crystal and estimated a plateau width of order $0.1J$. [Motruk and Mielke](https://arxiv.org/abs/1112.0131) developed related planar line-graph methods. Establishing exactly how much of the equality case follows from prior work is a review question. We make no priority claim.
 
-The **same positive constant** must work for one extra flip, for many added together, and for every compatible torus whose shortest period has length at least five in the hexagon-center lattice. Compatibility means the periods preserve its three-coloring.
-
-Lowering the field by less than $cJ$ cannot pay for another flip, even if several bind. This would pin the magnetization throughout $(3-c)J<h<3J$, including in the two-dimensional thermodynamic limit.
-
-## What would this add?
-
-The localized states and the jump at saturation [were known](https://arxiv.org/abs/cond-mat/0108498). [Capponi and collaborators](https://arxiv.org/pdf/1307.0975#page=3) estimated a width of order $0.1J$ by finite-size extrapolation. The proposed advance is a system-size-independent lower bound for every excess sector. The explicit constant is far too small to predict the observed numerical scale. The paper leaves excitations at fixed $k=q$ and the low-field phase diagram open. We make no priority claim.
-
-## Where to challenge the argument
-
-- **Can local tests miss an extra flip?** Yes. [Example 7.2](paper/kagome-plateau-review.pdf#page=8) constructs a word that looks locally perfect everywhere. The quantum filter in Section 8 controls the probability of these configurations.
-- **Could small errors grow with the lattice?** [Sections 10–12](paper/kagome-plateau-review.pdf#page=12) compare local assignments to a common reference. Check the failure-probability factor and the sum over distant failures.
-- **Could a small torus escape the bound?** [Appendices A–B](paper/kagome-plateau-review.pdf#page=16) reduce that question to an integer calculation. Inspect the [70 cases](records/trace.csv) or run `python3 explain.py --all`.
-
-To report a gap or counterexample, open a GitHub issue with the section or equation, the disputed implication and the smallest example you can give. For a computational mismatch, include the commit, Python version, exact command and first differing line.
+Please [open an issue](https://github.com/DiscreteAlias/kagome-plateau/issues/new/choose) with a disputed implication, a counterexample, a reproducibility failure or a relevant reference. A check of a single page is useful. Please identify the paper, page or equation and commit so later readers can follow the discussion.
