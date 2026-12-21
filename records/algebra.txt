@@ -1,2 +1,0 @@
-cut tests: 771 labeled connected graphs, 18077 comparisons, 6794 nonzero dimensions
-walk tests: 95 inclusions with nontrivial target degrees, lengths through 9

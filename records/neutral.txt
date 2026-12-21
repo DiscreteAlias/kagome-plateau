@@ -1,0 +1,11 @@
+Comparison constants, graph identities and dyadic bounds passed.
+N=63: 2 period lattices, 144 shared words, 24,192 detours.
+N=72: 3 period lattices, 297 shared words, 66,528 detours.
+N=81: 7 period lattices, 936 shared words, 269,568 detours.
+N=90: 6 period lattices, 1,170 shared words, 421,200 detours.
+Full audit on 63 spins, all three colors.
+  5,878,656 color rows, 5,876,640 internal, 1,008 shared physical rows seen twice.
+  72 shared configurations, 2,016 distinct exclusive neighbors.
+  12,096 outside words enter twice, none more often.
+  Negative control: D_A(X_B)=7/5832 while <X_B,K X_B>=0.
+Finite checks passed. The bound on weight outside the union requires analytic review.

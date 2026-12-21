@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.95in,bottom=.92in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{006760}
+\definecolor{rust}{HTML}{9A4125}
+\definecolor{slate}{HTML}{445D70}
+\definecolor{pale}{HTML}{EDF6F5}
+\hypersetup{pdftitle={The three close-packed kagome crystals},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}KAGOME\enspace 7/9}
+\fancyhead[R]{\sffamily\small\color{slate}Periodic states\quad / \quad 21 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad AI-assisted draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[3]{\clearpage\phantomsection\label{sec:#1}\pdfbookmark[0]{#1. #3}{b:#1}
+{\small\sffamily\bfseries\color{sea}#1\quad / \quad #2\par}\vspace{2pt}
+{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\boxout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sw}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\!:\!#1}}
+\newcommand{\ms}{\emph{the submission}}
+\begin{document}
+\pdfbookmark[0]{Result and conventions}{start}
+{\sffamily\small\bfseries\color{sea}INFINITE PLANE\hfill PROPOSED THEOREM\par}
+\vspace{6pt}
+{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}The three close-packed kagome crystals\par}
+{\large\color{slate}A characterization of periodic states at saturation\par}
+
+A localized magnon can occupy one hexagon of the kagome lattice. Filling one of the three colors of hexagons produces a crystal. Can an entangled state attain the same density at zero energy without being a mixture of the three crystals?
+
+\boxout{\textbf{Theorem proposed here.} Let $\omega$ be an infinite-plane spin-$1/2$ state invariant under a finite-index subgroup of the Bravais translation group. Suppose each positive triangle term at saturation has zero expectation. The mean number of flipped spins per primitive cell satisfies $d\le 1/3$. Equality holds precisely for
+\[
+          \omega=w_0\omega_0+w_1\omega_1+w_2\omega_2,\qquad
+          w_a\ge0,\qquad \sum_a w_a=1 ,
+\]
+where $\omega_a$ are the three crystal product states. The weights are unique. Full translation invariance forces all weights to equal $1/3$.}
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \a in {0,1,2}{
+ \begin{scope}[shift={({4.8*\a},0)}]
+ \begin{scope}[x={(.49cm,0cm)},y={(.245cm,.42435cm)}]
+ \foreach \i in {0,...,6}\foreach \j in {0,...,3}{
+  \ifnum\i<6\draw[slate!36] (\i,\j)--++(1,0);\fi
+  \ifnum\j<3\draw[slate!36] (\i,\j)--++(0,1);
+   \ifnum\i>0\draw[slate!36] (\i,\j)--++(-1,1);\fi\fi
+ }
+ \foreach \i in {0,...,6}\foreach \j in {0,...,3}{
+   \pgfmathtruncatemacro{\c}{mod(\i-\j+6,3)}
+   \ifnum\c=\a\fill[sea] (\i,\j) circle(3.7pt);
+   \else\fill[slate!48] (\i,\j) circle(1.7pt);\fi
+ }
+ \end{scope}
+ \node[ink] at (1.84,-.42){$\omega_{\a}$};
+ \end{scope}
+}
+\end{tikzpicture}\\[-1pt]
+{\small\color{slate}Each teal center carries one alternating magnon on its six incident spins.}
+\end{center}
+\sub{Model and notation}
+Use the triangular lattice of hexagon centers, with neighbors at $\pm e_1,\pm e_2,\pm(e_1-e_2)$. A spin is a triangular edge. Each elementary face corresponds to three pairwise neighboring spins. Put $n_e=1/2-S^z_e$. At $h=3J$ the nearest-neighbor Heisenberg Hamiltonian relative to polarization, in units of $J>0$, has local terms
+\[
+ K_f=\tfrac12 Q_f^\dagger Q_f+\sum_{\{e,e'\}\subset f} n_e n_{e'},\qquad
+ Q_f=\sum_{e\in f}S^+_e .
+\]
+Indeed, hopping has coefficient $1/2$, the net diagonal cost is one per flip, and a neighboring pair costs one more. We use only finite sums and local density matrices.
+
+Color $(x,y)$ by $x-y\bmod3$. A star consists of the six spins at a center. The state $\omega_a$ puts $(1,-1,1,-1,1,-1)/\sqrt6$ in the one-flip basis of each color-$a$ star in cyclic order, and polarizes every remaining spin. Those stars are disjoint. Opposite signs cancel in each face, which meets exactly one such center. Three spins per cell give $d=1/3$, or $1/9$ flipped per spin and magnetization $7/9$ of saturation.
+
+\lead{Logical scope.} The proof on pages 2--4 uses finite disks, a boundary count and local quantum expectations. It uses no uniform energy estimate, torus enumeration or spectral-gap assumption. Page 5 gives the one-sided field limit. Page 6 separates consequences that would require the companion plateau paper. No priority or external verification is claimed.
+
+\topic{1}{LOCAL SUPPORT}{Why a measured disk word admits disjoint routes}
+Use a finite triangular disk including its rim edges. A word specifies the occupied edges in the $S^z$ basis. A word of positive probability in a state annihilating all its faces has a nonzero coefficient in some kernel vector. Indeed, every vector of positive weight in the spectral decomposition of the reduced state lies in each local kernel by positivity. Projection to the word's flip number $k$ preserves the joint kernel.
+
+\lead{Polynomial formulation.} Orient each edge counterclockwise about its up triangle in the plane. The boundary sum for either triangle orientation is the sum of its three edge symbols up to sign. Amplitudes define a symmetric $k$-linear form on edges, set to zero on repetitions. In every slot it vanishes on each face boundary by the coefficient equations of $Q_f$. These boundaries span the cycle space on a disk. Thus the form descends under $uv\mapsto\mathbf e_v-\mathbf e_u$ to the zero-sum space $U_D$ on the vertices $D$. Its diagonal polynomial $P$ has translation degree at most $\dist(u,v)$ along $\mathbf e_v-\mathbf e_u$. Indeed a path expands that direction as a sum of edge symbols, and every longer product repeats an edge. Translation degree here is the degree in $t$ of $P(z+t v)$ with $z$ variable.
+
+\lead{Cut spanning lemma.} For any finite connected multigraph with terminal set $D$, homogeneous degree-$k$ polynomials on $U_D$ satisfying those distance caps are spanned by products of $k$ forms $\sum_{u\in A\cap D}z_u$ whose cuts $\delta A$ are pairwise edge-disjoint in each product. Here $A$ may include nonterminals. Ignore loops.
+
+For constants and linear forms this is immediate. For $k\ge2$ restrict in order of increasing size to terminal supports $S$ of at least two vertices. Subtract the lifts below at each step so the polynomial vanishes on earlier supports. A nonzero restriction is $(\prod_{u\in S}z_u)B$. Each coordinate hyperplane gives a smaller support. For $|S|=2$ use homogeneity since the coordinates are opposite. Each pair difference costs two degrees, so $S$ is independent. Give edges incident to $S$ cost zero. On a walk between marks, split at successive marks and drop returns. Each segment has exactly its first and last edges free, so the bound $\dist(u,v)-2$ for $B$ on a segment's endpoints is at most the segment cost. Commuting derivatives add the caps along a walk.
+
+Thus $B$ descends by summing merged coordinates on contracting the free edges. Zero-cost differences give invariance, and the remaining caps hold on the quotient. Induct on degree with the images of $S$ as terminals. Lift the quotient cuts by preimage and multiply by the singleton factors for $S$. The cuts are disjoint, so path counting gives the original caps. The product vanishes on every earlier support, which misses a mark. Subtract and continue through $S=D$.
+
+\lead{Why no terminal is lost.} Here $U_S$ denotes the space of vectors supported on $S$ with coordinate sum zero. Directions between coinciding images have degree zero. Differences within a merged group span the kernel of summation on that group, and every quotient difference lifts between any representatives. A single terminal has zero space of positive-degree polynomials. These observations cover all contractions, including those leaving only one terminal.
+
+\lead{Routes.} A nonzero polarized coefficient pairs the occupied edges bijectively with crossing cuts in some summand. Each cut uses zero or two sides of a triangle. Its dual components are simple cycles or paths ending at the rim. Retain the component through each paired edge. No two retained components use a common face, and each contains just its assigned flip.
+
+\topic{2}{A BOUNDARY COUNT}{At maximal density the uncovered fraction vanishes}
+For a cell anchored at $z$, write $U_z$ for the triangle with corners $z,z+e_1,z+e_2$ and $V_z$ for the other half of its parallelogram. Each spin belongs to one up triangle, so use that triangle's anchor to count it. The periodic average of $\sum_{e\in U_z}\omega(n_e)$ is $d$. Take the disk of $n^2$ cells with anchors $0\le x,y<n$ and keep every boundary spin. There are $2n^2$ faces.
+
+\lead{Six or at least seven.} For each measured word of positive probability choose any routing from page 2. Count $k_{\rm in}$ occupied spins whose anchors have both coordinates in $[8,n-9]$. Each assigned route there uses at least six faces. If it uses exactly six, it is an elementary honeycomb hexagon around one center. Indeed dual steps change anchor coordinates by at most one, so a path reaching the rim from that far inside uses more than six faces. A simple honeycomb cycle has turns $\pm60^\circ$ with signed sum $\pm360^\circ$. Six turns force a regular hexagon.
+
+Call the faces used by these elementary interior routes good. With $H$ such routes and $B$ other faces, disjointness gives
+\[
+ 2n^2\ge6H+7(k_{\rm in}-H),\qquad
+ B=2n^2-6H\le7(2n^2-6k_{\rm in}).
+\]
+No consistency of routing between disks is required. Periodicity gives $\mathbb E k_{\rm in}=dn^2+O(n)$, proving $d\le1/3$. Equality implies $\mathbb E B=O(n)$.
+
+\lead{What full coverage forces.} Each good triangle contains its covering center as one corner. If two good triangles share an edge, their centers have the same color. A center on the common edge covers both triangles. Otherwise the two opposite corners have equal color. Thus an edge-connected patch of good triangles has a common covering color $a$. Each occupied side must belong to its assigned route, which at this face can only be the covering hexagon. Hence every occupied side touches color $a$. Every complete star of that color in the patch contains precisely one flip.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\foreach \r in {0,1}{
+ \begin{scope}[shift={({7.3*\r},0)}]
+ \fill[pale] (-1.73,0)--(0,1)--(1.73,0)--(0,-1)--cycle;
+ \draw[slate] (-1.73,0)--(0,1)--(1.73,0)--(0,-1)--cycle;
+ \draw[slate] (0,-1)--(0,1);
+ \foreach \x/\y in {-1.73/0,0/1,1.73/0,0/-1}\fill[ink] (\x,\y) circle(2pt);
+ \ifnum\r=0
+   \fill[sea] (0,1) circle(4pt);
+   \node[slate] at (0,-1.4){One center on the shared edge};
+ \else
+   \fill[sea] (-1.73,0) circle(4pt);\fill[sea] (1.73,0) circle(4pt);
+   \node[slate] at (0,-1.4){Two opposite centers of one color};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\lead{From averages to every window.} Fix any finite connected window of faces. Call a restriction compatible if some color meets these two conditions on its faces and complete stars. In the large disk, each incompatible translate must contain a bad face. If the window has $F$ faces, a bad face belongs to at most $F$ of its translates. The expected number of incompatible translates fully inside is therefore $O(n)$. Were the probability positive at any one translate, periodicity would give a positive constant times $n^2$ in expectation. Thus each finite window is compatible with probability one.
+
+Any fixed finite list of spins and complete stars can be included in such a window. The color could still depend on the measurement and a window might allow two colors. Resolving this ambiguity without assuming a diagonal state is the remaining step.
+
+\topic{3}{LOCAL DENSITY MATRICES}{A distant measurement selects the crystal}
+Assume $d=1/3$. Fix a finite set $R$ of spins and include one reference up triangle in $R$. Take the complete stars of all three colors meeting $R$ and all their incident faces. Keep this enlarged target fixed. The \emph{type} of an edge is the unordered pair of its endpoint colors. Two distinct types determine their common color.
+
+\lead{A remote test.} Away from the target choose $m$ well-separated groups of three centers, one of each color per group. Take all up triangles containing any edge incident to these centers. Call the resulting set $\mathcal U$. It can be chosen disjoint in spins from the enlarged target, with the groups using disjoint sets of up triangles. A finite connected window contains both regions and all the chosen stars. By page 3 its measured word is compatible almost surely. Whichever color works forces at least one flip per group. Thus at least $m$ up triangles of $\mathcal U$ are occupied. Each triangle has at most one flip by the zero-energy condition.
+
+\lead{Ambiguity is exponentially unlikely.} On the one-flip block of an up triangle the kernel projector is $P=I-\mathbf1\mathbf1^*/3$, with diagonal $2/3$. The up triangles have disjoint spins. The reduced state on $\mathcal U$ is supported on the tensor product of their kernels. Resolve which triangles are occupied. These count projectors commute with the kernels. For any occupied subset of size $\ell$, a fixed type on every occupied triangle specifies a single basis word. The squared norm of its projection is $(2/3)^\ell$. By the operator norm of a projected rank-one projector this upper bounds its conditional probability, even for an entangled input. Averaging over subsets and summing over three types gives
+\[
+ \Pr(\text{fewer than two observed types})\le 3(2/3)^m .
+\]
+Three observed types are incompatible and have zero probability.
+
+\lead{Determining the entire local state.} Condition on observing two types with common color $a$ on $\mathcal U$. The diagonal event projector commutes with every target face term. Positivity therefore keeps every such term at zero. Joint diagonal support forces one flip on each target color-$a$ star and no flip on the opposite edge of any incident triangle. In a purification write the six one-flip amplitudes of a star as vectors $v_j$ on the remaining system. Each face equation is $v_j+v_{j+1}=0$ since the third term vanishes. Thus the star factors as the pure alternating vector. Factor all such stars in turn. Uncovered target spins are polarized. The conditional density matrix on $R$ is exactly that of $\omega_a$.
+
+The unconditioned matrix is within trace norm $6(2/3)^m$ of a convex combination of the three restrictions, by assigning the ambiguous part any crystal. Let $m\to\infty$ and use closedness of this finite convex hull. For the edge of the reference triangle opposite color $a$, the mean occupation equals $(1-w_a)/6$. The weights are therefore unique and identical for all enlarged $R$. This proves the theorem for all local observables. Translations permute the colors transitively, so an invariant mixture has equal weights.
+
+\boxout{\textbf{Why conditioning works.} The choice of measurement region precedes any outcome. For a remote event projector $P_0$ and each target term $K_f$, one has $0\le P_0K_fP_0\le K_f$ by commutation. Summing conditional target states with their actual probabilities returns the original reduced state. Measuring the target itself could destroy the cancellation one is trying to prove.}
+
+\topic{4}{CONSEQUENCES}{What follows at the edge of saturation}
+Write $e$ for the mean of $K_{U_z}+K_{V_z}$ per cell and $\mu=3-h/J$. In units of $J$ the mean energy relative to polarization is $e-\mu d$. These are finite averages for any periodic state. A state with $e=0$ has all face energies zero by positivity and periodicity.
+
+\lead{One-sided limit.} Take periodic states with $\mu\downarrow0$ whose energy per cell is at most the crystal value up to $o(\mu)$. This includes minimizers of energy density among periodic states. Then
+\[
+ 0\le e\le \mu(d-1/3)+o(\mu),\qquad d\le3 .
+\]
+Average each state over a period cell. The new state is fully translation invariant with the same $d,e$. Even if the periods vary, a subsequence converges on all finite windows by compactness of the local density matrices and diagonal extraction. Each limit has $e=0$ and $d\ge1/3$. The theorem forces $d=1/3$ and the equal mixture. Every convergent subsequence has this same limit. Thus all the averaged states converge locally and their magnetization tends to $7/9$ of saturation. Above $3J$ polarization uniquely minimizes the periodic energy density since $e+|\mu|d\ge0$ with equality only for the vacuum.
+
+This establishes the limiting jump under the stated averaging. A nonzero field interval of exactly constant magnetization is a stronger statement. The proof so far gives no positive width.
+
+\sub{How the states differ in spin correlations}
+In a pure crystal a spin on an occupied hexagon has mean $S^z=1/3$, while the other spins have mean $1/2$. The pattern breaks primitive translation symmetry. In the equal mixture the mean is $7/18$ at every site, so one-site means alone no longer reveal the ordering.
+
+Label a spin by its \emph{excluded} color, the third color absent from its endpoints. It has mean occupation $1/6$ in two of the phases and zero in the third. For two spins that share no star, the occupations are independent within each pure crystal. Hence in the equal mixture
+\[
+ \omega(n_i n_j)-\omega(n_i)\omega(n_j)=
+ \begin{cases}
+    1/162 &\text{equal excluded colors},\\
+   -1/324 &\text{different excluded colors}.
+ \end{cases}
+\]
+These are also the connected longitudinal spin correlations. They remain nonzero at arbitrary separation. The values agree with the known crystal correlations in Capponi et al., Table I (see references on page 6). The point of the theorem is to force the entire local state under the stated hypotheses.
+
+\lead{Limit of the claim.} Translation averaging can hide a single interface. Nothing here classifies nonperiodic ground states selected by boundaries, or gives a uniform estimate for a single excess flip.
+
+\topic{5}{RELATION TO THE PLATEAU}{Two conditional consequences and prior work}
+\lead{Interior classification.} Assume the companion manuscript's energy inequality on arbitrarily large compatible squares with a common $c>0$. Then any periodic state satisfies $e\ge c(d-1/3)$ as well as $e\ge0$. Restrict to the three spins per cell of a square, impose the torus interactions on that density matrix and apply the sector bound by block decomposition. Only $O(l)$ local terms change on a side-$l$ square. Divide by $l^2$ and pass to the limit. For $0<\mu<c$ equality with the crystal energy requires $d=1/3$ and $e=0$. The periodic energy-density minimizers are then exactly the mixtures on page 1.
+
+\lead{Local excitation inequality.} Alternatively suppose a uniform gap $J\delta>0$ above precisely the three-dimensional crystal span on large squares at a fixed interior field, as proposed in Appendix B of that manuscript. Then for each pure crystal and every finite-support operator $A$,
+\[
+ \omega_a(A^\dagger[H,A])\ \ge\
+ J\delta\big(\omega_a(A^\dagger A)-|\omega_a(A)|^2\big).
+\]
+Only interactions meeting the support enter the commutator. To see the limit, let $X_a$ denote the normalized crystal on the square, with $q$ stars. In $\langle X_b,A X_a\rangle$, $b\ne a$, every color-$a$ star disjoint from the support must choose an edge of type $ab$ in the ket for the bra to be nonzero. Project onto this condition before applying $A$. On each such star its probability is $1/2$, independently. Hence the absolute value is at most $\|A\|2^{-(q-|\supp A|)/2}$. Taking $A=I$ shows that the Gram matrix tends to the identity. The norm squared of the projection of $A X_a$ onto the span therefore tends to $|\omega_a(A)|^2$ by the inverse Gram formula. Apply the finite gap inequality to $A X_a$ and take the limit. Neither consequence needs classification on small tori.
+
+\sub{What would falsify the argument?}
+An additional periodic, locally zero-energy state at $d=1/3$ would have to evade either the disk routing, the passage from coverage to one color in each fixed window, or the remote conditioning step. A finite torus vector at lower density cannot decide this question. A reader can check the classification without accepting either of the two conditional results above.
+
+\sub{Context and checks}
+{\small
+Capponi et al., \arx{1307.0975}, identify the crystal and calculate its correlations. Motruk and Mielke, \arx{1112.0131}, develop planar line-graph cycle methods for bosons and discuss crystallization at critical filling. Honecker et al., \arx{2008.10614}, study open kagome patches. For periodic finite samples see Schnack et al., \arx{1910.10448}. The extent to which the present equality case can also be extracted from earlier planar methods deserves review.
+
+The disk proof specializes the cut argument in \emph{A uniform energy bound for the kagome 7/9 magnetization plateau}, §§3.1--3.3. The boundary count and remote measurement argument are given here in full. Run \code{python3 reproduce.py -{}-only crystals -{}-verbose} for finite examples and \code{-{}-only geometry} for the disk and cut tests. These tests cannot establish the infinite-volume statements.}
+\end{document}

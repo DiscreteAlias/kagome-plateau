@@ -1,85 +1,90 @@
-# Reproduce and challenge the calculations
+# Reproducing and challenging the calculations
 
-[Overview](../README.md) · [Proof guide](guide.md) · [Paper](../paper/kagome-plateau-review.pdf)
+[Overview](../README.md) · [Proof guide](guide.md) · [Manuscript](../paper/kagome-79.pdf)
 
-Use Python 3.10 or later from the repository root. There is no install step. A full local run uses one CPU process at a time, writes the regenerated CSV in a temporary directory, and leaves the tracked files alone. On Windows, replace `python3` with `py -3`.
+The default runner uses Python 3.10+ with the standard library, checks every listed digest, executes each group in its own process and compares the actual output with the corresponding UTF-8 record. It compares the three historical finite tables and the two new period ledgers to their distributed copies. The two witness files are inputs checked by direct substitution. It needs a writable temporary directory. The full 63-spin neutral check stores several large sets, so allow a few hundred MB of memory. Runtime depends on the computer. The full suite takes roughly one to several minutes on a typical workstation.
 
-## First run
+## Choose a group
 
-```sh
-python3 reproduce.py
-```
+Replace NAME in `python3 reproduce.py --only NAME --verbose` with a name below. Each group has a matching output file under [records](../records). The first seven groups are included in `--quick`.
 
-Expect eight lines beginning with `PASS` and then `All recorded checks reproduced` with elapsed time. Any failed command, changed paper digest, differing listing or unexpected output produces a nonzero exit. For a shorter check, run `python3 reproduce.py --quick`. This skips the second full enumeration, scalar bounds, adversary and graph tests.
-
-The [workflow](../.github/workflows/verify.yml) runs the full suite on pushes, pull requests and manual dispatch. It requests read-only contents access. The ordinary command above has the same test scope.
-
-## What each command verifies
-
-| Command | Input and result | Location in the paper |
+| Name | Code | What it checks |
 |---|---|---|
-| `python3 verify.py` | From scratch, enumerate compatible bases in triangular coordinates. Success prints `No survivors`. | [Appendix B.3](../paper/kagome-plateau-review.pdf#page=21) |
-| `python3 checks/periods.py` | From scratch, enumerate sublattices of the color lattice. Produces [stage counts](../records/periods.txt). | [Table 1](../paper/kagome-plateau-review.pdf#page=20) |
-| `python3 explain.py --all` | Starting from each of 70 rows, recompute the diameter, degree bounds and decisions by scanning lattice displacements. | [Appendices A.3–B.2](../paper/kagome-plateau-review.pdf#page=17) |
-| `python3 checks/physics.py` | Compare all eight triangle columns, test the three crystal products by local cancellations on 72 spins and enumerate the two-flip ring. | Sections 1 and 12.2 |
-| `python3 checks/algebra.py` | Compare cut spans with directional constraints 18,077 times on 771 labeled connected graphs. Also test 95 walk inclusions modulo 1,000,003. | Sections 4 and 5 |
-| `python3 checks/adversary.py` | Test the rank-one inverse estimate through 128 triangles, an illegal conditioning choice and three overpacked words. | Example 7.2, Section 8 and Remark 10.2 |
-| `python3 checks/bounds.py` | Recheck integer and rational comparisons at the two patch scales without floating-point exponentials. | Sections 8–12 |
+| physics | [physics.py](../checks/physics/physics.py) | All columns of the local operator, the three 72-spin crystals, a changed sign and the two-flip trial matrix. |
+| assembly | [assembly.py](../checks/assembly.py) | Selected constants and references in the TeX, exact final absorption, the outside-weight constant and a volume-error control. |
+| filter | [filter.py](../checks/energy/filter.py) | Rank-one inverse estimate through 128 occupied triangles and a counterexample to placing the conditioning event on the same spins. |
+| energy | [check.py](../checks/energy/check.py) | Hermitian amplitude inequality, exterior restrictions on seven triangles, 65,536 radial patterns, scalar inequalities at both patch sizes, and single excess words through 442,368 spins. |
+| small | [small.py](../checks/finite/small.py) | All compatible tori with 7 through 24 close-packed flips. Uses all primitive lines through length 3q without reading the published lists or the older code. |
+| certificate | [certificate.py](../checks/extensions/certificate.py) | Two integer vectors, all their zero-mode equations and a coordinate with no disjoint-loop cover for each. |
+| crystals | [crystals.py](../checks/extensions/crystals.py) | Short cycles, one finite covering example, the boundary count, the one-type probability bound and correlations. |
+| shapes | [shapes.py](../checks/extensions/shapes.py) | Independent-set counts on the triangular lattice that identify the 63- and 72-spin geometries. |
+| torus | [torus.py](../checks/extensions/torus.py) | The excess ledger, two constructions of the 211-row neutral ledger and modular upper bounds covering the 12 small lattice labels. |
+| exact | [exact.py](../checks/extensions/exact.py) | Signed integer elimination of the full kernel equations in chord coordinates, including two bases on the 72-spin comparison shape. |
+| loops | [loops.py](../checks/extensions/loops.py) | Disjoint simple cycles, products, and exact ranks of the product spans. |
+| finite | [verify.py](../checks/finite/verify.py) | The printed 14 rows, exact endpoint and slope checks, independent lattice descriptions through q = 127, rooted mark placements, a direct algebra test and comparison with the earlier verifier. |
+| geometry | [verify.py](../checks/geometry/verify.py) | Cut ranks and metrics, triangle kernel support vs. routes, walk thresholds, local color tests, annular loss and small quotient calculations. |
+| neutral | [verify_neutral.py](../checks/neutral/verify_neutral.py) | Shared matchings and graph detours on 18 lattices and all 5,878,656 color views of physical equations on one 63-spin example. |
 
-Only [verify.py](../verify.py) is needed for the computational step of the proof. The numbering below refers to the 20 December 2026 review manuscript. All paths in the commands are relative to the repository root.
+The spectral determinant lower bound uses only integrality, positivity and dimension. No test attempts to construct the enormous matrices occurring at the analytic patch scales. A large spin count in the energy examples refers to a basis word. It is not an exact diagonalization at that size.
 
-## Walk through one case
+## Keep regenerated tables
 
-```sh
-python3 explain.py --row 6
-```
-
-Rows are numbered from 1 after the CSV header. This is the default example. The basis $(9,0),(3,3)$ has determinant $M=27$, giving $N=81$ spins and $q=9$. A hypothetical zero mode with $k=10$ in this row has period degree $r=3$, residual degree $d=1$ and six marks. Equation (33) gives a total deficit budget of 3.
-
-Three distinct primitive lines have length six. In (39), $m=q-\ell=3$ and $B_*=0$. With the last deduction disabled, the cap for each line is $54/27=2$. Each contributes $3-2=1$, and the budget is exactly exhausted. The three lines are nonaxial, so the strict deduction makes each cap $\lfloor 53/27\rfloor=1$. The resulting deficit is $3(3-1)=6$, which exceeds the budget. The candidate is excluded.
-
-| One-based row | Spins | Why it is instructive |
-|---|---:|---|
-| 3 | 72 | Two marks would need at least three connected components. |
-| 6 | 81 | Three distinct directions have the same length. Merging them would lose the contradiction. |
-| 36 | 108 | The first three directions already suffice. The program includes further nonzero contributions, giving an even larger deficit. |
-
-Try `python3 explain.py --row 36`. The printed cap before and after refers to the strict nonaxial deduction in (39). Only lines with positive final deficit are printed.
-
-## Rebuild the trace
+From the package root, with new destination names, run
 
 ```sh
-python3 checks/periods.py new-trace.csv
-python3 explain.py --trace new-trace.csv --all
+python3 -B checks/finite/small.py --csv short-cases.csv
+python3 -B checks/finite/verify.py --full --output fresh-tables
+diff -u checks/finite/records/ledger.csv fresh-tables/ledger.csv
+diff -u checks/finite/records/placements.csv fresh-tables/placements.csv
+diff -u checks/finite/records/trace.csv fresh-tables/trace.csv
 ```
 
-Choose an unused output path. This example writes a new file. The [reference CSV](../records/trace.csv) holds the 70 candidates that pass the first translated-path test. The first two enumerators do not read this file. The explainer reads lattice and degree data and checks the derived fields, so it cannot detect a missing candidate by itself. The full suite regenerates and compares the entire CSV.
+An empty diff means that the two files match. The handwritten proof is checked directly by [hand.py](../checks/finite/hand.py), which reads all six columns of the table in §A.7 from the TeX. The archive does not use the expected text to compute the mathematics. The original reference CSV is used only after reconstructing the candidate data. Some scripts also check explicit known counts internally.
 
-| Fields | Meaning |
-|---|---|
-| `q, a, b, c` | $N=9q$, $M=3q=ab$. The ambient Hermite basis is $(a,0),(c,b)$. The column `c` is a shear, unrelated to the theorem's positive constant. |
-| `r, n, d, ell` | Period degree, center degree $n=q+1-r$, residual degree and number of marks $\ell=n-d$. |
-| `diameter, component_lb, B_star` | Quotient graph diameter, lower bound on distance-two components and lower bound on missing predecessors from (38). |
-| `first_three_lengths` | Lengths of three shortest primitive period directions, retaining multiplicities. |
-| `post_component, post_strict` | A 1 means the candidate is still possible after that step. Seven reach the strict test. Zero survive it. |
+### Reading the finite tables
 
-The count 13,247 is the number of compatible Hermite bases with $7\le q\le127$ **before** filtering by shortest period. Of these, 12,161 have $s\ge5$. The analytic sum-of-lengths bound leaves 814. None of those numbers is a count of many-body eigenstates.
+Every lattice label uses bases (a,0) and (c,b), with ab = 3q. Distinct primitive lines count separately even when their lengths and axial flags match. The [small record](../records/small.txt) belongs to the consolidated reduction. It lists four labels reaching a diameter check. Three are related by lattice symmetries.
 
-## Negative controls and limitations
+The longer enumeration is a cross-check of the earlier method. Its 70 pre-final rows and seven strict cases are different intermediate populations. Its reference to Appendix B.3 in earlier releases concerns the old manuscript.
 
-- The sign change in the 72-spin example must spoil exactly two cancellations. This is a local check of the crystal product, with no exact diagonalization of a 72-spin Hilbert space.
-- The adversarial test deliberately makes the filter fail by conditioning on the same spins. It separately tests the valid inverse estimate with exact fractions. The displayed window minima are rounded only for reporting. These small windows are flat. The proof in Section 10 treats the actual taper.
-- The graph experiment uses modular rank bounds for the cut comparison. The walk tests are small modular examples. Neither experiment proves the general lemmas or verifies the full argument in a proof assistant.
-- The two enumerators share the inequalities derived in Appendix A. A flaw in those inequalities could affect both implementations. The [review guide](guide.md) identifies the assumptions to check.
+- [ledger.csv](../checks/finite/records/ledger.csv) gives lattice labels, cyclic quotient parameters, deficits and the first rejection rule for each of the 70. Equality of the budget and deficit is allowed.
+- [placements.csv](../checks/finite/records/placements.csv) counts placements with a mark at the origin. These are rooted placements, and may include translates. They are not quantum state counts.
+- [trace.csv](../checks/finite/records/trace.csv) is a regenerated table in the original ordering convention. [reference](../checks/finite/reference) holds the archived inputs.
+- [direct.py](../checks/finite/direct.py) eliminates monomials using triangle and square relations for 63, 72 and 81 spins. A product that survives an intermediate step may still vanish later. Intermediate totals need not be kernel dimensions.
 
-## Rebuild the paper or report a discrepancy
+## Check the companion notes
 
-With a full TeX Live installation run the following from the root, keeping the reference PDF untouched.
+For a small test read [page 6 of the finite note](../paper/tori.pdf#page=6) and run `python3 checks/extensions/certificate.py`. On each geometry the selected chord word has amplitude −1 and no disjoint-loop cover. A discrepancy here can be investigated independently of the reported kernel dimension. To recompute the two dimensions for comparison use `--only exact --verbose` and `--only loops --verbose` with `python3 reproduce.py`.
+
+To regenerate the inputs and ledgers from the root, use a fresh directory. Witness generation solves the linear systems again and is optional.
 
 ```sh
-mkdir -p build
-pdflatex -output-directory=build -interaction=nonstopmode -halt-on-error paper/kagome-plateau-review.tex
-pdflatex -output-directory=build -interaction=nonstopmode -halt-on-error paper/kagome-plateau-review.tex
+mkdir fresh-extension
+python3 -B checks/extensions/walks.py fresh-extension
+python3 -B checks/extensions/charts.py fresh-extension/neutral.csv
+python3 -B checks/extensions/witness.py fresh-extension
+diff -ru checks/extensions/records fresh-extension
 ```
 
-The figures and bibliography are embedded in the source. Local rebuilds can have different PDF metadata. The [digests](../paper/SHA256SUMS) identify the distributed copies. Run modified scripts directly for experiments. For a discrepancy, share the git revision, Python version, command, first mismatch, and a minimal input if possible. For a proof objection, identify the first equation or implication you dispute, even if no test fails.
+The ledgers test different statements. The excess file covers $k=q+1$ for $7\le q\le24$. The neutral file covers $k=q$ for $10\le q\le45$. It has 211 rows, of which 141 are removed by the tiling condition and 70 by a fixed pair. [chords.py](../checks/extensions/chords.py) covers $q=7,8,9$. The infinite tail needs the analytic proof in the note.
+
+For the periodic-state argument try `python3 reproduce.py --only crystals --verbose`. The occupation calculation assumes the one-flip projection on disjoint up triangles. Check the use of conditioning and the passage to all local density matrices on [page 4](../paper/crystals.pdf#page=4) separately.
+
+## Build and modification policy
+
+`python3 paper/rebuild.py` uses a standard TeX Live installation with pdfLaTeX, Latin Modern, TikZ, AMS packages, mathtools, booktabs, enumitem, fancyhdr, microtype and hyperref. It compiles three passes in a private temporary directory with shell escape disabled, writes the local rebuild to `paper/build/kagome-79.pdf` only after success and compares its digest with the distributed PDF. Fonts, engine and package versions can affect the digest. Use `python3 paper/rebuild.py crystals` and `python3 paper/rebuild.py tori` for the two notes. Each writes a separate PDF in the same build directory. All drawings are in the sources. The optional rebuild is independent of all computational tests.
+
+For experiments edit a separate copy, then run `python3 reproduce.py --working-copy --verbose`. This skips the release manifest and retains the numerical comparisons. A changed TeX equation can require a corresponding update to a check that reads the source. Inspect discrepancies before changing a recorded answer. The manifest detects accidental file changes. It is not an author signature or a mathematical certificate.
+
+### Preparing a subsequent revision
+
+With the intended tracked changes reviewed and staged in Git, first run the working-copy tests. Once the changes to sources, data and documentation are intentional, the release maintainer can rebuild the manifest on Linux. It records the working-tree bytes of every tracked file except itself. Check for unstaged edits first.
+
+```sh
+git diff --exit-code
+git ls-files -z -- . ':!SHA256SUMS' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+python3 reproduce.py
+git add SHA256SUMS
+```
+
+Review the final staged diff. Each manifest update should have a corresponding change to tracked files. The distributed test runner itself never rewrites the manifest or expected records.

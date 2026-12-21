@@ -1,0 +1,29 @@
+Kagome geometry audit | full
+  n=2: 1 connected graph representatives
+  n=3: 2 connected graph representatives
+  n=4: 6 connected graph representatives
+  n=5: 21 connected graph representatives
+  n=6: 112 connected graph representatives
+  n=7: 853 connected graph representatives
+Cuts: 995 graphs, 109,365 terminal sets, 108,370 proper. All three dimension counts agree.
+Disk support: 11 patches, 24,672 words after pair exclusions. 6,128 routable and 18,544 forced zero.
+  Largest rectangle (12 faces): legal, routable, kernel dimension = (19148, 4077, 170).
+  Single-strip annulus (10 faces), same comparison = (6726, 2365, 123).
+Walk: 33,880 coefficient classes through length 40. 440 failures of the identity at equality as expected.
+Rigidity: 97 tori through 48 centers plus the plane, 501 anchor balls, 157,665 edge checks. Three covers using only up faces.
+  Omitting the central up face allows all three spin types on the first ring.
+Excess: 19,674 centers in four overpacked words pass the crystal extension check.
+Strips: 26 compatible staircase vectors, 81,930 independent markings.
+  80,279 avoid marked winding. 1,640 attain exactly three untouched faces.
+  708 simple dual cycles of length at most eight on four-strip patches, all elementary.
+  Two individual winding checks can miss a cycle spanning both strips.
+  s=3 admits a winding six-cycle and s=4 a winding eight-cycle.
+Boundary control: five disjoint crossing modes on 20 faces give 6k=30 and period degree 5.
+Cuts on two-strip patches: 278,525 cuts up to complements, 317 avoid both rims.
+11110 x 1: dim R [1, 10, 35, 50, 25, 2, 0], dim hR [0, 1, 10, 35, 24, 2, 0]
+111111 x 1: dim R [1, 12, 54, 112, 105, 36, 2, 0], dim hR [0, 1, 12, 54, 102, 36, 2, 0]
+111000 x 1: dim R [1, 12, 54, 112, 105, 36, 2, 0], dim hR [0, 1, 12, 54, 91, 36, 2, 0]
+11110 x 2: dim R [1, 15, 85, 220, 240, 63, 0], dim hR [0, 1, 15, 85, 164, 58, 0]
+111000 x 2: dim R [1, 18, 129, 462, 840, 672, 127, 0], dim hR [0, 1, 18, 129, 416, 505, 116, 0]
+111111 x 2: dim R [1, 18, 129, 462, 840, 672, 127, 0], dim hR [0, 1, 18, 129, 447, 549, 120, 0]
+All finite checks passed. The general proofs require mathematical review.

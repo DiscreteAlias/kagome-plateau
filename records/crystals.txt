@@ -1,0 +1,5 @@
+Both dual orientations have three simple cycles through length six, all elementary.
+All 65,536 mark sets checked. Exactly the three colors cover every triangle once.
+Worst-case count of uncovered faces passed for side lengths 17 through 100.
+Projected type probabilities, alternating signs and both long-distance correlations agree.
+Finite checks only. The density limit and conditioning argument require review.

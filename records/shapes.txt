@@ -1,0 +1,13 @@
+matched table 63 (a,b,c) (21, 1, 4) s 5
+matched table 63 (a,b,c) (21, 1, 16) s 5
+N 63 s 2 labels 3 counts (1, 21, 168, 637, 1155, 882, 196, 3)
+N 63 s 3 labels 3 counts (1, 21, 147, 399, 399, 147, 21, 3)
+N 63 s 5 labels 2 counts (1, 21, 147, 406, 399, 105, 21, 3)
+matched table 72 (a,b,c) (12, 2, 2) s 4
+matched table 72 (a,b,c) (12, 2, 8) s 4
+matched table 72 (a,b,c) (6, 4, 4) s 4
+N 72 s 2 labels 3 counts (1, 24, 228, 1088, 2730, 3432, 1848, 288, 3)
+N 72 s 3 labels 3 counts (1, 24, 204, 744, 1158, 744, 204, 24, 3)
+N 72 s 4 labels 3 counts (1, 24, 204, 752, 1218, 816, 208, 24, 3)
+N 72 s 4 labels 3 counts (1, 24, 204, 752, 1218, 816, 212, 24, 3)
+N 72 s 5 labels 3 counts (1, 24, 204, 752, 1182, 672, 140, 24, 3)

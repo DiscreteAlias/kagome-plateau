@@ -1,3 +1,0 @@
-R=2^4096: common bounds passed, tail exponent >= 2^223
-R=2^32768: common bounds passed, tail exponent >= 2^2015
-common, transverse and final scalar comparisons passed

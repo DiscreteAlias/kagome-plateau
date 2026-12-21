@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.95in,bottom=.92in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{006760}
+\definecolor{rust}{HTML}{9A4125}
+\definecolor{slate}{HTML}{445D70}
+\definecolor{pale}{HTML}{EDF6F5}
+\hypersetup{pdftitle={Three crystals on finite kagome tori},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}KAGOME\enspace 7/9}
+\fancyhead[R]{\sffamily\small\color{slate}Finite systems\quad / \quad 21 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad AI-assisted draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[3]{\clearpage\phantomsection\label{sec:#1}\pdfbookmark[0]{#1. #3}{b:#1}
+{\small\sffamily\bfseries\color{sea}#1\quad / \quad #2\par}\vspace{2pt}
+{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\boxout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sw}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\!:\!#1}}
+\newcommand{\ms}{\emph{the submission}}
+\begin{document}
+\pdfbookmark[0]{Results}{results}
+{\sffamily\small\bfseries\color{sea}FINITE TORI\hfill PROPOSED EXTENSION\par}
+\vspace{5pt}
+{\fontsize{22}{26}\selectfont\bfseries\sffamily\color{ink}Three crystals on finite kagome tori\par}
+{\large\color{slate}Close packing, two 72-spin geometries and explicit states beyond loops\par}
+
+\lead{Question.} Does the spin-$1/2$ kagome antiferromagnet at $h=3J$ have any additional zero-energy states with exactly one reversed spin per nine spins? The last few spins matter. On a small torus, periodic identification can leave more ground states than the three crystals. On larger tori, products of localized magnons need not span all lower sectors.
+
+\sub{Two results with different dependencies}
+\lead{All admissible tori.} Pages 2--5 propose a computer-assisted proof that the three crystals span the whole close-packed kernel for shortest period at least five. We rely on §§3 and A.1--A.5 of \emph{A uniform energy bound for the kagome 7/9 magnetization plateau} for the algebra and several geometric inequalities. The finite calculation is separate from the excess-sector proof. The conditional gap consequence on page 5 also uses Appendix B of that paper.
+
+\lead{Finite calculations.} Page 6 can be read separately using only the local algebra and the chord construction on page 5. It gives signed integer ranks and two explicit vectors. Each has a nonzero coordinate on a word missing from every vertex-disjoint simple loop product. The smaller script \code{checks/extensions/certificate.py} verifies the vectors without computing a rank.
+
+\sub{Conventions}
+Write $K=(H(3J)-E_{\rm pol}(3J))/J$, where $J>0$. On each triangular face the term in $K$ is $\frac12Q^\dagger Q+\sum_{i<j}n_i n_j$, with $Q=\sum_iS_i^+$ and $n_i=1/2-S_i^z$. A spin is a triangular edge. There are $M=3q$ centers and $N=9q$ spins. Periods form a sublattice $\Lambda\subset\Z^2$ preserving $x-y\bmod 3$. Use $\rho(x,y)=\max(|x|,|y|,|x+y|)$, $s=\min_{\lambda\in\Lambda\setminus\{0\}}\rho(\lambda)$, and the induced quotient graph distance. Admissible means $s\ge5$ with this color condition. The injected open real norm ball of radius $s/2$ gives $3s^2/4\le M$, so $q\ge7$.
+
+For each color choose one alternating one-flip state on every star of that color and polarize the remaining spins. The products have zero face energy. A word using both incident edge types singles out its color, proving linear independence. Write $\X$ for their span. At saturation other flip sectors have zero modes too.
+
+\lead{Review status.} This is a separate AI-assisted argument offered for expert review. Its conclusions are not prerequisites of the main plateau claim. All notation here follows the finite-volume paper.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+72 spins, full kernel dimension & $k=5$ & $k=6$ & $k=7$ & $k=8$ \\\midrule
+Comparison torus, $s=4$ & 3,512 & 1,077 & 85 & 3\\
+Admissible torus, $s=5$ & 3,207 & 253 & 24 & 3\\\bottomrule
+\end{tabular}\\[4pt]
+{\color{slate}A basis is $(12,0),(2,2)$ in the first row and $(24,0),(4,1)$ in the second.}
+\end{center}
+\topic{1}{REDUCTION}{From zero modes to marked centers}
+
+\boxout{\textbf{Proposition proposed here.} On every admissible torus the kernel of $K$ in degree $q$ has dimension three and is $\X$, the span of the three alternating crystal products. The argument uses the local algebra and closed-walk inequality of the companion paper. It does not use its estimate (22). The finite part is computer assisted.}
+\sub{Reduction to positive period degree}
+Write $V$ for the oriented edge space modulo triangular face boundaries. Set $\mathcal R=\operatorname{Sym}(V)/(e^2)$, imposing a square relation for every spin edge. Section 3 of the companion paper identifies the kernel with $\mathcal R_k^*$. A functional is a symmetric form $f$. Let $r$ be its largest possible number of period slots in a nonzero evaluation, and $n=k-r$. Set
+\[
+ G(\xi,z)=f(\xi^r,\widetilde z^{\,n}),\qquad
+ \xi\in\HH,\quad \partial\widetilde z=z,\quad\sum z_u=0 .
+\]
+Here $\HH$ is two-dimensional. Maximality of $r$ gives lift independence. Polarization gives nonvanishing. The degree along a vertex difference is bounded by graph distance, since a path of length $b$ has nilpotent $(b+1)$st power. On a smallest surviving support $S$ in $z$, with the period variables kept free and $n\ge2$, the restriction is $\prod_{u\in S} z_u\, B(\xi,z)$. Write $\ell=|S|\ge2$, $d=n-\ell$. The marks are independent and
+\[
+ d\le\sum_{uv\in\mathcal T}\big(\dist_T(u,v)-2\big)
+\]
+for every tree on $S$, by using its differences as a basis. Apply the cut basis in §3.2 to a nonzero restriction after specializing $\xi$. Reserve the singleton factors and lift the residual cuts from the contraction. This provides $\ell$ stars and $d$ additional edge-disjoint cuts separating marks. One nonzero coefficient suffices.
+
+\lead{Perimeter.} A winding component uses at least $2s$ faces and cannot alone carry the boundary of a cut. The cost is at least $4s\ge20$ if there is any winding. Otherwise a disk component encloses a mark, since a cut separates marks. Its lift contains the marked cell and the six neighbors. In each of three line directions at least three lines enter and leave, costing eighteen boundary steps. Face sets of the cuts are disjoint. Thus at $k=q$,
+\[
+ 6\ell+18d\le 6q,\qquad 2d\le r,\qquad m=q-\ell=r+d\le3r/2 .
+\]
+The middle inequality loses one unit relative to the excess-sector argument in Appendix A. That unit matters at equality.
+
+\lead{The $r=0$ branch.} Then $d=0$, and the only possible first restrictions have $\ell=q$. Every face has one mark. Across adjacent faces the common mark or the two opposite corners propagate its color. Hence there are just three possible supports, each with one scalar restriction. Equivalently apply the dimension filtration in Section 3, one restriction at a time. The three independent crystals attain this bound. It remains to exclude $r>0$.
+
+More explicitly, the $r=0$ subspace injects into the direct sum of these three scalar restriction spaces. If a form vanishes on all three, any remaining nonzero first restriction would have to be of one of the same three types, a contradiction. Thus subtracting a suitable linear combination of crystals exhausts this whole subspace. A hypothetical additional vector has positive period degree and must be excluded by the following tests.
+
+\topic{2}{NECESSARY CONDITIONS}{Necessary conditions on positive period degree}
+For a primitive period line $\lambda$ of length $A_\lambda$, write $p_\lambda$ for the directional degree in $\xi$. A nonzero coefficient in $z$ is a binary form of degree $r$. A line with directional degree $p$ forces a factor vanishing on that line to order at least $r-p$. Distinct lines give coprime factors. Therefore
+\[
+ 0\le p_\lambda\le\min(r,A_\lambda),\qquad
+ \sum_\lambda(r-p_\lambda)\le r .
+\]
+The upper bound follows by using the shortest period walk. The further input is §3.4 of the companion paper. For any closed walk of length $L$ on this line and $0\le j\le r$, the period derivative of order $j$ has simultaneous degree at most $\lfloor(L-j)/2\rfloor$ in differences of visited vertices. This holds with the remaining $r-j$ period slots arbitrary, by polarization. Each occurrence of a step has its own square-zero variable, so the bound allows repeated edges. The budget persists after restriction, with degrees recomputed. Apply the next improvement \emph{before} restriction. If $n>0$ and $p_\lambda\ge A_\lambda-1$, the top derivative is invariant under all translates of the visited differences. For a nonaxial shortest walk the two used step directions span the lattice, which contradicts $n>0$. For a primitive axial line, collapse the rows. The derivative depends only on the row sums. Consecutive row differences square to zero and sum to zero. The square-free identity with $j=0$ then forces $2n\le M/A_\lambda$. Thus use $A_\lambda-2$ if nonaxial and $n>0$, or if axial and $2n A_\lambda>M$. All lines qualify if $4n>q$, since axial lengths are at least six. Restriction can only lower these caps.
+\sub{The mean and predecessor deductions}
+Under $4n>q$, give zero cost to edges touching a mark. A simple essential cycle through $b\ge2$ marks has $A-2b\ge p_\lambda$ by differentiating at the restricted degree. The visited singleton product has degree at least $b$ simultaneously on those differences. For zero or one mark use the two-step improvement. Split repeated walks into simple cycles and use subadditivity. An edge opposite a mark is also free by a triangular detour.
+
+In orientation $v$, among $3q$ edges there are $2\ell$ free incident edges and $2\ell-(\ell-b_v)$ free opposite edges. The overlap is counted by pairs of marks differing by $D_v=(1,-2),(2,-1),(1,1)$ respectively for $e_1,e_2,e_1-e_2$. Here $b_v$ counts missing predecessors. Translating each step gives
+\[
+ 3q p_\lambda\le 3m A_\lambda-\sum_i b_{v_i}.
+\]
+If the two shortest distinct lines both have $m A_\lambda<qr$, each has positive deficit. No third line, nor either of those two, can have degree zero. Thus a component of marks joined at distance two misses a predecessor in every orientation. Otherwise iterating that displacement produces a free winding. With $D$ the quotient diameter, a tree using zero-cost component trees gives $d\le(c-1)(D-2)$ for $c$ components. Use $b_v\ge 1+\lceil d/(D-2)\rceil$ in this case only, and zero otherwise. For $q\ge10$, $D\ge3$ since a radius-two ball has at most nineteen vertices.
+
+The mean inequality uses a shortest lifted walk and all of its translations. In each direction the two opposite edges associated with a mark can coincide with those of another mark exactly when the two marks are the opposite corners of the same edge. Each coincidence is counted once in the directed predecessor count. No opposite edge is also incident to a mark, by independence. Thus $3\ell+b_v$ edges of that orientation are free, leaving $3m-b_v$ paid edges. Restricted directional degrees cannot increase under a further differentiation in $z$.
+
+\topic{3}{EXCLUSION}{Two further exclusions and the infinite tail}
+\lead{New test 1. The case of exact area.} Suppose $d>0$ and $2d=r$. Then every extra cut costs exactly 18 faces. It has just one component, contractible. In the lifted disk containing a mark, equality in the three line counts allows only the three lines through the mark and its nearest neighbors in each family. Their intersection as strips is the seven-site radius-one ball. Thus the disk consists of just those seven dual cells. Its cut is exactly the boundary of that ball and determines its unique central mark. Different extra cuts must have different central marks.
+
+The six elementary triangles at the central mark, together with the eighteen triangles along this larger cut, are the entire regular hexagon of side two in the triangular tessellation. Indeed, inside the radius-one ball of centers the six internal triangles meet its center. The triangles with one or two vertices in that ball are the next ring and there are eighteen. The union is the radius-two hexagon. All other singleton marks give regular hexagons of side one. By equality these tiles cover every face once. Lift the tiling to the plane. A corner of angle $120^\circ$ cannot meet the interior of another side, since the remaining $60^\circ$ cannot be filled. Thus whole sides match and all tiles have equal side length by connectivity. A side-two tile exists, so $\ell=d$. Reject every equality row with $\ell\ne d$.
+
+\lead{New test 2. Walk through a selected pair.} Use a tree-difference basis of $U_S$ and put $t=\lceil d/(\ell-1)\rceil$. Some pair $u,v$ has a nonzero $t$th derivative of $B$ along $\mathbf e_v-\mathbf e_u$, by a degree-$d$ monomial. For $d=0$ any pair suffices. Apply the binary budget to that derivative, whose period degree is still $r$. If its degree on $\lambda$ is $p'$, then $\partial_\lambda^{p'}B$ has degree at least $t$ on the pair. The singleton product adds exactly two. The walk inequality on a walk visiting the pair gives
+\[
+ p'\le\min\{p_\lambda,\ L_\lambda(v-u)-4-2t\},\quad
+ L_\lambda(z)=\min_{x\bmod\Lambda=z}\big(\rho(x)+\rho(\lambda-x)\big).
+\]
+The restriction is legitimate since the translated pair direction lies in $U_S$. The binary budget is on the \emph{same} derivative for every line. Try all possible $z$ of distance $\ge t+2$. The shorter leg has length at most $\lfloor A_\lambda/2\rfloor+D$, by a shortest out-and-back detour. Enumerate it in either orientation.
+
+\lead{No unsearched tail.} A list of $l\ge2$ lines gives $H=\sum A_i/(l-1)\ge r$. For $q\ge46$ the lists in A.5 give $H<2q/3$. For $s=5$ use $3+3q/5$. For $s\ge6$ convexity gives $\max(6+q/2,7\sqrt q/2)$. Thus $n>q/4$, yet the mean bound now gives $H\ge qr/m\ge2q/3$, impossible.
+
+\sub{Why the derivative test survives restriction}
+Take coordinates in the tree basis and a monomial whose coefficient in $\xi$ is nonzero. Selecting any variable with exponent at least $t$ leaves a nonzero polynomial after differentiating $t$ times in that variable, since distinct monomials cannot cancel after the same derivative. The direction is now fixed. For a given line the derivative of order $p'$ in that line commutes with the chosen derivative in $z$. The parent period derivative of the restricted $G$ still contains all singleton factors. Its degree on the pair is at least $t+2$. A walk visiting the pair bounds it by $\lfloor(L-p')/2\rfloor$ even if the lifted walk repeats steps. No hypothesis on $4n$ enters this argument. It is important that the pair cannot change with the period line.
+
+\topic{4}{COMPUTATION}{Finite certificates and the gap consequence}
+\lead{The middle range.} For $10\le q\le45$ enumerate $(a,0),(c,b)$ with $ab=3q$, $3\mid a$, $0\le c<a$ and $c\equiv b\bmod3$. Keep $s\ge5$. Use primitive period lines through length $3q$ only. Discarding other lines weakens the needed deficit test and cannot create a false exclusion. For $r=1,\ldots,q$ apply the unrestricted caps first. No surviving row has $n<2$. One has $4n\le q$, specifically $(q,a,b,c,r)=(12,6,6,0,9)$. It gets no mean deduction and the pair test removes both of its $d$ values. This exception would be missed by copying the overpacking proof unchanged.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{\quad}lr@{}}\toprule
+Stage & Count & Stage & Count\\\midrule
+Labelled lattices &1,617 & Eligible &1,293\\
+Positive $r$ tested &42,101 & After length caps &19,242\\
+Triples after area &95,556 & After tree and degree bounds &211\\
+Removed by exact area &141 & Removed by the pair test &70\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Small tori.} At $q=7,8,9$ we bound the entire degree-$q$ dimension. Use the supplied chord index lists, check the complementary honeycomb edges form a spanning tree and recompute fundamental cycles. Each spin then has expression $\sum_i a_i x_i$ in the $M+1$ chord variables with $a_i=0,\pm1$. These are the solutions to the face incidences, since changing the signs of all down-face equations yields an oriented incidence matrix. Each $x_i^2=0$. Expand a spin square and \emph{divide by two over characteristic zero} to get $\sum_{i<j}a_i a_jx_ix_j=0$. Only then reduce these integral relations modulo two. Reducing the original squares first would lose every cross term.
+
+Multiply by every square-free tail. A product alone in a row vanishes, as do all its multiples. On the remaining columns do binary Gaussian elimination. The rank is a lower bound on complex rank by nonzero minors. Label coverage is checked under rotations and reflections. The three crystals supply the opposite bound.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$N$&$s$&Labels&Candidates&Retained&Rank&Nullity\\\midrule
+63&5&2&5,019&264&261&3\\
+72&5&3&15,748&396&393&3\\
+81&5&6&71,401&912&909&3\\
+81&6&1&99,766&886&883&3\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{Consequence.} This completes the proposed finite kernel proof. On the bounded remainder the positive spectrum is at least $g$. Since $1/(7+8B)<g$ for $B=2^{20}L/(g\underline\alpha)$ in Appendix B.5, the same gap expression as in B.5 works for all admissible tori. Moreover, a single-site raising of any degree-$(q+1)$ zero vector has no support on words meeting either face containing that spin. Each crystal has an exclusive word meeting such a face, so the raised vector in $\X$ must vanish. Summing the raised norms excludes the original vector too.
+
+\lead{Second implementation.} A second program generates shortest-vector charts using (A.7), recovers Hermite labels by the lattice symmetries and Euclidean division, and computes distances by breadth-first search. Using whole first legs of length at most $A_\lambda+2D$ reproduces all 211 rows including the penalty and reason for rejection. Both programs implement the same mathematical lemmas. This comparison mainly detects coding mistakes.
+
+\topic{5}{FINITE RESULTS}{States beyond disjoint loop products}
+\lead{Checking the entire kernel.} The modular calculations alone supply upper bounds. In a second pass we used the signed fundamental cycles of the honeycomb spanning tree, verified every face sum, and retained all nonzero coefficients in the divided squares on p.~\pageref{sec:4}. Every defining relation in degree $k$ is spanned by these quadratics times square-free monomials of degree $k-2$ after imposing the chord squares. Discard only monomials proved zero by a single-term equation and their multiples. On the remaining columns pivot over the integers. If pivot row $P$ and another row $Q$ have coefficients $b\ne0$ and $a$ in the pivot column, replace $Q$ by $bQ-aP$ and divide out any common factor. These steps preserve the rational row space. The rank over $\CC$ is the same. At 72 spins, $s=4$, two different chord bases give identical dimensions.
+
+\sub{What a loop count leaves out}
+At $k$ flips enumerate all simple honeycomb cycles of length at most $2M-6(k-1)$. Any product of $k$ disjoint cycles must satisfy this limit by girth six. The least vertex and a fixed direction remove duplicates. Pack cycles with disjoint vertex sets, including winding and nested possibilities. Each alternating product can be restricted to chord words without losing rank. Indeed, each physical spin is a linear combination of chord symbols and the form is multilinear. Rank the resulting sparse signed vectors by the same integer operations.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$N$&$s$&$k$&Packings&Loop rank&Kernel&Missing dimensions\\\midrule
+63&5&5&1,029&294&617&323\\
+72&4&6&5,894&954&1,077&123\\
+72&4&7&120&84&85&1\\
+72&5&6&860&188&253&65\\
+72&5&7&24&24&24&0\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{Two explicit witnesses.} On the $s=4$ torus the chord word $(4,6,9,16,19,22,30)$ has amplitude $-1$ in a seven-flip zero mode and zero in every loop product. At $s=5$ use $(10,15,18,21,39,45)$ at six flips, again with amplitude $-1$. The CSVs list all nonzero chord amplitudes. These are unnormalized vectors. A separate short script, \code{certificate.py}, reconstructs the spin symbols by solving faces one at a time. It checks every square relation on the vector and tests for disjoint cycles through the specified edges directly. This suffices even without trusting the reported ranks.
+
+\lead{Indexing.} For $(g,h,u,v)$ equal to $(2,6,1,-1)$ and $(1,24,1,20)$ respectively, sort centers by $(x\bmod g,y\bmod g,(u\lfloor x/g\rfloor+v\lfloor y/g\rfloor)\bmod h)$. At up face $i$, spins $3i,3i+1,3i+2$ connect to down faces with offsets $0,-e_1,-e_2$. All indices start at zero. These exceptions occur below $q$ and hence leave the plateau argument intact.
+
+
+\lead{Which shape?} Schnack et al., \arx{1910.10448}, Table VI, report the 72-spin hard-hexagon counts $1,24,204,752,1218,816,212,24,3$. Among compatible Hermite labels only $(12,2,2),(12,2,8),(6,4,4)$ match these counts. They are symmetry equivalents with $s=4$. The table leaves the full six- and seven-flip entries blank. The all-torus proposition excludes this shape. At $s=5$ the hard-hexagon counts at four through six flips are $1182,672,140$. The script \code{shapes.py} uses vertex deletion and closed-neighborhood deletion. Identification is by these counts, subject to the stated lattice conventions. No priority claim is made.
+\end{document}

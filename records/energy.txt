@@ -1,0 +1,8 @@
+Triangle Gram identity and 16873 exterior restrictions passed.
+65,536 radial patterns passed. Extremal example attains 12 scales at cap 2.
+Exact constants passed for both geometries, including the final absorption.
+  6912 spins  k=  769  F_4=0  switches= 236  deficit=-6  variable-radius sum=1986  fixed=-366
+ 27648 spins  k= 3073  F_4=0  switches= 470  deficit=-6  variable-radius sum=4332  fixed=-366
+110592 spins  k=12289  F_4=0  switches= 940  deficit=-6  variable-radius sum=9072  fixed=-366
+442368 spins  k=49153  F_4=0  switches=1878  deficit=-6  variable-radius sum=18508  fixed=-366
+Checks passed. These are finite tests, not verification of the full proof.
