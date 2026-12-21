@@ -1,0 +1,11 @@
+PASS  Exact six-coordinate implication for guide, p. 9
+PASS  Exact six-coordinate implication for original (22), disk
+PASS  Exact six-coordinate implication for original (22), annulus
+PASS  Replacing the failure term by a volume term admits D=-6 at zero energy.
+PASS  The amplitude inequality is a sum of Hermitian squares.
+PASS  Conditioning on the charged triangle can destroy exact cancellation.
+PASS  247 seed groups, 21837 child words and 36409 unique exterior weights.
+PASS  65,536 radial profiles. Largest weighted total 59/8 < 8.
+PASS  Exact bounds on the disk, outer shell, growth rate and all dyadic scales.
+PASS  Five-site totals are -6 and -18 at common radii. Sitewise choices give +6.
+Conditional implications and finite checks passed. Analytic inputs still require review.

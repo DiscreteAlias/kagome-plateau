@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Manuscript](../paper/kagome-79.pdf) · [Source](../paper/kagome-79.tex) · [Checks](testing.md)
 
+## A shorter route to the bulk question
+
+Start with the [ten-page bulk guide](../paper/kagome-bulk-guide.pdf) and [its three estimates](bulk.md). Page 3 shares the disk argument with the manuscript. Pages 5–6 weight changes on disjoint triangles. Page 8 sums over centers before choosing a single shell. The guide uses its own constants and a large shortest-period hypothesis. It leaves the thin and bounded cases to the paper.
+
 ## What the plateau proof needs
 
 Theorem 1 is on page 1. Section 1.3 derives the bulk consequence, assuming the theorem. For the proof itself, read pages 4–21, then Appendix A for the bounded remainder. Appendices B and C can be read separately. The same source contains every proof, figure, arithmetic row and reference.

@@ -12,11 +12,12 @@ import sys
 if __name__ == "__main__":
     source = Path(__file__).resolve().parent
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("paper", nargs="?", choices=("kagome-79", "crystals", "tori"), default="kagome-79")
+    parser.add_argument("paper", nargs="?", choices=("kagome-79", "crystals", "tori", "kagome-bulk-guide"), default="kagome-79")
     tex = source / (parser.parse_args().paper + ".tex")
     if shutil.which("pdflatex") is None:
         sys.exit("Install pdfLaTeX with the packages listed in the manuscript preamble.")
-    env = dict(os.environ, SOURCE_DATE_EPOCH="1797724800", FORCE_SOURCE_DATE="1", TZ="UTC")
+    epoch = "1797811200" if tex.stem == "kagome-bulk-guide" else "1797724800"
+    env = dict(os.environ, SOURCE_DATE_EPOCH=epoch, FORCE_SOURCE_DATE="1", TZ="UTC")
     dest = source/"build"
     dest.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=dest) as work:

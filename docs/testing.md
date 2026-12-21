@@ -4,9 +4,13 @@
 
 The default runner uses Python 3.10+ with the standard library, checks every listed digest, executes each group in its own process and compares the actual output with the corresponding UTF-8 record. It compares the three historical finite tables and the two new period ledgers to their distributed copies. The two witness files are inputs checked by direct substitution. It needs a writable temporary directory. The full 63-spin neutral check stores several large sets, so allow a few hundred MB of memory. Runtime depends on the computer. The full suite takes roughly one to several minutes on a typical workstation.
 
+## Check the short guide
+
+Run `python3 reproduce.py --only bulk --verbose` from the root. This verifies the repository manifest and compares the output with [the bulk record](../records/bulk.txt). For just the scalar implications and the local triangle inequality, use `python3 checks/bulk/verify.py --algebra`. The [review instructions](bulk.md) explain the hypotheses that still require a mathematical proof.
+
 ## Choose a group
 
-Replace NAME in `python3 reproduce.py --only NAME --verbose` with a name below. Each group has a matching output file under [records](../records). The first seven groups are included in `--quick`.
+Replace NAME in `python3 reproduce.py --only NAME --verbose` with a name below. Each group has a matching output file under [records](../records). The first eight groups are included in `--quick`.
 
 | Name | Code | What it checks |
 |---|---|---|
@@ -17,6 +21,7 @@ Replace NAME in `python3 reproduce.py --only NAME --verbose` with a name below. 
 | small | [small.py](../checks/finite/small.py) | All compatible tori with 7 through 24 close-packed flips. Uses all primitive lines through length 3q without reading the published lists or the older code. |
 | certificate | [certificate.py](../checks/extensions/certificate.py) | Two integer vectors, all their zero-mode equations and a coordinate with no disjoint-loop cover for each. |
 | crystals | [crystals.py](../checks/extensions/crystals.py) | Short cycles, one finite covering example, the boundary count, the one-type probability bound and correlations. |
+| bulk | [verify.py](../checks/bulk/verify.py) | Conditional implications for both proofs, triangle amplitudes, exterior weights, scales and a counterexample to summing separately selected radii without correction. |
 | shapes | [shapes.py](../checks/extensions/shapes.py) | Independent-set counts on the triangular lattice that identify the 63- and 72-spin geometries. |
 | torus | [torus.py](../checks/extensions/torus.py) | The excess ledger, two constructions of the 211-row neutral ledger and modular upper bounds covering the 12 small lattice labels. |
 | exact | [exact.py](../checks/extensions/exact.py) | Signed integer elimination of the full kernel equations in chord coordinates, including two bases on the 72-spin comparison shape. |
@@ -72,7 +77,7 @@ For the periodic-state argument try `python3 reproduce.py --only crystals --verb
 
 ## Build and modification policy
 
-`python3 paper/rebuild.py` uses a standard TeX Live installation with pdfLaTeX, Latin Modern, TikZ, AMS packages, mathtools, booktabs, enumitem, fancyhdr, microtype and hyperref. It compiles three passes in a private temporary directory with shell escape disabled, writes the local rebuild to `paper/build/kagome-79.pdf` only after success and compares its digest with the distributed PDF. Fonts, engine and package versions can affect the digest. Use `python3 paper/rebuild.py crystals` and `python3 paper/rebuild.py tori` for the two notes. Each writes a separate PDF in the same build directory. All drawings are in the sources. The optional rebuild is independent of all computational tests.
+`python3 paper/rebuild.py` uses a standard TeX Live installation with pdfLaTeX, Latin Modern, TikZ, AMS packages, mathtools, booktabs, enumitem, fancyhdr, microtype and hyperref. It compiles three passes in a private temporary directory with shell escape disabled, writes the local rebuild to `paper/build/kagome-79.pdf` only after success and compares its digest with the distributed PDF. Fonts, engine and package versions can affect the digest. Use `python3 paper/rebuild.py kagome-bulk-guide` for the short guide. Use `python3 paper/rebuild.py crystals` and `python3 paper/rebuild.py tori` for the two notes. Each writes a separate PDF in the same build directory. All drawings are in the sources. The optional rebuild is independent of all computational tests.
 
 For experiments edit a separate copy, then run `python3 reproduce.py --working-copy --verbose`. This skips the release manifest and retains the numerical comparisons. A changed TeX equation can require a corresponding update to a check that reads the source. Inspect discrepancies before changing a recorded answer. The manifest detects accidental file changes. It is not an author signature or a mathematical certificate.
 

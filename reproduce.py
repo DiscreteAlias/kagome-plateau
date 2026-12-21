@@ -18,6 +18,8 @@ TESTS = {
     "small": ("finite/small.py", "Appendix A, all short-range candidates without using the lists"),
     "certificate": ("extensions/certificate.py", "Two states outside the disjoint-loop span"),
     "crystals": ("extensions/crystals.py", "Periodic crystal note, local geometry and exact probabilities"),
+    # The root runner handles integrity. The standalone verifier checks its own five files.
+    "bulk": ("bulk/verify.py --working-copy", "Bulk guide, algebraic implications, exterior weights and shared radius"),
     "shapes": ("extensions/shapes.py", "Distinguish the two 72-spin samples by the center counts"),
     "torus": ("extensions/torus.py", "Two neutral enumerations and all 12 small torus labels"),
     "exact": ("extensions/exact.py", "Signed integer elimination including two bases for the 72-spin comparison"),
@@ -41,8 +43,8 @@ def verify_manifest():
     needed = [ROOT / "paper" / ("kagome-79." + suffix) for suffix in ("pdf", "tex")]
     needed += list((ROOT / "checks").rglob("*.py")) + list((ROOT / "checks").rglob("*.csv"))
     needed += [ROOT / "records" / (name + ".txt") for name in TESTS]
-    needed.extend((ROOT / "paper" / (name + ext)) for name in ("crystals", "tori") for ext in (".pdf",".tex"))
-    needed.append(ROOT / "reproduce.py")
+    needed.extend((ROOT / "paper" / (name + ext)) for name in ("crystals", "tori", "kagome-bulk-guide") for ext in (".pdf",".tex"))
+    needed.extend([ROOT / "reproduce.py", ROOT / "docs" / "bulk.md"])
     if not set(needed) <= entries.keys():
         raise ValueError("Incomplete manifest")
     print(f"PASS  {len(entries)} distributed files match SHA256SUMS", flush=True)
@@ -73,7 +75,7 @@ def execute(name, verbose):
 def main():
     ap = ArgumentParser(description=__doc__)
     modes = ap.add_mutually_exclusive_group()
-    modes.add_argument("--quick", action="store_true", help="five core groups plus the standalone witnesses and crystal examples")
+    modes.add_argument("--quick", action="store_true", help="eight groups including explicit witnesses, crystal examples and the bulk guide")
     modes.add_argument("--only", choices=list(TESTS), help="run one named group")
     modes.add_argument("--full", action="store_true", help="run all groups (default)")
     ap.add_argument("--verbose", action="store_true", help="show actual program output")
@@ -86,7 +88,7 @@ def main():
         print("Working copy. Distributed file integrity was not checked.")
     else:
         verify_manifest()
-    tasks = [args.only] if args.only else list(TESTS)[:7] if args.quick else list(TESTS)
+    tasks = [args.only] if args.only else list(TESTS)[:8] if args.quick else list(TESTS)
     for name in tasks:
         execute(name, args.verbose)
     scope = "All" if len(tasks) == len(TESTS) else "Selected"

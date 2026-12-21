@@ -2,9 +2,17 @@
 
 **Can one extra spin flip cost a positive amount of energy even as the lattice grows without bound?** We propose a proof for the nearest-neighbor spin-1/2 kagome Heisenberg antiferromagnet. The same bound covers any number of extra flips, including bound groups.
 
-[Main paper, 36 pages](paper/kagome-79.pdf) · [Proof guide](docs/guide.md) · [Clarifications](docs/clarifications.md) · [Reproduce the work](docs/testing.md)
+[Start here, 10 pages](paper/kagome-bulk-guide.pdf) · [Main paper, 36 pages](paper/kagome-79.pdf) · [Proof guide](docs/guide.md) · [Clarifications](docs/clarifications.md) · [Reproduce the work](docs/testing.md)
 
-**Status** · Research drafts for independent review. The arguments, software and writing used AI assistance. Internal audits and separate AI reviews have informed the project. There is no independent human validation or formal proof certificate. The two new notes below have a separate review status. Corrections and relevant earlier work are welcome.
+**Status** · Research drafts for independent review. The arguments, software and writing used AI assistance. Internal audits and separate AI reviews have informed the project. There is no independent human validation or formal proof certificate. The short guide and the two crystal notes introduce arguments written after the AI reviews of the main paper. Corrections and relevant earlier work are welcome.
+
+## First check for readers
+
+Open [page 9 of the bulk guide](paper/kagome-bulk-guide.pdf#page=9). With one extra flip, the counting deficit is exactly −6 at every size. Can any of the three estimates on that page lose an amount that grows with the lattice?
+
+The guide gives a shorter proposed argument for tori with sufficiently large shortest period and for the bulk plateau. It shares the disk argument with the main paper and uses a weighted triangle estimate and one radius for the whole lattice. The main paper also treats thin and small tori.
+
+[Check the three estimates](docs/bulk.md) · [Guide source](paper/kagome-bulk-guide.tex) · [Run the tests](docs/testing.md)
 
 ![One of three colors of kagome hexagons is occupied. Signs alternate around each highlighted hexagon.](docs/crystal.svg)
 
@@ -32,12 +40,15 @@ The bound would pin the bulk magnetization for $(3-c_*)J<h<3J$. The constant is 
 
 ## Run the checks
 
-Python 3.10 or newer, standard library only. Run from the repository root. The first command checks the manifest and seven groups. The second runs all fourteen.
+Python 3.10 or newer, standard library only. Run from the repository root. The first command tests the short guide, the second runs eight groups, and the last runs all fifteen. Each checks the release manifest.
 
 ```sh
+python3 reproduce.py --only bulk --verbose
 python3 reproduce.py --quick
 python3 reproduce.py
 ```
+
+The tests verify finite calculations and conditional implications. The analytic inputs still need review.
 
 For a short, independent test, run `python3 checks/extensions/certificate.py`. This checks two explicit zero modes and an obstruction to writing each as a sum of products of vertex-disjoint simple loop states. It reads the vectors directly and needs no rank calculation. [Instructions and limits](docs/testing.md) · [Data](checks/extensions/records)
 
