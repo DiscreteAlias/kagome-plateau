@@ -1,0 +1,2 @@
+heisenberg Delta=1 5080458695/24209798462 < 21/100 | pair weight 1037375469
+nonadjacent Delta=1 5967139367/19423135533 < 77/250 | pair weight 0

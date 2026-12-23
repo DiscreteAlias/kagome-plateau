@@ -1,0 +1,2 @@
+restricted 32425 Ritz 0.30721510326174 residual 2.46e-14
+full 118755 Ritz 0.20983252429574 residual 6.3e-15

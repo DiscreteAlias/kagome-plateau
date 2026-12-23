@@ -1,0 +1,2 @@
+MATCH nonadjacent.i16.gz 32425 amplitudes checked, peak bits 326
+MATCH heisenberg.i16.gz 118755 amplitudes checked, peak bits 504

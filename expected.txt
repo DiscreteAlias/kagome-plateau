@@ -1,0 +1,29 @@
+PASS  Ring background and single-sign mutation
+heisenberg.i16.gz nonzero 104459
+  D 24209798462 internal unlike 345782673022 outgoing unlike 136338545280
+  twice swap -234011818168 F 8086166452 P 1037375469 boundary row sum of squares 4262582240
+  affine numerator 4043083226 + 1037375469 * Delta; denominator 24209798462
+  Delta=1 5080458695/24209798462 < 21/100 cross-product slack 359898202
+  decimal 0.209851341926 | drop exterior 3.025623 | abs 10.513107 | double hops -4.623147
+nonadjacent.i16.gz nonzero 31721
+  D 19423135533 internal unlike 276071986100 outgoing unlike 112390724560
+  twice swap -182297076596 F 11934278734 P 0 boundary row sum of squares 6704358556
+  affine numerator 5967139367 + 0 * Delta; denominator 19423135533
+  Delta=1 5967139367/19423135533 < 77/250 cross-product slack 3796594291
+  decimal 0.307218129476 | drop exterior 3.200436 | abs 10.114439 | double hops -4.385564
+fresh-full.i32.gz nonzero 118335
+  D 1446782072715343 internal unlike 20664142973091728 outgoing unlike 8147503648260596
+  twice swap -13984651691143984 F 483169036009446 P 61997416477268 boundary row sum of squares 254653669869236
+  affine numerator 241584518004723 + 61997416477268 * Delta; denominator 1446782072715343
+  Delta=1 303581934481991/1446782072715343 < 209833/1000000 cross-product slack 688182087567719
+  decimal 0.209832524336 | drop exterior 3.025565 | abs 10.512998 | double hops -4.623187
+fresh-hard.i32.gz nonzero 32421
+  D 1157702278275485 internal unlike 16455063228595048 outgoing unlike 6698982336914652
+  twice swap -10865695532796064 F 711327249958786 P 0 boundary row sum of squares 399603328718484
+  affine numerator 355663624979393 + 0 * Delta; denominator 1157702278275485
+  Delta=1 355663624979393/1157702278275485 < 19201/62500 cross-product slack 64883955524985
+  decimal 0.307215103273 | drop exterior 3.200438 | abs 10.114424 | double hops -4.385570
+PASS  Direct Pauli blocks on all eight triangle columns
+PASS  Exposed interstitial mutation rejected
+PASS  107 layouts on L=9,12,...,75 | 2140 absolute energy comparisons
+PASS  Exact trial inequalities. General packing and limit require the accompanying argument.
