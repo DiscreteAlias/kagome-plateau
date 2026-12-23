@@ -1,7 +1,5 @@
 import Kagome.Quantum.Incidence
 
-/-! Exact real inequalities for the regular scales and the additional large
-failure radius. These bounds hold for every finite cutoff. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum

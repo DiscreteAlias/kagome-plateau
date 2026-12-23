@@ -2,8 +2,6 @@ import Kagome.Quantum.Exterior
 import Kagome.Quantum.Rank
 import Kagome.Color.Scales
 
-/-! Locate failed tests on the erased word. Earlier active scales of the same
-residue force changes on pairwise disjoint sets of up triangles. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -12,7 +10,6 @@ open Finset Kagome.Color Kagome.Projection.Periodic Kagome.Guide Kagome.Spin
 open Kagome.Triangle
 
 def scale (j : ℕ) := 2^(20+j)
-
 theorem scale_min (j : ℕ) : 1048576 ≤ scale j :=
   pow_le_pow_right₀ (by decide : 1 ≤ (2:ℕ)) (Nat.le_add_right 20 j)
 
@@ -24,11 +21,9 @@ theorem scale_gap {i j : ℕ} (lt : i < j) (m : i % 4 = j % 4) :
 variable {T : Type} [AddCommGroup T]
   {u v : T} {p : Paint u v} {y : T} {a b : Hue} {t r : ℕ}
 
-/-- A scale is charged only if the exterior itself witnesses a failed
-test in this annulus. The predicate is independent of the center y. -/
+/-- Activity is read from the erased word, independently of the group center. -/
 def Alert (p : Paint u v) (a : Hue) (z : T) (s : Finset (Site T)) (j : ℕ) :=
   ∃ d, Within u v z (3*scale j) d ∧ ¬Within u v z (scale j/4) d ∧ ¬Pass p s a d
-
 def Band (u v z : T) (j : ℕ) (d : T) :=
   Within u v z (3*scale j + 1) d ∧ ¬Within u v z (scale j/4 - 1) d
 

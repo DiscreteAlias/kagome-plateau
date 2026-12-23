@@ -802,11 +802,11 @@ set_option pp.funBinderTypes true
 #print Kagome.Quantum.anchor
 #check Kagome.Quantum.anchor_inj
 #check Kagome.Quantum.anchor_mem
-#check Kagome.Quantum.original
+#check Kagome.Quantum.exists_old
 #print Kagome.Quantum.old
 #check Kagome.Quantum.old_spec
-#check Kagome.Quantum.only_old
 #check Kagome.Quantum.old_type
+#check Kagome.Quantum.only_old
 
 -- Quantum / Modes
 #print Kagome.Quantum.side
@@ -832,6 +832,7 @@ set_option pp.funBinderTypes true
 #check Kagome.Quantum.exterior
 #check Kagome.Quantum.reserve_fixed
 #check Kagome.Quantum.remains
+#check Kagome.Quantum.size_embed
 #check Kagome.Quantum.count_same
 
 -- Quantum / Disjoint
@@ -956,3 +957,310 @@ set_option pp.funBinderTypes true
 #check Kagome.Quantum.uniform_bulk
 #check Kagome.Quantum.lattice_Q
 #check Kagome.Quantum.lattice_energy
+
+-- Plateau / Slices
+#print Kagome.Plateau.piece
+#print Kagome.Plateau.levels
+#check Kagome.Plateau.contains
+#check Kagome.Plateau.support
+#check Kagome.Plateau.here
+#check Kagome.Plateau.sum_piece
+#check Kagome.Plateau.by_level
+#check Kagome.Plateau.all_zero
+#check Kagome.Plateau.agree_piece
+
+-- Plateau / Forms
+#print Kagome.Plateau.Vec
+#print Kagome.Plateau.Operator
+#print Kagome.Plateau.size
+#print Kagome.Plateau.form
+#print Kagome.Plateau.Pure
+#print Kagome.Plateau.Preserves
+#check Kagome.Plateau.pure_piece
+#check Kagome.Plateau.size_pos
+#check Kagome.Plateau.size_split
+#check Kagome.Plateau.output_at
+#check Kagome.Plateau.form_split
+#check Kagome.Plateau.size_scale
+#check Kagome.Plateau.form_scale
+#print Kagome.Plateau.unitFactor
+#check Kagome.Plateau.factor_size
+#check Kagome.Plateau.normalized
+#check Kagome.Plateau.pure_scale
+#check Kagome.Plateau.form_eigen
+
+-- Plateau / Minimum
+#print Kagome.Plateau.Ground
+#print Kagome.Plateau.SectorBounds
+#check Kagome.Plateau.unnormalized
+#check Kagome.Plateau.full_space
+#check Kagome.Plateau.ground_iff
+#check Kagome.Plateau.form_add
+#check Kagome.Plateau.form_sub
+#check Kagome.Plateau.form_smul
+#check Kagome.Plateau.form_offset
+
+-- Plateau / Product
+#print Kagome.Plateau.Admissible
+#print Kagome.Plateau.productState
+#check Kagome.Plateau.product_pure
+#check Kagome.Plateau.product_ne
+#check Kagome.Plateau.off_color
+#check Kagome.Plateau.collision
+#print Kagome.Plateau.eraseRow
+#check Kagome.Plateau.off_row
+#check Kagome.Plateau.opposite_rows
+
+-- Plateau / Cycle
+#print Kagome.Plateau.TripleOK
+#check Kagome.Plateau.rotate
+#check Kagome.Plateau.local_pair
+#print Kagome.Plateau.trap
+#print Kagome.Plateau.signAt
+#print Kagome.Plateau.OneCorner
+#check Kagome.Plateau.sign_ne
+#check Kagome.Plateau.triangle_cancels
+#check Kagome.Plateau.witness
+
+-- Plateau / Honeycomb
+#print Kagome.Plateau.Spins
+#print Kagome.Plateau.Cells
+#print Kagome.Plateau.Color3
+#print Kagome.Plateau.source
+#print Kagome.Plateau.target
+#print Kagome.Plateau.first
+#print Kagome.Plateau.second
+#print Kagome.Plateau.third
+#check Kagome.Plateau.cycle_eq
+#check Kagome.Plateau.all_different
+#check Kagome.Plateau.increment
+#check Kagome.Plateau.rainbow
+#check Kagome.Plateau.corner
+#print Kagome.Plateau.cellsOf
+#print Kagome.Plateau.crystal
+#check Kagome.Plateau.crystal_ne
+#check Kagome.Plateau.crystal_cancel
+#check Kagome.Plateau.equal_cells
+#check Kagome.Plateau.cell_count
+#check Kagome.Plateau.spin_count
+#check Kagome.Plateau.crystal_sector
+
+-- Plateau / Sites
+#print Kagome.Plateau.raise
+#print Kagome.Plateau.lower
+#print Kagome.Plateau.num
+#print Kagome.Plateau.spinZ
+#check Kagome.Plateau.raise_apply
+#check Kagome.Plateau.lower_apply
+#check Kagome.Plateau.num_apply
+#check Kagome.Plateau.z_apply
+#print Kagome.Plateau.bond
+#check Kagome.Plateau.hopping
+#check Kagome.Plateau.z_preserves
+#check Kagome.Plateau.add_pres
+#check Kagome.Plateau.sub_pres
+#check Kagome.Plateau.scale_pres
+#check Kagome.Plateau.sum_pres
+#check Kagome.Plateau.bond_preserves
+
+-- Plateau / Triangle
+#print Kagome.Plateau.raise3
+#print Kagome.Plateau.lower3
+#print Kagome.Plateau.bonds3
+#print Kagome.Plateau.sumZ
+#print Kagome.Plateau.penalty
+#check Kagome.Plateau.bond_expansion
+#check Kagome.Plateau.triangle_shift
+#check Kagome.Plateau.pair_zero
+#check Kagome.Plateau.triple_zero
+
+-- Plateau / Positive
+#check Kagome.Plateau.adjoint
+#check Kagome.Plateau.gram3
+#check Kagome.Plateau.pair_nonneg
+#check Kagome.Plateau.penalty_nonneg
+#check Kagome.Plateau.form_sum
+
+-- Plateau / Magnet
+#print Kagome.Plateau.moment
+#print Kagome.Plateau.spinValue
+#check Kagome.Plateau.moment_preserves
+#check Kagome.Plateau.moment_apply
+#check Kagome.Plateau.moment_eigen
+#check Kagome.Plateau.moment_form
+#print Kagome.Plateau.fraction
+#check Kagome.Plateau.ratio
+#check Kagome.Plateau.measured
+
+-- Plateau / Hamiltonian
+#print Kagome.Plateau.exchangeSum
+#print Kagome.Plateau.H
+#print Kagome.Plateau.K
+#print Kagome.Plateau.polarized
+#check Kagome.Plateau.H_preserves
+#check Kagome.Plateau.count_both
+#check Kagome.Plateau.exchange_expansion
+#check Kagome.Plateau.field_shift
+#check Kagome.Plateau.saturation
+#check Kagome.Plateau.K_nonneg
+#check Kagome.Plateau.shift_form
+
+-- Plateau / Crystal
+#print Kagome.Plateau.filling
+#print Kagome.Plateau.periodicState
+#print Kagome.Plateau.reference
+#print Kagome.Plateau.density
+#check Kagome.Plateau.crystal_unit
+#check Kagome.Plateau.crystal_pure
+#check Kagome.Plateau.crystal_kernel
+#check Kagome.Plateau.eval_at
+#check Kagome.Plateau.crystal_eigen
+#check Kagome.Plateau.crystal_value
+#check Kagome.Plateau.spins_eq
+#check Kagome.Plateau.density_formula
+
+-- Plateau / Pinning
+#print Kagome.Plateau.Floor
+#check Kagome.Plateau.cost
+#check Kagome.Plateau.pin
+#check Kagome.Plateau.lower_all
+#check Kagome.Plateau.exact_minimum
+#check Kagome.Plateau.crystal_ground
+#check Kagome.Plateau.plateau
+
+-- Plateau / Eigenspace
+#check Kagome.Plateau.no_pair
+#check Kagome.Plateau.detect
+#check Kagome.Plateau.ker_of_zero
+#check Kagome.Plateau.ground_kernel
+#check Kagome.Plateau.ground_eigen
+
+-- Plateau / EdgeBound
+#check Kagome.Plateau.diagonal_limit
+#check Kagome.Plateau.z_contract
+#check Kagome.Plateau.z_limit
+#check Kagome.Plateau.raise_limit
+#check Kagome.Plateau.pair_limit
+#check Kagome.Plateau.cross_limit
+#check Kagome.Plateau.hop_limit
+#check Kagome.Plateau.bond_limit
+
+-- Plateau / Open
+#print Kagome.Plateau.absent
+#print Kagome.Plateau.keepZ
+#print Kagome.Plateau.keepBond
+#print Kagome.Plateau.keep3
+#print Kagome.Plateau.openMoment
+#check Kagome.Plateau.zero_form
+#check Kagome.Plateau.missingZ
+#check Kagome.Plateau.missingBond
+#check Kagome.Plateau.missing3
+#check Kagome.Plateau.absent_sum
+#check Kagome.Plateau.moment_error
+#print Kagome.Plateau.openExchange
+#print Kagome.Plateau.openH
+#check Kagome.Plateau.incidence_twice
+#check Kagome.Plateau.exchange_error
+#print Kagome.Plateau.toll
+#check Kagome.Plateau.surface
+
+-- Plateau / Squeeze
+#print Kagome.Plateau.missing
+#check Kagome.Plateau.missing_nonneg
+#check Kagome.Plateau.field_line
+#check Kagome.Plateau.density_line
+#check Kagome.Plateau.open_line
+#check Kagome.Plateau.trial
+#check Kagome.Plateau.open_lower
+#check Kagome.Plateau.energy_surface
+#check Kagome.Plateau.magnetic_surface
+
+-- Plateau / Boxes
+#print Kagome.Plateau.Spans
+#print Kagome.Plateau.Long
+#print Kagome.Plateau.Uniform
+#print Kagome.Plateau.pad
+#check Kagome.Plateau.larger
+#check Kagome.Plateau.padding
+#print Kagome.Plateau.Rect
+#print Kagome.Plateau.right
+#print Kagome.Plateau.above
+#check Kagome.Plateau.generated_box
+#check Kagome.Plateau.periods_box
+#print Kagome.Plateau.boxPaint
+#check Kagome.Plateau.box_colors
+#print Kagome.Plateau.indices
+#print Kagome.Plateau.rectangle
+#print Kagome.Plateau.sample
+#check Kagome.Plateau.index_card
+#check Kagome.Plateau.sample_card
+#check Kagome.Plateau.site_total
+
+-- Plateau / Boundary
+#print Kagome.Plateau.pad_ne
+#print Kagome.Plateau.Host
+#print Kagome.Plateau.active
+#print Kagome.Plateau.openBox
+#check Kagome.Plateau.active_count
+#check Kagome.Plateau.active_pos
+#check Kagome.Plateau.surface_area
+#check Kagome.Plateau.per_spin
+
+-- Plateau / Existence
+#check Kagome.Plateau.continuous_size
+#check Kagome.Plateau.continuous_form
+#check Kagome.Plateau.ground_exists
+
+-- Plateau / Limit
+#print Kagome.Plateau.Thermodynamic
+#check Kagome.Plateau.threshold
+#check Kagome.Plateau.interior
+#check Kagome.Plateau.open_limit
+
+-- Plateau / Operators
+#check Kagome.Plateau.same_num
+#check Kagome.Plateau.same_z
+#check Kagome.Plateau.same_bond
+#check Kagome.Plateau.same_triangle
+#check Kagome.Plateau.same_moment
+#check Kagome.Plateau.same_K
+#check Kagome.Plateau.same_exchange
+#check Kagome.Plateau.same_H
+#check Kagome.Plateau.same_weight
+
+-- Plateau / Result
+#print Kagome.Plateau.width
+#check Kagome.Plateau.width_pos
+#check Kagome.Plateau.from_guide
+#print Kagome.Plateau.Periodic
+#check Kagome.Plateau.periodic_plateau
+#check Kagome.Plateau.open_plateau
+#check Kagome.Plateau.seven_ninths
+#check Kagome.Plateau.three_states
+#check Kagome.Plateau.all_minimizers
+
+-- Plateau / Independent
+#print Kagome.Plateau.selectEdge
+#check Kagome.Plateau.select_inj
+#check Kagome.Plateau.exclusive
+#check Kagome.Plateau.independent
+
+-- Plateau / Seam
+#check Kagome.Plateau.index_iff
+#check Kagome.Plateau.no_wrap
+#check Kagome.Plateau.down_base
+#check Kagome.Plateau.seam
+
+-- The Pauli operator interface
+#check Kagome.Pauli.sub
+#check Kagome.Pauli.scaled
+#check Kagome.Pauli.zero
+#check Kagome.Pauli.z
+#check Kagome.Pauli.hop
+#check Kagome.Pauli.pair
+#check Kagome.Pauli.periodic_selfadjoint
+#check Kagome.Pauli.induced_selfadjoint
+#print Kagome.Pauli.totalZ
+#print Kagome.Pauli.heisenberg
+#check Kagome.Pauli.dictionary
+#check Kagome.Pauli.spin_half_plateau

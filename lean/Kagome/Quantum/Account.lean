@@ -1,7 +1,5 @@
 import Kagome.Quantum.Loss
 
-/-! Sum over all scales with the triangle and exterior fixed, then over
-ordered pairs. The additional event is charged separately even at level zero. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum

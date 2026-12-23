@@ -1,7 +1,5 @@
 import Kagome.Quantum.Switches
 
-/-! Average the pointwise cover on the full spin space. Both inequalities
-hold without normalization, a fixed sector or an injectivity radius. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -22,7 +20,6 @@ theorem two_events (f g : W → U → ℝ) :
     meanCount μ (fun w x => f w x + g w x) = meanCount μ f + meanCount μ g := by
   unfold meanCount
   simp only [sum_add_distrib,mul_add]
-
 end
 
 open Kagome.Color.Bulk
@@ -57,14 +54,12 @@ theorem average_cover {n : ℕ} (hn : ScaleCover p n) :
       rw [sum_comm (s:=range n),← sum_add_distrib]
       rfl
 
-/-- A stronger form of (Q) with explicit unused margin in both coefficients. -/
 theorem sharp_Q (gen : Generated u v) :
     meanCount (fun w => Complex.normSq (ψ w)) (Z p) ≤
       46656 * weight (torus u v) ψ + 27 / 2^110 * both p ψ := by
   obtain ⟨n,hn⟩ := cutoff p gen
   exact (average_cover p ψ hn).trans (all_pairs p ψ n)
 
-/-- Physical quantum ambiguity inequality on the unrestricted word space. -/
 theorem physical_Q (gen : Generated u v) : Cover.Qbound p ψ := by
   change meanCount (fun w => Complex.normSq (ψ w)) (Z p) ≤
     both p ψ / 2^100 + 2^18 * weight (torus u v) ψ

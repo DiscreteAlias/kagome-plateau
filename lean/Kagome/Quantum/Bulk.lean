@@ -1,8 +1,6 @@
 import Kagome.Quantum.Ambiguity
 import Kagome.Color.Quotient
 
-/-! Combine the physical estimates (P), (D) and (Q) on the same torus.
-The final energy is the uniform-field operator relative to polarization. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -13,7 +11,6 @@ variable {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T}
   (gen : Generated u v) (compat : Compatible u v)
   (sys : SystoleAtLeast u v (100*radius)) (ψ : State (Site T)) {k : ℕ}
 
-/-- The same constants, square charts and word observables in all three inputs. -/
 noncomputable def physical_estimates (gen : Generated u v) (compat : Compatible u v)
     (sys : SystoleAtLeast u v (100*radius)) (hk : Sector k ψ) (unit : mass ψ = 1) :
     Estimates Cover.gamma (packing T) k (weight (torus u v) ψ) :=
@@ -52,8 +49,6 @@ theorem extra_energy (hk : Sector (packing T + 1) ψ) (unit : mass ψ = 1)
 
 end
 
-/-- The constant precedes even the type of the finite host. No local
-estimate or choice of coloring is left to the caller. -/
 theorem uniform_bulk :
     ∃ c : ℝ, 0 < c ∧
     ∀ (T : Type) [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T),

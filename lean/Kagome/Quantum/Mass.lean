@@ -1,8 +1,6 @@
 import Kagome.Quantum.Volume
 import Kagome.Quantum.Budget
 
-/-! Sum the quantum estimate on physical amplitude groups. Leakage uses
-disjoint words. Energy uses distinct triangle and exterior labels. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -10,12 +8,10 @@ open Finset Kagome.Color Kagome.Projection.Periodic Kagome.Guide Kagome.Spin
 
 open Kagome.Triangle
 variable {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T]
-  {u v : T} {p : Paint u v} {y : T} {a b : Hue} {t r : ℕ}
-  (ψ : State (Site T))
+  {u v : T} {p : Paint u v} {y : T} {a b : Hue} {t r : ℕ} (ψ : State (Site T))
 
 noncomputable def prob (S : Finset (Finset (Site T))) : ℝ :=
   ∑ w ∈ S, Complex.normSq (ψ w)
-
 noncomputable def failedMass (p : Paint u v) (ψ : State (Site T)) (y : T) (r : ℕ) : ℝ :=
   prob ψ (marked fun w => Failed p w y r)
 

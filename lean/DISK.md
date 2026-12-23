@@ -51,4 +51,4 @@ lake --wfail build Kagome.Disk.Examples Kagome.Disk.Degree
 lake env lean Inspect.lean
 ```
 
-The full `python3 verify.py` additionally checks the axiom reports. Its inventory includes the nested disk directory. The [projection chapter](PROJECTION.md) and [local counting chapter](COVER.md) apply these results to the physical model. See [the combined result](QUANTUM.md).
+The full `python3 verify.py` additionally checks the axiom reports. Its inventory includes the nested disk directory. [The physical kernel](PHYSICS.md) and [the counting argument](COVER.md) apply these routing results to the bulk model.

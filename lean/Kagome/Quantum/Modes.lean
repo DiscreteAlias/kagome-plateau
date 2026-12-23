@@ -3,27 +3,22 @@ import Kagome.Projection.Bonds
 import Kagome.Color.Stars
 import Kagome.Triangle
 
-/-! Read the three spin choices on one up triangle in cyclic order.
-The full squared row is part of the positive Hamiltonian form. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
 open Finset Kagome.Color Kagome.Projection.Periodic Kagome.Guide Kagome.Spin
 
-open Kagome.Triangle
 variable {T : Type}
-
-/-- Enumerate a three-site up face starting at its specified side. -/
-def side (e : T ⊕ T ⊕ T) (k : Fin 3) : T ⊕ T ⊕ T :=
+def side (e : Site T) (k : Fin 3) : Site T :=
   match e with
   | .inl x => if k = 0 then .inl x else if k = 1 then .inr (.inl x) else .inr (.inr x)
   | .inr (.inl x) => if k = 0 then .inr (.inl x) else if k = 1 then .inr (.inr x) else .inl x
   | .inr (.inr x) => if k = 0 then .inr (.inr x) else if k = 1 then .inl x else .inr (.inl x)
 
-theorem side_zero (e : T ⊕ T ⊕ T) : side e 0 = e := by
-  rcases e with x | x | x <;> rfl
+theorem side_zero (e : Site T) : side e 0 = e := by
+  rcases e with x|x|x <;> rfl
 
-theorem side_inj (e : T ⊕ T ⊕ T) : Function.Injective (side e) := by
+theorem side_inj (e : Site T) : Function.Injective (side e) := by
   have cases3 : ∀ k : Fin 3, k = 0 ∨ k = 1 ∨ k = 2 := by decide
   intro i j
   rcases cases3 i with rfl|rfl|rfl <;> rcases cases3 j with rfl|rfl|rfl <;>
@@ -33,7 +28,6 @@ theorem side_up (e : Site T) (k : Fin 3) : up (side e k) = up e := by
   rcases e with x|x|x <;> simp only [side] <;> split_ifs <;> rfl
 
 variable [DecidableEq T]
-
 noncomputable def row (ψ : State (Site T)) (z : T) (s : Finset (Site T)) : ℝ :=
   Complex.normSq (Q (horizontal z) (diagonal z) (vertical z) ψ s) / 2
 

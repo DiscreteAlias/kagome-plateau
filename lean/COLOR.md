@@ -74,9 +74,9 @@ This improves the manuscript's conservative $2^{17}$ for this estimate. It does 
 
 Keep the **failed color test** $F_\tau$ distinct from **inadmissible patch measurements** $I$ in [the projection estimate](PROJECTION.md). The former tests colors. The latter asks about the existence of simultaneous routes. $Z$ counts switches plus the specified two-color event. Its two indicators are added even when they overlap.
 
-| Component | Geometric result | Current status |
+| Component | Proven here | Use in the bulk proof |
 |---|---|---|
-| Ambiguity (Q) | Every switch at $\tau\ge4$ gives a dyadic two-color event. [Monitor](Kagome/Color/Monitor.lean) and [Reserve](Kagome/Color/Reserve.lean) supply a reserve for $t\ge48$, at least $t/48$ other occupied up anchors, uniqueness given the pair, exterior and occupied anchors, and persistence of failure under the stated changes. | [The physical quantum proof](QUANTUM.md) supplies grouping, leakage and the multiscale energy bound. |
+| Ambiguity (Q) | Every switch at $\tau\ge4$ gives a dyadic two-color event. [Monitor](Kagome/Color/Monitor.lean) and [Reserve](Kagome/Color/Reserve.lean) supply a reserve for $t\ge48$, at least $t/48$ other occupied up anchors, uniqueness given the pair, exterior and occupied anchors, and persistence of failure under the stated changes. | [Quantum grouping, leakage and the energy sum across scales](QUANTUM.md) close the estimate. |
 | Counting (D) | [The routing chapter](COVER.md) supplies both active estimates and proves (D) on physical states using this chapter's volume comparisons, terminal cap, inactive cases and averaging. | The counting argument is complete in the bulk regime. |
 
 The bulk interface uses $\tau=2^{20}$, $R=\tau^5$ and $s\ge100R$. A center is active when $I_x=0$ and some $F_\tau$ occurs within $R+4$. [The physical realization](Kagome/Cover/Result.lean) fixes one routing per successful patch and uses the same holes at every shell index.

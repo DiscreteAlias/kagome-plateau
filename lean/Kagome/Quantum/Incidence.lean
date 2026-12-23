@@ -1,8 +1,6 @@
 import Kagome.Quantum.Mass
 import Kagome.Cover.Counting
 
-/-! Sum over centers without assuming any symmetry of the state. Bound
-large failures by neighborhoods of the original failures and switches. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -15,15 +13,13 @@ variable {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T]
 noncomputable def both : ℝ :=
   meanCount (fun w => Complex.normSq (ψ w)) (F p) +
     meanCount (fun w => Complex.normSq (ψ w)) (Z p)
-
 theorem both_nonneg : 0 ≤ both p ψ :=
   add_nonneg (mean_nonneg (fun _ => Complex.normSq_nonneg _) (fun _ _ => (F_bounds _ _ _).1))
     (mean_nonneg (fun _ => Complex.normSq_nonneg _) (Z_pos p))
 
 omit [AddCommGroup T] in
 theorem incidence (S : T → Finset (Finset (Site T))) :
-    (∑ y, prob ψ (S y)) =
-      ∑ w, Complex.normSq (ψ w) * ∑ y, flag (S y) w := by
+    (∑ y, prob ψ (S y)) = ∑ w, Complex.normSq (ψ w) * ∑ y, flag (S y) w := by
   simp only [prob,mul_sum]
   rw [sum_comm (s:=univ) (t:=univ)]
   apply sum_congr rfl

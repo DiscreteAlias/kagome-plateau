@@ -1,123 +1,83 @@
-# Kagome in Lean · A uniform bulk energy bound
+# The bulk kagome 7/9 plateau in Lean
 
-**One extra spin flip costs a positive amount of energy independent of the torus size in the bulk regime.** The same rate applies to any number of excess flips. This cumulative Lean 4 project formalizes the physical quantum ambiguity estimate (Q) and combines it with the physical projection (P) and counting (D) estimates.
+**For the spin-1/2 nearest-neighbor kagome Heisenberg antiferromagnet, Lean proves a nonempty field interval on which the bulk magnetization is exactly 7/9 of saturation.** This project uses Lean 4.24.0 and pinned Mathlib. It was developed with AI assistance. Review of the formulation and physical interpretation is welcome.
 
-[Read the proof of (Q)](QUANTUM.md) · [Check the final theorem](Kagome/Quantum/Bulk.lean) · [Inspect the statements](records/statements.txt) · [Audit axioms](records/axioms.txt) · [See open work](NEXT.md)
+[Read the argument](PLATEAU.md) · [Main theorem](Kagome/Plateau/Result.lean) · [Pauli operators](Kagome/Plateau/Pauli.lean) · [Printed declarations](records/statements.txt) · [Axioms](records/axioms.txt) · [Test summary](records/verification.txt) · [Scope and further work](NEXT.md)
 
-## What the theorem says
+## What is proved?
 
-Set $\tau=2^{20}$ and $R=\tau^5=2^{100}$. Consider a finite triangular quotient with the kagome spins on its edges. Every period $(a,b)$ must satisfy $3\mid a-b$. The shortest nonzero period in the triangular metric $\max(|a|,|b|,|a+b|)$ must have length at least $100R$. Skew period lattices are allowed.
-
-For $N=9q$ spins, any normalized state $\psi$ with exactly $k$ flipped spins and exchange $J>0$, [`Kagome.Quantum.uniform_bulk`](Kagome/Quantum/Bulk.lean) gives
+`Kagome.Plateau.seven_ninths` produces one $c>0$ such that for every $J>0$ and every field
 
 $$
-\langle \psi,(H(3J)-E_{\rm pol}(3J))\psi\rangle
-\ \ge\ J\,c\,(k-q),\qquad c=\frac{6}{2^{41}\Gamma}>0.
+(3-c)J<h<3J
 $$
 
-Lean chooses $c$ before the torus, the sector, the state and $J$. The constant $\Gamma$ comes from one fixed open square of side $6R$ in lattice cells. The theorem uses the physical uniform-field operator. At $k=q+1$ the lower bound is $Jc$, with no error growing with the number of sites. The coefficient is much too conservative for a numerical prediction.
+both conclusions below hold. It takes no energy estimate or ground-state existence assumption as input.
 
-**Scope.** The quantum estimate itself has no shortest-period condition and holds for arbitrary complex amplitudes. The bulk energy theorem needs the size condition above. The construction of the periodic crystal states, the full comparison at shifted fields, short periods and the thermodynamic limit remain separate tasks. This is a formalization of the bulk energy argument in the review manuscript. It has no independent expert certification.
+| System | Conclusion |
+|---|---|
+| Periodic, color compatible, shortest center-lattice period $s\ge100\cdot2^{100}$ | A ground state exists. Every normalized minimizer lies entirely in sector $k=N/9$, has total $S^z=7N/18$ and is an eigenvector with energy $N(J/6-7h/18)$. Three explicit periodic magnon crystals are linearly independent ground states. |
+| Open $x$ by $y$ rectangles of primitive cells, both sides tending to infinity | At each interior field, energy per spin tends to $J/6-7h/18$ and magnetization divided by saturation tends to $7/9$. The estimate holds for every choice of finite-volume ground states. There is no divisibility or aspect-ratio restriction on $x,y$. |
 
-## Start with the claims
+The periodic result is exact above the stated threshold. A long torus with a short winding period can fall outside this domain even at very large $N$. Open boxes are induced subsystems in padded hosts, with the inactive spins completely decoupled. The proof gives a limit for these boxes, without requiring exact pinning on any finite open box. The certified width is extremely conservative.
 
-| Question | Lean entry point | Result |
-|---|---|---|
-| Where is the original (Q)? | [Ambiguity](Kagome/Quantum/Ambiguity.lean) | `physical_Q` proves the exact existing `Cover.Qbound`. `sharp_Q` gives smaller coefficients. |
-| Which quantum states enter the groups? | [Reserve](Kagome/Quantum/Reserve.lean), [Embed](Kagome/Quantum/Embed.lean), [Mass](Kagome/Quantum/Mass.lean) | Each target contributes a group including every choice on the free triangles. All words keep the sector and the large failure. |
-| How is the energy charged? | [Exterior](Kagome/Quantum/Exterior.lean), [Annuli](Kagome/Quantum/Annuli.lean), [Account](Kagome/Quantum/Account.lean) | All three amplitudes at fixed exterior enter the physical row. Earlier active scales force distinct changes. |
-| Which estimates are left as hypotheses? | [Bulk](Kagome/Quantum/Bulk.lean) | `uniform_bulk` takes only the physical host and state conditions. `lattice_energy` specializes to $\mathbb Z^2/\Lambda$. |
-| Does the bound persist for one extra flip? | [Extra energy](Kagome/Quantum/Bulk.lean), [worked family](QuantumExamples.lean) | `extra_energy` proves a positive common floor. The client constructs a normalized state at that filling for arbitrarily large sides. |
-| Why does a failed color test force a hole? | [Rigidity](Kagome/Cover/Rigidity.lean), [Count](Kagome/Cover/Count.lean) | A fully covered ball has a common color. A failure at radius $r$ forces a hole within $r$. |
-| Are the holes real load shortfalls? | [Result](Kagome/Cover/Result.lean), [Shortfall](Kagome/Cover/Shortfall.lean) | Every paid spin sends six units. The possible receipts are $0,3/4,1$. |
-| What controls a change of assignment? | [Collar](Kagome/Cover/Collar.lean), [Cost](Kagome/Cover/Cost.lean) | Every positive charge is near a shell hole or at a two-color event. |
-| Where is physical (D)? | [Counting](Kagome/Cover/Counting.lean) | `word_D`, `physical_D` and `one_flip_D`. None takes a quantum ambiguity bound as input. |
-| Can the period lattice be skew? | [Quotient](Kagome/Color/Quotient.lean), [Periods](Kagome/Color/Periods.lean) | The criterion $3\mid a-b$ for every period is necessary and sufficient for the specified coloring. |
-| Where does the factor six come from? | [Faces](Kagome/Color/Faces.lean), [Balance](Kagome/Color/Balance.lean) | Each occupied spin contributes to six labeled faces. Summing gives $2M-6k$. |
-| Where can a nonzero deficit occur? | [Assignment](Kagome/Color/Assignment.lean), [Windows](Kagome/Color/Windows.lean) | Within two steps of a failure or switch. The total absolute deficit is at most $646(\#F+\#S)$. |
-| How does it apply to a quantum state? | [State](Kagome/Color/State.lean) | The exact expectation in each sector and the averaging interface now used by physical (D). |
-| Can the state be entangled? | [Split](Kagome/Projection/Split.lean), [Terms](Kagome/Projection/Terms.lean) | Arbitrary complex amplitudes. The selected face sum acts in every exterior slice. |
-| Is the gap assumed? | [Gap](Kagome/Projection/Gap.lean), [Embedded](Kagome/Projection/Embedded.lean) | Positivity, attainment, minimality and invariance under adjoining spectator spins. |
-| Is this an orthogonal projection? | [Embedded](Kagome/Projection/Embedded.lean), [Sector](Kagome/Projection/Sector.lean) | Self-adjoint, idempotent, exact kernel range, orthogonal residual, total flip number preserved. |
-| What is the forbidden event? | [Rectangle](Kagome/Projection/Rectangle.lean), [Event](Kagome/Projection/Event.lean) | Failure of simultaneous routing is exactly exclusion from all local kernel supports. The forbidden-word projector is bounded by the residual projector in quadratic form. |
-| Can we charge a sum of patches? | [Host](Kagome/Projection/Host.lean), [Family](Kagome/Projection/Family.lean) | Physical `SpectralData` from unordered face matching and a multiplicity bound. |
-| Does this cover the guide's square? | [Bulk](Kagome/Projection/Bulk.lean), [Translate](Kagome/Projection/Translate.lean) | The exact translated bound and the guide's centered square for $s\ge100R$. |
-| How about §2.2 of the long manuscript? | [Explicit](Kagome/Projection/Explicit.lean), [Sized](Kagome/Projection/Sized.lean) | Integer eigenvalue estimate and a common bound for families of different shapes. |
-| How are spin operators defined? | [Sites](Kagome/Spin/Sites.lean), [Hamiltonian](Kagome/Spin/Hamiltonian.lean) | Explicit spin-half operators and the identity between Cartesian exchange at the allocated field and the positive triangle expression. |
-| What is the entire kernel in each sector? | [kernelEquiv](Kagome/Spin/Equivalence.lean) | A complex-linear equivalence with the coefficient solution space, valid on any finite oriented triangular patch. |
-| Which configurations have positive probability? | [gridPhysical and gridEnergy](Kagome/Spin/Support.lean) | Equivalence with a routing on each positive rectangle. A normalized witness exists at the measured flip number. |
-| Is it a ground state of the unshifted operator? | [gridGround](Kagome/Spin/Ground.lean) | Yes. The variational minimum is attained by the all-up state. The energy comparison is proved for every vector. |
-| Can some spins be held up? | [gridBlocked and gridUniformGround](Kagome/Spin/Avoiding.lean) | Every route avoids the specified sites. Holding the entire rim up gives the closed-cycle criterion. |
-| Where does the cut expansion come from? | [Spanning](SPANNING.md), [routing](DISK.md) | The general basis theorem supplies the expansion, with grid exactness checked for all side lengths. |
+The result leaves the dimension of the full periodic ground space, the gap inside the $N/9$ sector, and the all-sizes extension to short tori open in Lean.
 
-This release retains all 828 earlier theorems and adds 100 theorems in 16 modules under `Kagome/Quantum/`. The earlier proof modules and kernel replay code are unchanged.
+## Run the verification
 
-The reference is [DiscreteAlias/kagome-plateau at f704d4e](https://github.com/DiscreteAlias/kagome-plateau/tree/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2). The primary route is the [ten-page guide](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-bulk-guide.pdf). A separate calculation covers §6.4 of the [longer paper](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-79.pdf). This project was written with AI assistance.
-
-## Reproduce
-
-Use Linux with Git, curl, Python 3.10+ and [Elan](https://lean-lang.org/install/manual/). Start in this directory, alongside `lean-toolchain`. Allow several GB of disk space and network access for the initial toolchain, packages and Mathlib cache.
+Use Linux with Git, curl, [Elan](https://lean-lang.org/install/manual/) and Python 3.10 or later. Start in the directory containing `lean-toolchain`. Allow several GB for the toolchain, dependencies and Mathlib cache. The first build and the transitive axiom audit can each take several minutes.
 
 ```sh
 sha256sum -c SHA256SUMS
 python3 verify.py --fetch --records
 ```
 
-The first command compares the distributed source and records with the bundled hashes. Run it on an unmodified extraction. It checks file integrity only. The second command fetches precompiled dependencies for the imported modules, builds with warnings treated as errors, replays the project declarations in a fresh kernel environment and checks the axiom reports. The `--records` option compares the Lean statements and axiom reports, then runs the independent Pauli, route, projection, overlap, color, deficit, routing, shell and quantum checks against their reference output. It also checks the symbolic family in [QuantumExamples.lean](QuantumExamples.lean). The axiom pass can take several minutes. The wrapper prints elapsed time every 30 seconds while it runs. Git and the package downloads use public sources. No GitHub token is needed.
-
-For later runs and for edits use
+The cache option is for initial setup. To reproduce the faster parallel audit on a machine with enough memory, run
 
 ```sh
-python3 verify.py --verbose
-lake env lean Inspect.lean
+python3 verify.py --records --jobs 4
 ```
 
-The replay pass reports 2,670 declarations in 129 modules. With `--records` the final checks include
+The default axiom check uses one process and gives Lean the complete [Audit.lean](Audit.lean). The parallel option partitions exactly those requests into fresh Lean processes and preserves the output order. The build itself uses Lake's normal scheduling. Both modes require the same recorded answers. The verifier performs these checks.
 
-```text
-PASS  928 theorems and 280 supporting definitions audited.
-PASS  Only allowed axioms found (Classical.choice, Quot.sound, propext).
-PASS  Axiom and statement records match Lean output.
-PASS  Exact Pauli and support checks match records/spin.txt.
-PASS  Exact projection and overlap checks match records/projection.txt.
-PASS  Three-color and signed deficit checks match records/color.txt.
-PASS  Routing, hole coverage and shell checks match records/cover.txt.
-PASS  Physical groups and multiscale checks match records/quantum.txt.
-PASS  One-extra-flip example on an unbounded family of compatible tori.
-Scope  Physical (Q) proved. Uniform bulk energy proved for systole >= 100 * 2^100.
-       Full plateau and thin-torus results remain outside this verification.
-```
+1. Check the pinned Lean and Mathlib versions and build `Kagome` with warnings fatal.
+2. [Replay](Replay.lean) reads the compiled project declarations and checks them in a fresh environment containing only external imports. It rejects project axioms, incomplete proofs, partial and unsafe declarations. One shared generated helper is accepted only after its type and proof match exactly. This uses the same Lean kernel as the build.
+3. Request transitive dependencies for 1,104 named theorems and 360 supporting declarations. The allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Replay covers 3,053 declarations from 155 modules, including generated declarations.
+4. With `--records`, compare Lean output byte for byte, run all six Python control suites, and compile the quantum and plateau applications. The proof has no dependency on these Python calculations.
 
-For a focused review after building, run
+### A short review path
+
+| Question | Start here |
+|---|---|
+| Is the physical Hamiltonian the one intended? | Read [the Pauli formulation](Kagome/Plateau/Pauli.lean) and [the spin matrices](Kagome/Spin/Sites.lean). The statement `spin_half_plateau` expands minimization over all complex competitors. |
+| Is the width positive before the volume is chosen? | [Result](Kagome/Plateau/Result.lean), [Bulk](Kagome/Quantum/Bulk.lean) and [Closing](Kagome/Closing.lean). |
+| Could a superposition evade the sector bound? | [Forms](Kagome/Plateau/Forms.lean), [Minimum](Kagome/Plateau/Minimum.lean) and [Pinning](Kagome/Plateau/Pinning.lean). |
+| Is the infinite-size assertion vacuous or sensitive to the seam? | [Existence](Kagome/Plateau/Existence.lean), [Seam](Kagome/Plateau/Seam.lean), [Squeeze](Kagome/Plateau/Squeeze.lean) and [Limit](Kagome/Plateau/Limit.lean). |
+| What does three independent crystals tell us? | [Independent](Kagome/Plateau/Independent.lean) supplies a lower bound. [Eigenspace](Kagome/Plateau/Eigenspace.lean) identifies the space that still needs classifying. |
+
+After the build, these standalone checks target the new material.
 
 ```sh
-python3 quantum_check.py
+lake env lean -DwarningAsError=true PlateauExamples.lean
 lake env lean -DwarningAsError=true QuantumExamples.lean
+python3 plateau_check.py
+python3 quantum_check.py
+python3 plateau_mutations.py
 python3 quantum_mutations.py
 ```
 
-The [finite controls](records/quantum.txt) use exact arithmetic and deliberately small radii for enumeration. The [negative tests](quantum_mutations.py) compile original and altered copies in a temporary directory. They check whether the existing proofs still work after each change. A failed proof alone never rules out a stronger theorem. Earlier independent tests remain available in the [routing](COVER.md), [color](COLOR.md), [projection](PROJECTION.md) and [spin](PHYSICS.md) chapters.
+The mutation scripts alter temporary copies. Each original must elaborate and each change must fail at the intended theorem. The finite calculations test formulas and conventions on small examples outside the large-period regime. They do not test the large-period conclusion by extrapolation.
 
-To use Lean directly after fetching the dependencies
+## Proof map
 
-```sh
-lake --wfail build Kagome
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true Inspect.lean
-```
+1. [Cut products](SPANNING.md), [disk routes](DISK.md) and [the physical kernel](PHYSICS.md) give the local support criterion.
+2. [The projection estimate (P)](PROJECTION.md) controls inadmissible patch probability by physical energy.
+3. [Color geometry](COLOR.md) and [routing rigidity (D)](COVER.md) relate the signed deficit to failures, switches and inadmissible patches.
+4. [Quantum ambiguity (Q)](QUANTUM.md) charges the switch and ambiguity terms to physical triangle rows and a summable residual. This closes the uniform sector bound.
+5. [The plateau argument](PLATEAU.md) constructs normalized crystals, proves the field shift and sector decomposition, and controls open boundaries.
 
-Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` are pinned. Keep the supplied manifest for reproduction. `lake update` changes dependency resolution. If a cache download fails, retry `python3 verify.py --fetch`. With all dependency sources available, `python3 verify.py` can instead build missing imports from source. That can take considerably longer.
+## Provenance
 
-## What to review
+This is a cumulative source distribution, version 0.9.0. The earlier project modules through the cover release and its kernel replay are retained. The quantum layer and its diagnostics were reconstructed and rechecked against that source. The 0.8.0 archive was unavailable for byte comparison. Keep the earlier working tree if comparing implementations.
 
-Start with the [proof map](QUANTUM.md) and inspect the physical definitions against the paper. In particular, check that each row uses the same exterior for all three amplitudes, that both event indicators contribute when they overlap, and that $\Gamma$ depends only on the fixed square. The auxiliary [abstract group theorem](Kagome/Groups.lean) is available for comparison. The physical proof applies [the group inequality](Kagome/Tail.lean) directly and proves each sum on the actual word space.
-
-## Controls and limitations
-
-[Controls](Kagome/Controls.lean) constructs a one-word model at $k=q+1$ with every patch forbidden. This proves the abstract assumptions are jointly satisfiable for an excess sector. The example has no ambiguous events and represents no physical lattice. A second theorem uses $M=3q$ to show that replacing the failure-dependent remainder with a volume term can admit zero energy at one extra flip in the scalar system.
-
-[Kernel replay](Replay.lean) reads the project's compiled modules. It loads only their external dependencies, then asks Lean's kernel to recheck the project declarations. It rejects project postulates, unfinished proofs and unsafe or partial declarations. One generated helper, `Pi.uniqueOfIsEmpty.congr_simp`, is shared with the imports. Its type, level parameters and proof must agree. The replay and build use the same Lean kernel. Neither revalidates the whole of Mathlib.
-
-[Axiom audit](Audit.lean) lists every named theorem in this milestone and 280 supporting definitions. [The wrapper](verify.py) requires a matching response for each declaration and rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The source inventory assumes one namespace per file and top-level `theorem` declarations. The trust boundary includes the pinned compiler, its kernel and imported libraries. See [Lean's validation guide](https://lean-lang.org/doc/reference/latest/ValidatingProofs/).
-
-The most important review is whether the definitions and quantified premises express the intended physics. No proof of the all-size plateau, thermodynamic limit, gap at fixed magnetization or three-crystal classification is included. See [the next milestones](NEXT.md) for the remaining work.
+The mathematical reference is the [bulk guide](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-bulk-guide.pdf) alongside the [long manuscript](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-79.pdf). This formalization follows the bulk route. It does not certify every statement in either PDF or establish publication priority.

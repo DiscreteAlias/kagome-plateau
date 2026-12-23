@@ -1,7 +1,5 @@
 import Kagome.Quantum.Disjoint
 
-/-! Identify a charge with a physical annihilation row. Prove injectivity
-of the triangle and exterior labels within each center and ordered pair. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -24,14 +22,11 @@ theorem physical_charge (ψ : State (Site T)) (zero : c i = 0) :
   rw [h,side_zero,restore g c i zero] at eq
   rw [eq]
 
-/-- The row label contains the anchor and the entire exterior.
-It has no entry for the flip on the triangle being measured. -/
 abbrev Entry (p : Paint u v) (y : T) (t r : ℕ) (a b : Hue) :=
   Σ g : Root p y t r a b, Fin (nfree g) × Word (nfree g)
 
 noncomputable def entries (p : Paint u v) (y : T) (t r : ℕ) (a b : Hue) :=
   (univ : Finset (Entry p y t r a b)).filter fun z => z.2.2 z.2.1 = 0
-
 noncomputable def label (z : Entry p y t r a b) : T × Finset (Site T) :=
   (anchor z.1 z.2.1,rest z.1 z.2.2 z.2.1)
 
@@ -56,7 +51,7 @@ theorem entry_inj : Set.InjOn (label (p:=p) (y:=y) (t:=t) (r:=r) (a:=a) (b:=b)) 
 theorem rest_local {e : Site T} (off : up e ≠ anchor g i)
     (agree : ∀ k, anchor g k = up e → c k = 0) :
     e ∈ g.val ↔ e ∈ rest g c i := by
-  have no : e ≠ old g i := fun eq => off ((congrArg up eq).trans (old_spec g i).2.1)
+  have no : e ≠ old g i := fun eq => off (eq ▸ (old_spec g i).2.1)
   rw [rest,mem_erase,and_iff_right no,unchanged g c e agree]
 
 theorem rest_outside : SameExterior u v y t g.val (rest g c i) := by

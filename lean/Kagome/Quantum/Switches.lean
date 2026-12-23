@@ -1,7 +1,5 @@
 import Kagome.Quantum.Account
 
-/-! Every switch is detected at some dyadic scale. Bound the two contributions
-to the original observable separately to preserve their multiplicities. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
@@ -15,8 +13,6 @@ def ScaleCover (n : ℕ) : Prop :=
   ∀ (w : Finset (Site T)) (y : T), Switch p w tau y →
     ∃ j ∈ range n, Ambiguous p w y (scale j) (2*scale j)
 
-/- Only a finite cutoff is needed. It may depend on the torus but
-none of the constants in the estimates depend on that cutoff. -/
 omit [DecidableEq T] in
 theorem cutoff (gen : Generated u v) : ∃ n, ScaleCover p n := by
   classical

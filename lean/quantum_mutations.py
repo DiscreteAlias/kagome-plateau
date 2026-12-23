@@ -1,52 +1,46 @@
 #!/usr/bin/env python3
-"""Local negative controls. Broken copies are compiled only in a temporary directory."""
+"""Build originals and check deliberate theorem-breaking changes in isolated copies."""
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
+import subprocess
+import re
 
 ROOT = Path(__file__).resolve().parent
 
-# Each replacement is a well-typed mathematical change. Require a diagnostic
-# on the intended proof rather than accepting any compilation failure.
-CASES = [
-    ("Modes", "+ ψ (insert (side e 2) s)) / 2", "+ ψ (insert (side e 1) s)) / 2",
-     "row_formula", "omit one amplitude and repeat another"),
-    ("Rank", "ticket A j) ≤ 8", "ticket A j) ≤ 7",
-     "ticket_sum", "undercount the four residue classes"),
-    ("Volume", "vol u v (scale j / 4) ≤ 576", "vol u v (scale j / 4) ≤ 575",
-     "center_factor", "demand a smaller coefficient from the same cover"),
-    ("Bulk", "0 < J * rate Cover.gamma ∧ J * rate Cover.gamma ≤",
-     "0 < J * rate Cover.gamma ∧ 2 * J * rate Cover.gamma ≤",
-     "extra_energy", "double the claimed one-flip lower bound"),
-]
 
-
-def check(case, directory):
-    stem, old, new, name, message = case
-    src = (ROOT/"Kagome"/"Quantum"/(stem+".lean")).read_text(encoding="utf-8")
-    if src.count(old) != 1:
-        raise RuntimeError(f"check mutation site in {stem}")
-    path = directory / (stem + ".lean")
-    for bad in (False, True):
-        text = src.replace(old, new) if bad else src
-        path.write_text(text, encoding="utf-8")
-        result = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", str(path)],
-                                cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                text=True, encoding="utf-8")
-        if not bad:
-            if result.returncode != 0:
-                raise RuntimeError(result.stdout)
-            continue
-        start = text[:text.index("theorem "+name+" ")].count("\n")+1
-        finish = text.find("\n\n", text.index("theorem "+name+" "))
-        end = text[:finish].count("\n")+1
-        hit = any(f"{stem}.lean:{line}:" in result.stdout for line in range(start, end+1))
-        if result.returncode == 0 or not hit or "error:" not in result.stdout:
-            raise RuntimeError("unexpected outcome in "+name+"\n"+result.stdout)
-        print(f"PASS  {name} original accepted. Altered proof rejected ({message}).", flush=True)
+def controls(namespace, cases):
+    with TemporaryDirectory(dir=ROOT/".lake") as tmp:
+        for stem, name, before, after, why in cases:
+            src = (ROOT/"Kagome"/namespace/(stem+".lean")).read_text(encoding="utf-8")
+            if src.count(before) != 1:
+                raise RuntimeError("expected a unique substitution in "+stem)
+            path = Path(tmp)/(stem+".lean")
+            for negative in (False, True):
+                data = src.replace(before, after) if negative else src
+                path.write_text(data, encoding="utf-8")
+                res = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", str(path)],
+                                     cwd=ROOT, text=True, encoding="utf-8",
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                if not negative:
+                    if res.returncode:
+                        raise RuntimeError("unmodified copy failed\n"+res.stdout)
+                    continue
+                err = re.search(r"\.lean:(\d+):\d+: error:", res.stdout)
+                first = data[:data.index("theorem "+name)].count("\n")+1
+                boundary = data.find("\ntheorem ", data.index("theorem "+name))
+                last = data[:boundary if boundary != -1 else None].count("\n")+1
+                if not (res.returncode and err and first <= int(err[1]) <= last):
+                    raise RuntimeError(f"{name} accepted or failed elsewhere\n"+res.stdout)
+                print(f"PASS  {name} original accepted. Altered proof rejected ({why}).", flush=True)
 
 
 if __name__ == "__main__":
-    with TemporaryDirectory(prefix="quantum-controls-",dir=ROOT/".lake") as tmp:
-        for case in CASES:
-            check(case, Path(tmp))
+    controls("Quantum", [
+        ("Modes", "row_formula", "ψ (insert (side e 2) s)", "ψ (insert (side e 1) s)",
+         "repeat one amplitude"),
+        ("Rank", "ticket_sum", "ticket A j) ≤ 8 :=", "ticket A j) ≤ 7 :=",
+         "undercount the scale weights"),
+        ("Volume", "center_factor", "vol u v (scale j / 4) ≤ 576 :=",
+         "vol u v (scale j / 4) ≤ 575 :=", "tighten the volume coefficient"),
+        ("Bulk", "extra_energy", "∧ J * rate Cover.gamma ≤", "∧ 2 * J * rate Cover.gamma ≤",
+         "double the one-flip bound")])

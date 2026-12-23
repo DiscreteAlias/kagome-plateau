@@ -1,15 +1,12 @@
 import Kagome.Quantum.Annuli
 import Kagome.Color.Volume
 
-/-! Cover balls in the quotient by projecting a sixteen-square cover.
-Use the bound to cancel the dependence on the number of possible centers. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
 open Finset Kagome.Color Kagome.Projection.Periodic Kagome.Guide Kagome.Spin
 
 def offsets (m : ℤ) : Finset ℤ := {3*m,m,-m,-3*m}
-
 theorem four_offsets (m : ℤ) : (offsets m).card ≤ 4 := by
   unfold offsets
   exact (card_insert_le _ _).trans (Nat.succ_le_succ
@@ -28,7 +25,6 @@ theorem near_offset (m : ℕ) (x : ℤ) (h : x.natAbs ≤ 4*m) :
 
 variable {T : Type} [AddCommGroup T] [Fintype T] (u v : T)
 
-/-- A projected cover still works even if several of its centers coincide. -/
 theorem sixteen (m : ℕ) :
     (ball u v 0 (4*m)).card ≤ 16 * (ball u v 0 (2*m)).card := by
   classical
@@ -51,13 +47,11 @@ theorem sixteen (m : ℕ) :
   simpa only [location,zero_add,add_sub_add_comm] using w
 
 noncomputable def vol (t : ℕ) : ℝ := (ball u v 0 t).card
-
 theorem vol_pos (t : ℕ) : 0 < vol u v t := by
   unfold vol
   exact Nat.cast_pos.mpr (card_pos.mpr ⟨0,(mem_ball _ _ _ _ _).mpr (.here _)⟩)
 
-theorem vol_ratio (j : ℕ) :
-    vol u v (scale j / 4) ≤ 16 * vol u v (scale j / 8) := by
+theorem vol_ratio (j : ℕ) : vol u v (scale j / 4) ≤ 16 * vol u v (scale j / 8) := by
   let m := 2^(16+j)
   have e : scale j = 16*m := by
     rw [scale,show 20+j = 4+(16+j) by omega,pow_add]
@@ -70,8 +64,7 @@ theorem center_factor (j : ℕ) : 36 / vol u v (scale j / 8) * vol u v (scale j 
   rw [div_mul_eq_mul_div,div_le_iff₀ (vol_pos _ _ _)]
   linarith only [vol_ratio u v j]
 
-variable [DecidableEq T]
-  {u v : T} {p : Paint u v} {y : T} {a b : Hue} {t r : ℕ}
+variable [DecidableEq T] {u v : T} {p : Paint u v} {y : T} {a b : Hue} {t r : ℕ}
   (g : Root p y t r a b)
 theorem fee_le : 6 / (nfree g : ℝ) ≤ 36 / vol u v (t/8) := by
   have pos : (0:ℝ) < nfree g := Nat.cast_pos.mpr (sufficient g).1

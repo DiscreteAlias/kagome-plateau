@@ -97,6 +97,6 @@ Run `python3 projection_check.py` for [the exact controls](records/projection.tx
 
 For a broader overlap test run `python3 hnf_check.py`. This optional [integer-period check](hnf_check.py) forms triangles as unordered triples of quotient vertices. It enumerates the 458 color-preserving Hermite labels for $7\le q\le24$ and keeps the 296 with shortest period at least five. Of the side pairs $1\le m,n\le4$, [4,503 label and size combinations](records/hnf.txt) embed. Every one gives multiplicity $mn$ across its translates.
 
-Run `python3 verify.py --fetch --records` for the full Lean audit and the finite controls. The finite examples are separate controls. The Lean theorem makes no appeal to their output.
+Run `python3 verify.py --fetch --records` for the full Lean audit and the finite control suites. The finite examples are separate controls. The Lean theorem makes no appeal to their output.
 
-**Boundary of the result.** Failure here means an inadmissible patch word, the indicator $I_x$ of (P). The classical failure count $F$ and ambiguity count $Z$ now have [separate physical definitions](COLOR.md). The [routing and counting proof](COVER.md) uses this same indicator. The [quantum proof](QUANTUM.md) supplies (Q). See [NEXT.md](NEXT.md).
+**Boundary of the result.** Failure here means an inadmissible patch word, the indicator $I_x$ of (P). The classical failure count $F$ and ambiguity count $Z$ now have [separate physical definitions](COLOR.md). The [routing and counting proof](COVER.md) uses this same indicator. [The quantum proof](QUANTUM.md) supplies the ambiguity estimate.

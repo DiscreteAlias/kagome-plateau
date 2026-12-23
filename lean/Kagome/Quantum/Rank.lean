@@ -1,14 +1,11 @@
 import Kagome.Tail
-import Kagome.Counting
-import Kagome.Projection.Bonds
 
-/-! Sum the dyadic discounts for four interleaved sequences of scales.
-The telescoping argument holds for any predicate and any finite cutoff. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
 open Finset
 
+/-! Geometric series with arbitrary missing levels. -/
 noncomputable def past (A : ℕ → Prop) (j : ℕ) : Finset ℕ := by
   classical
   exact (range j).filter fun i => A i ∧ i % 4 = j % 4
@@ -21,20 +18,20 @@ theorem past_iff (i j : ℕ) :
   simp [past]
 
 noncomputable def decay (j : ℕ) : ℝ := ((2:ℝ)^(past A j).card)⁻¹
-
 noncomputable def ticket (j : ℕ) : ℝ := by
   classical
   exact if A j then decay A j else 0
 
 theorem decay_nonneg (j : ℕ) : 0 ≤ decay A j := by unfold decay; positivity
+
 theorem ticket_nonneg (j : ℕ) : 0 ≤ ticket A j := by
   unfold ticket
   split
   · exact decay_nonneg _ _
   · exact le_rfl
 
-theorem decay_le_one (j : ℕ) : decay A j ≤ 1 := by
-  exact inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
+theorem decay_le_one (j : ℕ) : decay A j ≤ 1 :=
+  inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
 
 theorem ticket_step (j : ℕ) :
     ticket A j ≤ 2 * decay A j - 2 * decay A (j+4) := by

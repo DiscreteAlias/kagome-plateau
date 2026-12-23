@@ -1,4 +1,2 @@
-(12, 12, 0)  18 groups, 7290 words, 13608 exterior rows.
-(15, 12, 3)  18 groups, 7290 words, 13608 exterior rows.
-52272 spins, one extra flip. Erasing alone and one earlier change distinguished.
-65,536 histories. Largest ticket sum 15/2. Exact leakage and energy constants passed.
+Toy scale. 36 groups, 14,580 words, 27,216 exterior rows.
+65,536 alert masks. Maximum 15/2. Energy and leakage constants passed.

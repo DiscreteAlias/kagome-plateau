@@ -74,7 +74,7 @@ $$
 
 Here $Z_x$ is the switch plus ambiguity count in the outer window. Nesting of the actual cropped hole sets justifies the difference. A new routing at each radius would not justify this argument.
 
-## 5. Recover (D) and apply the physical estimates
+## 5. Recover (D) and pass to the energy estimate
 
 [Counting](Kagome/Cover/Counting.lean) feeds both physical estimates to the [earlier local argument](Kagome/Color/Data.lean), the [common-shell summation](Kagome/Counting.lean) and the [sector average](Kagome/Color/State.lean). With $\tau=2^{20}$, $R=2^{100}$ and $s\ge100R$, this proves $6(q-k)\ge 2^{-52}F-2^{21}Z-2^{11}I$ for each word. The identical counts in expectation give, for a single extra flip,
 
@@ -82,7 +82,7 @@ $$
 6+2^{-52}\mathbb E F\le 2^{21}\mathbb E Z+2^{11}\mathbb E I.
 $$
 
-This inequality has no energy premise. The earlier projection estimate (P) pays for $\mathbb E I$. The separate `Qbound` premise controls $\mathbb E Z$. [The quantum proof](QUANTUM.md) supplies that premise. [The combined result](Kagome/Quantum/Bulk.lean) gives a positive uniform bulk energy rate. Short periods and the thermodynamic limit are separate tasks.
+This inequality has no energy premise. The earlier projection estimate (P) pays for $\mathbb E I$. The separate `Qbound` premise controls $\mathbb E Z$. [The quantum proof](QUANTUM.md) discharges this premise. [The plateau proof](PLATEAU.md) applies the resulting estimate in the bulk and takes the open-box limit.
 
 ## Reproduce and challenge
 

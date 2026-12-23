@@ -1,28 +1,27 @@
-# Next milestones
+# What to audit next
 
-[Bulk theorem](Kagome/Quantum/Bulk.lean) · [Physical (Q)](QUANTUM.md) · [Physical (D)](COVER.md) · [Physical (P)](PROJECTION.md) · [Printed statements](records/statements.txt)
+[Main theorem](Kagome/Plateau/Result.lean) · [Pauli statement](Kagome/Plateau/Pauli.lean) · [Guide](PLATEAU.md)
 
-## 1. Close the sector comparison at a physical field
+## Independent interpretation review
 
-The physical bulk sector energy estimate is now proved for $s\ge100\cdot2^{100}$. [`uniform_bulk`](Kagome/Quantum/Bulk.lean) quantifies over finite generated, compatible hosts and uses the physical Hamiltonian at saturation. [`shifted_scalar`](Kagome/Quantum/Bulk.lean) compares the numbers $E-\mu(k-q)$ for $0<\mu<c$ and $k\ne q$.
+The most useful checks involve the meaning of the hypotheses and observables. A reader can start with the last theorem of [Pauli](Kagome/Plateau/Pauli.lean), then unfold the definitions used by [Result](Kagome/Plateau/Result.lean).
 
-The most direct next step is a periodic close-packed state and an exact operator comparison. One crystal suffices for the variational upper bound. Classifying the entire ground space is a separate question.
+1. Derive the kagome nearest-neighbor bond set from the two triangle lists in [Honeycomb](Kagome/Plateau/Honeycomb.lean). Check the three labels, directions, and the relation between the lattice period norm and the physical length convention.
+2. Compare [the local matrices](Kagome/Spin/Sites.lean), [the full Hamiltonian](Kagome/Plateau/Pauli.lean) and the convention $S^z=+1/2$ on an empty site. Verify the sign of the field in the all-up, one-flip and fully reversed states.
+3. Check the quantifiers of [the thermodynamic statement](Kagome/Plateau/Limit.lean). Verify the induced free boundary, the inactive coordinates and the normalization by $3xy/2$. The limit requires both sides to diverge.
+4. Compare the geometry and constants in [the bulk guide](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-bulk-guide.pdf) with the Lean proof. The exterior accounting and the padding argument are alternate derivations. A discrepancy with an intermediate line of the guide requires tracing the actual dependency in Lean.
 
-1. Choose one color. Take the product of alternating one-flip states on its hexagons. Prove that its support is in the $q$ sector, it is nonzero, and its physical relative energy at saturation is zero.
-2. Formalize the physical Hamiltonian at $h=(3-\mu)J$. Check the sign of the shift on every $k$ sector relative to the crystal energy.
-3. Prove the decomposition of an arbitrary state into orthogonal sectors and the absence of cross terms. Deduce that every minimizing state at such a field is supported in sector $q$, hence has magnetization $7/9$ of saturation.
+## Next theorem to formalize
 
-## 2. Pass to the two-dimensional limit
+In the same periodic regime, prove the reverse inclusion
 
-Prove the appropriate boundary energy estimates and compare finite-volume energy densities. Control magnetization using the two neighboring fields on either side of each interior field. State the limiting boundary conditions and the meaning of the infinite-volume claim explicitly.
+$$
+\ker K\cap\mathcal H_{N/9}
+\subseteq \operatorname{span}_{\mathbb C}\{\Phi_0,\Phi_1,\Phi_2\}.
+$$
 
-## Independent branches
+The vectors $\Phi_a$ are `periodicState`. [The crystal proof](Kagome/Plateau/Crystal.lean) gives the forward construction and [independence](Kagome/Plateau/Independent.lean) gives a lower bound of three. An upper bound of three would finish the classification in that regime. A volume-independent spectral gap on the orthogonal complement is stronger and requires a quantitative argument. A classification of infinite-volume states has its own hypotheses.
 
-- The positive-period alternative for an annulus still requires control of the leading period term. Kernel projection and the integer estimate alone give no such topological statement.
-- The explicit eigenvalue bound can be applied to a small whole torus after establishing exclusion of zero modes in the relevant sectors. The finite exclusion argument is a separate proof obligation.
-- The cut basis theorem proves spanning and selects an independent subfamily. The full dimension recurrence is separate.
-- The fixed-magnetization gap and classification by the three crystals are different questions from the cost of changing sectors.
+Other branches include the positive-period annular argument, finite exclusion for shorter compatible tori, and a useful numerical lower bound on the width. None is required for the present bulk result.
 
-## Review discipline
-
-Read the quantified statements in [the Lean output](records/statements.txt). Check each physical definition, its boundary convention and the order of the quantifiers. Run `python3 verify.py --fetch --records` on a clean copy. When extending the development, update the source inventory, axiom list and printed statements. Try a false strengthening in a scratch copy. The number of accepted lemmas does not measure the fraction of the plateau proof completed.
+For a discrepancy, report the theorem name, the definition under dispute and a minimal failing calculation or mathematical counterexample. Include the Lean version and exact command for build failures.

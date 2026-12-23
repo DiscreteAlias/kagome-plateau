@@ -12,6 +12,6 @@ import Kagome.Color.Reserve
 import Kagome.Color.Quotient
 import Kagome.Color.State
 import Kagome.Cover.Counting
-import Kagome.Quantum.Bulk
+import Kagome.Plateau.Pauli
 
-/-! Physical counting (D), routing rigidity, three-color geometry, signed deficits, patch projections, failure bounds, cut-product bases and the uniform bulk energy bound. -/
+/-! Physical counting (D), routing rigidity, three-color geometry, signed deficits, patch projections, failure bounds, cut-product bases and the bulk 7/9 plateau. -/

@@ -3558,7 +3558,7 @@ Kagome.Quantum.anchor_mem {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g)) :
   Kagome.Quantum.anchor g i ≠ Kagome.Projection.Periodic.up (Kagome.Quantum.keep g) ∧
     Kagome.Quantum.anchor g i ∈ Kagome.Color.occupied u v (↑g) y t
-Kagome.Quantum.original {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
+Kagome.Quantum.exists_old {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g)) :
   ∃ e ∈ ↑g,
     Kagome.Projection.Periodic.up e = Kagome.Quantum.anchor g i ∧
@@ -3582,21 +3582,21 @@ Kagome.Quantum.old_spec {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] 
   Kagome.Quantum.old g i ∈ ↑g ∧
     Kagome.Projection.Periodic.up (Kagome.Quantum.old g i) = Kagome.Quantum.anchor g i ∧
       Kagome.Color.Within u v y (t / 4) (Kagome.Quantum.anchor g i)
-Kagome.Quantum.only_old {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
-  {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g))
-  {e : Kagome.Projection.Periodic.Site T} (he : e ∈ ↑g)
-  (eq : Kagome.Projection.Periodic.up e = Kagome.Quantum.anchor g i) : e = Kagome.Quantum.old g i
 Kagome.Quantum.old_type {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g)) :
   Kagome.Color.EdgeType p (Kagome.Quantum.old g i) a b
-def Kagome.Quantum.side : {T : Type} → T ⊕ T ⊕ T → Fin 3 → T ⊕ T ⊕ T :=
-fun {T : Type} (e : T ⊕ T ⊕ T) (k : Fin 3) =>
+Kagome.Quantum.only_old {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
+  {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g))
+  {e : Kagome.Projection.Periodic.Site T} (m : e ∈ ↑g)
+  (eq : Kagome.Projection.Periodic.up e = Kagome.Quantum.anchor g i) : e = Kagome.Quantum.old g i
+def Kagome.Quantum.side : {T : Type} → Kagome.Projection.Periodic.Site T → Fin 3 → Kagome.Projection.Periodic.Site T :=
+fun {T : Type} (e : Kagome.Projection.Periodic.Site T) (k : Fin 3) =>
   match e with
   | Sum.inl x => if k = 0 then Sum.inl x else if k = 1 then Sum.inr (Sum.inl x) else Sum.inr (Sum.inr x)
   | Sum.inr (Sum.inl x) => if k = 0 then Sum.inr (Sum.inl x) else if k = 1 then Sum.inr (Sum.inr x) else Sum.inl x
   | Sum.inr (Sum.inr x) => if k = 0 then Sum.inr (Sum.inr x) else if k = 1 then Sum.inl x else Sum.inr (Sum.inl x)
-Kagome.Quantum.side_zero {T : Type} (e : T ⊕ T ⊕ T) : Kagome.Quantum.side e 0 = e
-Kagome.Quantum.side_inj {T : Type} (e : T ⊕ T ⊕ T) : Function.Injective (Kagome.Quantum.side e)
+Kagome.Quantum.side_zero {T : Type} (e : Kagome.Projection.Periodic.Site T) : Kagome.Quantum.side e 0 = e
+Kagome.Quantum.side_inj {T : Type} (e : Kagome.Projection.Periodic.Site T) : Function.Injective (Kagome.Quantum.side e)
 Kagome.Quantum.side_up {T : Type} (e : Kagome.Projection.Periodic.Site T) (k : Fin 3) :
   Kagome.Projection.Periodic.up (Kagome.Quantum.side e k) = Kagome.Projection.Periodic.up e
 def Kagome.Quantum.row : {T : Type} →
@@ -3630,14 +3630,16 @@ def Kagome.Quantum.setSide : {T : Type} →
           {p : Kagome.Color.Paint u v} →
             {y : T} →
               {a b : Kagome.Color.Hue} →
-                {t r : ℕ} → (g : Kagome.Quantum.Root p y t r a b) → Fin (Kagome.Quantum.nfree g) → Fin 3 → T ⊕ T ⊕ T :=
+                {t r : ℕ} →
+                  (g : Kagome.Quantum.Root p y t r a b) →
+                    Fin (Kagome.Quantum.nfree g) → Fin 3 → Kagome.Projection.Periodic.Site T :=
 fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v} {y : T}
     {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g))
-    (c : Fin 3) =>
-  Kagome.Quantum.side (Kagome.Quantum.old g i) c
+    (d : Fin 3) =>
+  Kagome.Quantum.side (Kagome.Quantum.old g i) d
 Kagome.Quantum.up_side {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (i : Fin (Kagome.Quantum.nfree g))
-  (c : Fin 3) : Kagome.Projection.Periodic.up (Kagome.Quantum.setSide g i c) = Kagome.Quantum.anchor g i
+  (d : Fin 3) : Kagome.Projection.Periodic.up (Kagome.Quantum.setSide g i d) = Kagome.Quantum.anchor g i
 Kagome.Quantum.free_iff {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b) (z : T) :
   z ∈ Kagome.Quantum.free g ↔ ∃ (i : Fin (Kagome.Quantum.nfree g)), Kagome.Quantum.anchor g i = z
@@ -3688,7 +3690,7 @@ Kagome.Quantum.unchanged {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T]
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b)
   (c : Kagome.Triangle.Word (Kagome.Quantum.nfree g)) (e : Kagome.Projection.Periodic.Site T)
   (h : ∀ (i : Fin (Kagome.Quantum.nfree g)), Kagome.Quantum.anchor g i = Kagome.Projection.Periodic.up e → c i = 0) :
-  e ∈ Kagome.Quantum.embed g c ↔ e ∈ ↑g
+  e ∈ ↑g ↔ e ∈ Kagome.Quantum.embed g c
 Kagome.Quantum.exterior {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b)
   (c : Kagome.Triangle.Word (Kagome.Quantum.nfree g)) :
@@ -3699,6 +3701,10 @@ Kagome.Quantum.reserve_fixed {T : Type} [AddCommGroup T] [Fintype T] [DecidableE
 Kagome.Quantum.remains {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b)
   (c : Kagome.Triangle.Word (Kagome.Quantum.nfree g)) : Kagome.Color.Failed p (Kagome.Quantum.embed g c) y r
+Kagome.Quantum.size_embed {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
+  {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b)
+  (c : Kagome.Triangle.Word (Kagome.Quantum.nfree g)) :
+  (Kagome.Quantum.embed g c).card = (Kagome.Quantum.fixed g).card + Kagome.Quantum.nfree g
 Kagome.Quantum.count_same {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] {u v : T} {p : Kagome.Color.Paint u v}
   {y : T} {a b : Kagome.Color.Hue} {t r : ℕ} (g : Kagome.Quantum.Root p y t r a b)
   (c : Kagome.Triangle.Word (Kagome.Quantum.nfree g)) : (Kagome.Quantum.embed g c).card = (↑g).card
@@ -4215,3 +4221,820 @@ Kagome.Quantum.lattice_energy {k : ℕ} (Λ : AddSubgroup Kagome.Color.Lattice.P
               (Kagome.Projection.Periodic.torus (Kagome.Color.Lattice.east Λ) (Kagome.Color.Lattice.north Λ)) J)
             φ -
           ↑(Kagome.Spin.pol (Kagome.Projection.Periodic.Face (Kagome.Color.Lattice.Plane ⧸ Λ)) J) • φ)).re
+def Kagome.Plateau.piece : {E : Type} → (Finset E → ℂ) → ℕ → Finset E → ℂ :=
+fun {E : Type} (ψ : Finset E → ℂ) (k : ℕ) (w : Finset E) => if w.card = k then ψ w else 0
+def Kagome.Plateau.levels : (E : Type) → [Fintype E] → Finset ℕ :=
+fun (E : Type) [Fintype E] => Finset.range (Fintype.card E + 1)
+Kagome.Plateau.contains {E : Type} [Fintype E] (w : Finset E) : w.card ∈ Kagome.Plateau.levels E
+Kagome.Plateau.support {E : Type} (ψ : Finset E → ℂ) (k : ℕ) (w : Finset E) (h : w.card ≠ k) :
+  Kagome.Plateau.piece ψ k w = 0
+Kagome.Plateau.here {E : Type} (ψ : Finset E → ℂ) (w : Finset E) : Kagome.Plateau.piece ψ w.card w = ψ w
+Kagome.Plateau.sum_piece {E : Type} [Fintype E] (ψ : Finset E → ℂ) :
+  ∑ k ∈ Kagome.Plateau.levels E, Kagome.Plateau.piece ψ k = ψ
+Kagome.Plateau.by_level {E : Type} [Fintype E] {R : Type} [AddCommMonoid R] (f : ℕ → Finset E → R)
+  (vanish : ∀ (k : ℕ) (w : Finset E), w.card ≠ k → f k w = 0) :
+  ∑ k ∈ Kagome.Plateau.levels E, ∑ w : Finset E, f k w = ∑ w : Finset E, f w.card w
+Kagome.Plateau.all_zero {I : Type} (s : Finset I) (f : I → ℝ) (pos : ∀ i ∈ s, 0 ≤ f i) (h : ∑ i ∈ s, f i = 0) (i : I)
+  (hi : i ∈ s) : f i = 0
+Kagome.Plateau.agree_piece {E : Type} [Fintype E] (ψ : Finset E → ℂ) (q : ℕ)
+  (h : ∀ k ∈ Kagome.Plateau.levels E, k ≠ q → Kagome.Plateau.piece ψ k = 0) (w : Finset E) : w.card ≠ q → ψ w = 0
+@[reducible] def Kagome.Plateau.Vec : Type → Type :=
+fun (E : Type) => Finset E → ℂ
+@[reducible] def Kagome.Plateau.Operator : Type → Type :=
+fun (E : Type) => Module.End ℂ (Kagome.Plateau.Vec E)
+def Kagome.Plateau.size : {E : Type} → [Fintype E] → Kagome.Plateau.Vec E → ℝ :=
+fun {E : Type} [Fintype E] (ψ : Kagome.Plateau.Vec E) => ∑ w : Finset E, Complex.normSq (ψ w)
+def Kagome.Plateau.form : {E : Type} → [Fintype E] → Kagome.Plateau.Operator E → Kagome.Plateau.Vec E → ℝ :=
+fun {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) (ψ : Kagome.Plateau.Vec E) =>
+  (∑ w : Finset E, star (ψ w) * A ψ w).re
+def Kagome.Plateau.Pure : {E : Type} → ℕ → Kagome.Plateau.Vec E → Prop :=
+fun {E : Type} (k : ℕ) (ψ : Kagome.Plateau.Vec E) => ∀ (w : Finset E), w.card ≠ k → ψ w = 0
+def Kagome.Plateau.Preserves : {E : Type} → Kagome.Plateau.Operator E → Prop :=
+fun {E : Type} (A : Kagome.Plateau.Operator E) =>
+  ∀ {k : ℕ} {ψ : Kagome.Plateau.Vec E}, Kagome.Plateau.Pure k ψ → Kagome.Plateau.Pure k (A ψ)
+Kagome.Plateau.pure_piece {E : Type} (ψ : Kagome.Plateau.Vec E) (k : ℕ) :
+  Kagome.Plateau.Pure k (Kagome.Plateau.piece ψ k)
+Kagome.Plateau.size_pos {E : Type} [Fintype E] {ψ : Kagome.Plateau.Vec E} (nz : ψ ≠ 0) : 0 < Kagome.Plateau.size ψ
+Kagome.Plateau.size_split {E : Type} [Fintype E] (ψ : Kagome.Plateau.Vec E) :
+  ∑ k ∈ Kagome.Plateau.levels E, Kagome.Plateau.size (Kagome.Plateau.piece ψ k) = Kagome.Plateau.size ψ
+Kagome.Plateau.output_at {E : Type} [Fintype E] {A : Kagome.Plateau.Operator E} (ha : Kagome.Plateau.Preserves A)
+  (ψ : Kagome.Plateau.Vec E) (w : Finset E) : A (Kagome.Plateau.piece ψ w.card) w = A ψ w
+Kagome.Plateau.form_split {E : Type} [Fintype E] {A : Kagome.Plateau.Operator E} (ha : Kagome.Plateau.Preserves A)
+  (ψ : Kagome.Plateau.Vec E) :
+  ∑ k ∈ Kagome.Plateau.levels E, Kagome.Plateau.form A (Kagome.Plateau.piece ψ k) = Kagome.Plateau.form A ψ
+Kagome.Plateau.size_scale {E : Type} [Fintype E] (c : ℂ) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.size (c • ψ) = Complex.normSq c * Kagome.Plateau.size ψ
+Kagome.Plateau.form_scale {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) (c : ℂ) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.form A (c • ψ) = Complex.normSq c * Kagome.Plateau.form A ψ
+def Kagome.Plateau.unitFactor : {E : Type} → [Fintype E] → Kagome.Plateau.Vec E → ℂ :=
+fun {E : Type} [Fintype E] (ψ : Kagome.Plateau.Vec E) => (↑√(Kagome.Plateau.size ψ))⁻¹
+Kagome.Plateau.factor_size {E : Type} [Fintype E] {ψ : Kagome.Plateau.Vec E} (nz : ψ ≠ 0) :
+  Complex.normSq (Kagome.Plateau.unitFactor ψ) = (Kagome.Plateau.size ψ)⁻¹
+Kagome.Plateau.normalized {E : Type} [Fintype E] {ψ : Kagome.Plateau.Vec E} (nz : ψ ≠ 0) :
+  Kagome.Plateau.size (Kagome.Plateau.unitFactor ψ • ψ) = 1
+Kagome.Plateau.pure_scale {E : Type} {k : ℕ} {ψ : Kagome.Plateau.Vec E} (h : Kagome.Plateau.Pure k ψ) (c : ℂ) :
+  Kagome.Plateau.Pure k (c • ψ)
+Kagome.Plateau.form_eigen {E : Type} [Fintype E] {A : Kagome.Plateau.Operator E} {ψ : Kagome.Plateau.Vec E} {e : ℝ}
+  (h : A ψ = ↑e • ψ) : Kagome.Plateau.form A ψ = e * Kagome.Plateau.size ψ
+def Kagome.Plateau.Ground : {E : Type} → [Fintype E] → Kagome.Plateau.Operator E → Kagome.Plateau.Vec E → Prop :=
+fun {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) (ψ : Kagome.Plateau.Vec E) =>
+  Kagome.Plateau.size ψ = 1 ∧
+    ∀ (φ : Kagome.Plateau.Vec E), Kagome.Plateau.size φ = 1 → Kagome.Plateau.form A ψ ≤ Kagome.Plateau.form A φ
+def Kagome.Plateau.SectorBounds : {E : Type} → [Fintype E] → Kagome.Plateau.Operator E → ℕ → ℝ → Prop :=
+fun {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) (q : ℕ) (e : ℝ) =>
+  ∀ (k : ℕ) (ψ : Kagome.Plateau.Vec E),
+    Kagome.Plateau.Pure k ψ →
+      Kagome.Plateau.size ψ = 1 → e ≤ Kagome.Plateau.form A ψ ∧ (Kagome.Plateau.form A ψ = e → k = q)
+Kagome.Plateau.unnormalized {E : Type} [Fintype E] {A : Kagome.Plateau.Operator E} {q : ℕ} {e : ℝ}
+  (bound : Kagome.Plateau.SectorBounds A q e) {k : ℕ} {ψ : Kagome.Plateau.Vec E} (hk : Kagome.Plateau.Pure k ψ) :
+  0 ≤ Kagome.Plateau.form A ψ - e * Kagome.Plateau.size ψ ∧
+    (Kagome.Plateau.form A ψ - e * Kagome.Plateau.size ψ = 0 → k ≠ q → ψ = 0)
+Kagome.Plateau.full_space {E : Type} [Fintype E] {A : Kagome.Plateau.Operator E} {q : ℕ} {e : ℝ}
+  (pres : Kagome.Plateau.Preserves A) (bound : Kagome.Plateau.SectorBounds A q e) (ψ : Kagome.Plateau.Vec E) :
+  e * Kagome.Plateau.size ψ ≤ Kagome.Plateau.form A ψ ∧
+    (Kagome.Plateau.form A ψ = e * Kagome.Plateau.size ψ → Kagome.Plateau.Pure q ψ)
+Kagome.Plateau.ground_iff {E : Type} [Fintype E] {A : Kagome.Plateau.Operator E} {q : ℕ} {e : ℝ}
+  (pres : Kagome.Plateau.Preserves A) (bound : Kagome.Plateau.SectorBounds A q e) {witness : Kagome.Plateau.Vec E}
+  (unit : Kagome.Plateau.size witness = 1) (hit : Kagome.Plateau.form A witness = e) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.Ground A ψ ↔ Kagome.Plateau.size ψ = 1 ∧ Kagome.Plateau.form A ψ = e ∧ Kagome.Plateau.Pure q ψ
+Kagome.Plateau.form_add {E : Type} [Fintype E] (A B : Kagome.Plateau.Operator E) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.form (A + B) ψ = Kagome.Plateau.form A ψ + Kagome.Plateau.form B ψ
+Kagome.Plateau.form_sub {E : Type} [Fintype E] (A B : Kagome.Plateau.Operator E) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.form (A - B) ψ = Kagome.Plateau.form A ψ - Kagome.Plateau.form B ψ
+Kagome.Plateau.form_smul {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) (r : ℝ) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.form (↑r • A) ψ = r * Kagome.Plateau.form A ψ
+Kagome.Plateau.form_offset {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) (ψ : Kagome.Plateau.Vec E) (r : ℝ) :
+  (∑ w : Finset E, star (ψ w) * (A ψ - ↑r • ψ) w).re = Kagome.Plateau.form A ψ - r * Kagome.Plateau.size ψ
+def Kagome.Plateau.Admissible : {E T : Type} → [DecidableEq T] → (E → Option T) → ℕ → Finset E → Prop :=
+fun {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (w : Finset E) =>
+  w.card = q ∧ none ∉ Finset.image label w ∧ (Finset.image label w).card = w.card
+def Kagome.Plateau.productState : {E T : Type} →
+  [DecidableEq T] → (E → Option T) → ℕ → (E → ℂ) → Kagome.Plateau.Vec E :=
+fun {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) (w : Finset E) =>
+  if Kagome.Plateau.Admissible label q w then ∏ e ∈ w, sgn e else 0
+Kagome.Plateau.product_pure {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) :
+  Kagome.Plateau.Pure q (Kagome.Plateau.productState label q sgn)
+Kagome.Plateau.product_ne {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) {w : Finset E}
+  (ok : Kagome.Plateau.Admissible label q w) (nz : ∀ e ∈ w, sgn e ≠ 0) : Kagome.Plateau.productState label q sgn ≠ 0
+Kagome.Plateau.off_color {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) {e : E}
+  (out : label e = none) {w : Finset E} (m : e ∈ w) : Kagome.Plateau.productState label q sgn w = 0
+Kagome.Plateau.collision {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) {e f : E}
+  (ne : e ≠ f) (same : label e = label f) {w : Finset E} (he : e ∈ w) (hf : f ∈ w) :
+  Kagome.Plateau.productState label q sgn w = 0
+def Kagome.Plateau.eraseRow : {E : Type} → [DecidableEq E] → E → Kagome.Plateau.Vec E → Finset E → ℂ :=
+fun {E : Type} [DecidableEq E] (e : E) (ψ : Kagome.Plateau.Vec E) (w : Finset E) => if e ∈ w then 0 else ψ (insert e w)
+Kagome.Plateau.off_row {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) [DecidableEq E] {e : E}
+  (out : label e = none) (w : Finset E) : Kagome.Plateau.eraseRow e (Kagome.Plateau.productState label q sgn) w = 0
+Kagome.Plateau.opposite_rows {E T : Type} [DecidableEq T] (label : E → Option T) (q : ℕ) (sgn : E → ℂ) [DecidableEq E]
+  {e f : E} (ne : e ≠ f) (same : label e = label f) (opp : sgn e = -sgn f) (w : Finset E) :
+  Kagome.Plateau.eraseRow e (Kagome.Plateau.productState label q sgn) w +
+      Kagome.Plateau.eraseRow f (Kagome.Plateau.productState label q sgn) w =
+    0
+def Kagome.Plateau.TripleOK : {E : Type} → [DecidableEq E] → Kagome.Plateau.Vec E → E → E → E → Prop :=
+fun {E : Type} [DecidableEq E] (ψ : Kagome.Plateau.Vec E) (i j k : E) =>
+  (∀ (w : Finset E),
+      Kagome.Plateau.eraseRow i ψ w + Kagome.Plateau.eraseRow j ψ w + Kagome.Plateau.eraseRow k ψ w = 0) ∧
+    (∀ (w : Finset E), i ∈ w → j ∈ w → ψ w = 0) ∧
+      (∀ (w : Finset E), j ∈ w → k ∈ w → ψ w = 0) ∧ ∀ (w : Finset E), k ∈ w → i ∈ w → ψ w = 0
+Kagome.Plateau.rotate {E : Type} [DecidableEq E] {ψ : Kagome.Plateau.Vec E} {i j k : E}
+  (ok : Kagome.Plateau.TripleOK ψ i j k) : Kagome.Plateau.TripleOK ψ j k i
+Kagome.Plateau.local_pair {E T : Type} [DecidableEq E] [DecidableEq T] (owner : E → Option T) (q : ℕ) (phase : E → ℂ)
+  {i j k : E} (ne : i ≠ j) (eq : owner i = owner j) (opp : phase i = -phase j) (off : owner k = none) :
+  Kagome.Plateau.TripleOK (Kagome.Plateau.productState owner q phase) i j k
+def Kagome.Plateau.trap : {E T : Type} → (lit : T → Prop) → [DecidablePred lit] → (E → T) → (E → T) → E → Option T :=
+fun {E T : Type} (lit : T → Prop) [DecidablePred lit] (src dst : E → T) (e : E) =>
+  if lit (src e) then some (src e) else if lit (dst e) then some (dst e) else none
+def Kagome.Plateau.signAt : {E T : Type} → (lit : T → Prop) → [DecidablePred lit] → (E → T) → E → ℂ :=
+fun {E T : Type} (lit : T → Prop) [DecidablePred lit] (src : E → T) (e : E) => if lit (src e) then 1 else -1
+def Kagome.Plateau.OneCorner : {T : Type} → (T → Prop) → T → T → T → Prop :=
+fun {T : Type} (lit : T → Prop) (x y z : T) =>
+  lit x ∧ ¬lit y ∧ ¬lit z ∨ lit y ∧ ¬lit z ∧ ¬lit x ∨ lit z ∧ ¬lit x ∧ ¬lit y
+Kagome.Plateau.sign_ne {E T : Type} (lit : T → Prop) [DecidablePred lit] (src : E → T) (e : E) :
+  Kagome.Plateau.signAt lit src e ≠ 0
+Kagome.Plateau.triangle_cancels {E T : Type} [DecidableEq E] [DecidableEq T] (q : ℕ) (lit : T → Prop)
+  [DecidablePred lit] (src dst : E → T) {i j k : E} (ij : dst i = src j) (jk : dst j = src k) (ki : dst k = src i)
+  (uniq : Kagome.Plateau.OneCorner lit (src i) (src j) (src k)) :
+  Kagome.Plateau.TripleOK
+    (Kagome.Plateau.productState (Kagome.Plateau.trap lit src dst) q (Kagome.Plateau.signAt lit src)) i j k
+Kagome.Plateau.witness {E T : Type} [DecidableEq E] [DecidableEq T] (lit : T → Prop) [DecidablePred lit]
+  (src dst : E → T) (S : Finset T) (chosen : ∀ x ∈ S, lit x) (edge : T → E) (right : ∀ (x : T), src (edge x) = x) :
+  Kagome.Plateau.productState (Kagome.Plateau.trap lit src dst) S.card (Kagome.Plateau.signAt lit src) ≠ 0
+@[reducible] def Kagome.Plateau.Spins : Type → Type :=
+fun (T : Type) => T ⊕ T ⊕ T
+@[reducible] def Kagome.Plateau.Cells : Type → Type :=
+fun (T : Type) => T × Bool
+@[reducible] def Kagome.Plateau.Color3 : Type :=
+ZMod 3
+def Kagome.Plateau.source : {T : Type} → [AddCommGroup T] → T → T → Kagome.Plateau.Spins T → T :=
+fun {T : Type} [AddCommGroup T] (u v : T) (x : Kagome.Plateau.Spins T) =>
+  match x with
+  | Sum.inl x => x
+  | Sum.inr (Sum.inl x) => x + v
+  | Sum.inr (Sum.inr x) => x + u
+def Kagome.Plateau.target : {T : Type} → [AddCommGroup T] → T → T → Kagome.Plateau.Spins T → T :=
+fun {T : Type} [AddCommGroup T] (u v : T) (x : Kagome.Plateau.Spins T) =>
+  match x with
+  | Sum.inl x => x + u
+  | Sum.inr (Sum.inl x) => x
+  | Sum.inr (Sum.inr x) => x + v
+def Kagome.Plateau.first : {T : Type} → [AddCommGroup T] → T → Kagome.Plateau.Cells T → Kagome.Plateau.Spins T :=
+fun {T : Type} [AddCommGroup T] (v : T) (x : Kagome.Plateau.Cells T) =>
+  match x with
+  | (x, b) => Sum.inl (if b = true then x + v else x)
+def Kagome.Plateau.second : {T : Type} → [AddCommGroup T] → T → Kagome.Plateau.Cells T → Kagome.Plateau.Spins T :=
+fun {T : Type} [AddCommGroup T] (u : T) (x : Kagome.Plateau.Cells T) =>
+  match x with
+  | (x, b) => if b = true then Sum.inr (Sum.inl (x + u)) else Sum.inr (Sum.inr x)
+def Kagome.Plateau.third : {T : Type} → Kagome.Plateau.Cells T → Kagome.Plateau.Spins T :=
+fun {T : Type} (x : Kagome.Plateau.Cells T) =>
+  match x with
+  | (x, b) => if b = true then Sum.inr (Sum.inr x) else Sum.inr (Sum.inl x)
+Kagome.Plateau.cycle_eq {T : Type} [AddCommGroup T] (u v : T) (f : Kagome.Plateau.Cells T) :
+  Kagome.Plateau.target u v (Kagome.Plateau.first v f) = Kagome.Plateau.source u v (Kagome.Plateau.second u f) ∧
+    Kagome.Plateau.target u v (Kagome.Plateau.second u f) = Kagome.Plateau.source u v (Kagome.Plateau.third f) ∧
+      Kagome.Plateau.target u v (Kagome.Plateau.third f) = Kagome.Plateau.source u v (Kagome.Plateau.first v f)
+Kagome.Plateau.all_different {T : Type} [AddCommGroup T] (u v : T) (f : Kagome.Plateau.Cells T) :
+  Kagome.Plateau.first v f ≠ Kagome.Plateau.second u f ∧
+    Kagome.Plateau.second u f ≠ Kagome.Plateau.third f ∧ Kagome.Plateau.third f ≠ Kagome.Plateau.first v f
+Kagome.Plateau.increment {T : Type} [AddCommGroup T] (u v : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (hv : χ v = -1) (e : Kagome.Plateau.Spins T) : χ (Kagome.Plateau.target u v e) = χ (Kagome.Plateau.source u v e) + 1
+Kagome.Plateau.rainbow (x a : Kagome.Plateau.Color3) :
+  Kagome.Plateau.OneCorner (fun (x : Kagome.Plateau.Color3) => x = a) x (x + 1) (x + 1 + 1)
+Kagome.Plateau.corner {T : Type} [AddCommGroup T] (u v : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (hv : χ v = -1) (a : Kagome.Plateau.Color3) (f : Kagome.Plateau.Cells T) :
+  Kagome.Plateau.OneCorner (fun (x : T) => χ x = a) (Kagome.Plateau.source u v (Kagome.Plateau.first v f))
+    (Kagome.Plateau.source u v (Kagome.Plateau.second u f)) (Kagome.Plateau.source u v (Kagome.Plateau.third f))
+def Kagome.Plateau.cellsOf : {T : Type} →
+  [inst : AddCommGroup T] → (T →+ Kagome.Plateau.Color3) → Kagome.Plateau.Color3 → [Fintype T] → Finset T :=
+fun {T : Type} [AddCommGroup T] (χ : T →+ Kagome.Plateau.Color3) (a : Kagome.Plateau.Color3) [Fintype T] =>
+  {x : T | χ x = a}
+def Kagome.Plateau.crystal : {T : Type} →
+  [inst : AddCommGroup T] →
+    T →
+      T →
+        (T →+ Kagome.Plateau.Color3) →
+          Kagome.Plateau.Color3 → [Fintype T] → [DecidableEq T] → Kagome.Plateau.Vec (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] (u v : T) (χ : T →+ Kagome.Plateau.Color3) (a : Kagome.Plateau.Color3) [Fintype T]
+    [DecidableEq T] =>
+  Kagome.Plateau.productState
+    (Kagome.Plateau.trap (fun (x : T) => χ x = a) (Kagome.Plateau.source u v) (Kagome.Plateau.target u v))
+    (Kagome.Plateau.cellsOf χ a).card (Kagome.Plateau.signAt (fun (x : T) => χ x = a) (Kagome.Plateau.source u v))
+Kagome.Plateau.crystal_ne {T : Type} [AddCommGroup T] (u v : T) (χ : T →+ Kagome.Plateau.Color3)
+  (a : Kagome.Plateau.Color3) [Fintype T] [DecidableEq T] : Kagome.Plateau.crystal u v χ a ≠ 0
+Kagome.Plateau.crystal_cancel {T : Type} [AddCommGroup T] (u v : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (hv : χ v = -1) (a : Kagome.Plateau.Color3) [Fintype T] [DecidableEq T] (f : Kagome.Plateau.Cells T) :
+  Kagome.Plateau.TripleOK (Kagome.Plateau.crystal u v χ a) (Kagome.Plateau.first v f) (Kagome.Plateau.second u f)
+    (Kagome.Plateau.third f)
+Kagome.Plateau.equal_cells {T : Type} [AddCommGroup T] (u : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (a : Kagome.Plateau.Color3) [Fintype T] (b : Kagome.Plateau.Color3) :
+  (Kagome.Plateau.cellsOf χ a).card = (Kagome.Plateau.cellsOf χ b).card
+Kagome.Plateau.cell_count {T : Type} [AddCommGroup T] (u : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (a : Kagome.Plateau.Color3) [Fintype T] : Fintype.card T = 3 * (Kagome.Plateau.cellsOf χ a).card
+Kagome.Plateau.spin_count {T : Type} [AddCommGroup T] (u : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (a : Kagome.Plateau.Color3) [Fintype T] :
+  Fintype.card (Kagome.Plateau.Spins T) = 9 * (Kagome.Plateau.cellsOf χ a).card
+Kagome.Plateau.crystal_sector {T : Type} [AddCommGroup T] (u v : T) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (a : Kagome.Plateau.Color3) [Fintype T] [DecidableEq T] :
+  Kagome.Plateau.Pure (Fintype.card T / 3) (Kagome.Plateau.crystal u v χ a)
+def Kagome.Plateau.raise : {E : Type} → [DecidableEq E] → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i : E) =>
+  { toFun := fun (ψ : Kagome.Plateau.Vec E) => Kagome.Plateau.eraseRow i ψ, map_add' := ⋯, map_smul' := ⋯ }
+def Kagome.Plateau.lower : {E : Type} → [DecidableEq E] → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i : E) =>
+  { toFun := fun (ψ : Kagome.Plateau.Vec E) (w : Finset E) => if i ∈ w then ψ (w.erase i) else 0, map_add' := ⋯,
+    map_smul' := ⋯ }
+def Kagome.Plateau.num : {E : Type} → [DecidableEq E] → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i : E) => Kagome.Plateau.lower i * Kagome.Plateau.raise i
+def Kagome.Plateau.spinZ : {E : Type} → [DecidableEq E] → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i : E) => (1 / 2) • 1 - Kagome.Plateau.num i
+Kagome.Plateau.raise_apply {E : Type} [DecidableEq E] (i : E) (ψ : Kagome.Plateau.Vec E) (w : Finset E) :
+  (Kagome.Plateau.raise i) ψ w = if i ∈ w then 0 else ψ (insert i w)
+Kagome.Plateau.lower_apply {E : Type} [DecidableEq E] (i : E) (ψ : Kagome.Plateau.Vec E) (w : Finset E) :
+  (Kagome.Plateau.lower i) ψ w = if i ∈ w then ψ (w.erase i) else 0
+Kagome.Plateau.num_apply {E : Type} [DecidableEq E] (i : E) (ψ : Kagome.Plateau.Vec E) (w : Finset E) :
+  (Kagome.Plateau.num i) ψ w = if i ∈ w then ψ w else 0
+Kagome.Plateau.z_apply {E : Type} [DecidableEq E] (i : E) (ψ : Kagome.Plateau.Vec E) (w : Finset E) :
+  (Kagome.Plateau.spinZ i) ψ w = 1 / 2 * ψ w - if i ∈ w then ψ w else 0
+def Kagome.Plateau.bond : {E : Type} → [DecidableEq E] → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i j : E) =>
+  (1 / 2) • (Kagome.Plateau.lower i * Kagome.Plateau.raise j + Kagome.Plateau.lower j * Kagome.Plateau.raise i) +
+    Kagome.Plateau.spinZ i * Kagome.Plateau.spinZ j
+Kagome.Plateau.hopping {E : Type} [DecidableEq E] (i j : E) :
+  Kagome.Plateau.Preserves (Kagome.Plateau.lower i * Kagome.Plateau.raise j)
+Kagome.Plateau.z_preserves {E : Type} [DecidableEq E] (i : E) : Kagome.Plateau.Preserves (Kagome.Plateau.spinZ i)
+Kagome.Plateau.add_pres {E : Type} {A B : Kagome.Plateau.Operator E} (a : Kagome.Plateau.Preserves A)
+  (b : Kagome.Plateau.Preserves B) : Kagome.Plateau.Preserves (A + B)
+Kagome.Plateau.sub_pres {E : Type} {A B : Kagome.Plateau.Operator E} (a : Kagome.Plateau.Preserves A)
+  (b : Kagome.Plateau.Preserves B) : Kagome.Plateau.Preserves (A - B)
+Kagome.Plateau.scale_pres {E : Type} (r : ℂ) {A : Kagome.Plateau.Operator E} (a : Kagome.Plateau.Preserves A) :
+  Kagome.Plateau.Preserves (r • A)
+Kagome.Plateau.sum_pres {E I : Type} [Fintype I] (A : I → Kagome.Plateau.Operator E)
+  (h : ∀ (i : I), Kagome.Plateau.Preserves (A i)) : Kagome.Plateau.Preserves (∑ i : I, A i)
+Kagome.Plateau.bond_preserves {E : Type} [DecidableEq E] (i j : E) : Kagome.Plateau.Preserves (Kagome.Plateau.bond i j)
+def Kagome.Plateau.raise3 : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i j k : E) => Kagome.Plateau.raise i + Kagome.Plateau.raise j + Kagome.Plateau.raise k
+def Kagome.Plateau.lower3 : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i j k : E) => Kagome.Plateau.lower i + Kagome.Plateau.lower j + Kagome.Plateau.lower k
+def Kagome.Plateau.bonds3 : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i j k : E) =>
+  Kagome.Plateau.bond i j + Kagome.Plateau.bond j k + Kagome.Plateau.bond k i
+def Kagome.Plateau.sumZ : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i j k : E) => Kagome.Plateau.spinZ i + Kagome.Plateau.spinZ j + Kagome.Plateau.spinZ k
+def Kagome.Plateau.penalty : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (i j k : E) =>
+  (1 / 2) • (Kagome.Plateau.lower3 i j k * Kagome.Plateau.raise3 i j k) +
+    (Kagome.Plateau.num i * Kagome.Plateau.num j + Kagome.Plateau.num j * Kagome.Plateau.num k +
+      Kagome.Plateau.num k * Kagome.Plateau.num i)
+Kagome.Plateau.bond_expansion {E : Type} [DecidableEq E] (i j : E) :
+  Kagome.Plateau.bond i j =
+    (1 / 2) • (Kagome.Plateau.lower i * Kagome.Plateau.raise j + Kagome.Plateau.lower j * Kagome.Plateau.raise i) +
+      ((1 / 4) • 1 - (1 / 2) • (Kagome.Plateau.num i + Kagome.Plateau.num j) +
+        Kagome.Plateau.num i * Kagome.Plateau.num j)
+Kagome.Plateau.triangle_shift {E : Type} [DecidableEq E] (i j k : E) :
+  Kagome.Plateau.bonds3 i j k = Kagome.Plateau.penalty i j k + (3 / 2) • Kagome.Plateau.sumZ i j k - (3 / 2) • 1
+Kagome.Plateau.pair_zero {E : Type} [DecidableEq E] (i j : E) {ψ : Kagome.Plateau.Vec E}
+  (off : ∀ (w : Finset E), i ∈ w → j ∈ w → ψ w = 0) : (Kagome.Plateau.num i * Kagome.Plateau.num j) ψ = 0
+Kagome.Plateau.triple_zero {E : Type} [DecidableEq E] (i j k : E) {ψ : Kagome.Plateau.Vec E}
+  (h : Kagome.Plateau.TripleOK ψ i j k) : (Kagome.Plateau.penalty i j k) ψ = 0
+Kagome.Plateau.adjoint {E : Type} [DecidableEq E] [Fintype E] (i : E) (ψ φ : Kagome.Plateau.Vec E) :
+  ∑ w : Finset E, star (ψ w) * (Kagome.Plateau.lower i) φ w = ∑ s : Finset E, star ((Kagome.Plateau.raise i) ψ s) * φ s
+Kagome.Plateau.gram3 {E : Type} [DecidableEq E] [Fintype E] (i j k : E) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.form (Kagome.Plateau.lower3 i j k * Kagome.Plateau.raise3 i j k) ψ =
+    Kagome.Plateau.size ((Kagome.Plateau.raise3 i j k) ψ)
+Kagome.Plateau.pair_nonneg {E : Type} [DecidableEq E] [Fintype E] (i j : E) (ψ : Kagome.Plateau.Vec E) :
+  0 ≤ Kagome.Plateau.form (Kagome.Plateau.num i * Kagome.Plateau.num j) ψ
+Kagome.Plateau.penalty_nonneg {E : Type} [DecidableEq E] [Fintype E] (i j k : E) (ψ : Kagome.Plateau.Vec E) :
+  0 ≤ Kagome.Plateau.form (Kagome.Plateau.penalty i j k) ψ
+Kagome.Plateau.form_sum {E : Type} [Fintype E] {I : Type} [Fintype I] (A : I → Kagome.Plateau.Operator E)
+  (ψ : Kagome.Plateau.Vec E) : Kagome.Plateau.form (∑ i : I, A i) ψ = ∑ i : I, Kagome.Plateau.form (A i) ψ
+def Kagome.Plateau.moment : (E : Type) → [Fintype E] → [DecidableEq E] → Kagome.Plateau.Operator E :=
+fun (E : Type) [Fintype E] [DecidableEq E] => ∑ i : E, Kagome.Plateau.spinZ i
+def Kagome.Plateau.spinValue : (E : Type) → [Fintype E] → ℕ → ℝ :=
+fun (E : Type) [Fintype E] (k : ℕ) => ↑(Fintype.card E) / 2 - ↑k
+Kagome.Plateau.moment_preserves {E : Type} [DecidableEq E] [Fintype E] :
+  Kagome.Plateau.Preserves (Kagome.Plateau.moment E)
+Kagome.Plateau.moment_apply {E : Type} [DecidableEq E] [Fintype E] (ψ : Kagome.Plateau.Vec E) (w : Finset E) :
+  (Kagome.Plateau.moment E) ψ w = ↑(Kagome.Plateau.spinValue E w.card) * ψ w
+Kagome.Plateau.moment_eigen {E : Type} [DecidableEq E] [Fintype E] {k : ℕ} {ψ : Kagome.Plateau.Vec E}
+  (p : Kagome.Plateau.Pure k ψ) : (Kagome.Plateau.moment E) ψ = ↑(Kagome.Plateau.spinValue E k) • ψ
+Kagome.Plateau.moment_form {E : Type} [DecidableEq E] [Fintype E] {k : ℕ} {ψ : Kagome.Plateau.Vec E}
+  (p : Kagome.Plateau.Pure k ψ) (n : Kagome.Plateau.size ψ = 1) :
+  Kagome.Plateau.form (Kagome.Plateau.moment E) ψ = Kagome.Plateau.spinValue E k
+def Kagome.Plateau.fraction : {E : Type} → [DecidableEq E] → [Fintype E] → Kagome.Plateau.Vec E → ℝ :=
+fun {E : Type} [DecidableEq E] [Fintype E] (ψ : Kagome.Plateau.Vec E) =>
+  Kagome.Plateau.form (Kagome.Plateau.moment E) ψ / (↑(Fintype.card E) / 2)
+Kagome.Plateau.ratio {E : Type} [DecidableEq E] [Fintype E] {k : ℕ} {ψ : Kagome.Plateau.Vec E}
+  (p : Kagome.Plateau.Pure k ψ) (n : Kagome.Plateau.size ψ = 1) (sites : Fintype.card E = 9 * k)
+  (pos : 0 < Fintype.card E) : Kagome.Plateau.fraction ψ = 7 / 9
+Kagome.Plateau.measured {E : Type} [Fintype E] {k : ℕ} {ψ : Kagome.Plateau.Vec E} (p : Kagome.Plateau.Pure k ψ)
+  (n : Kagome.Plateau.size ψ = 1) : ∑ w : Finset E with w.card = k, Complex.normSq (ψ w) = 1
+def Kagome.Plateau.exchangeSum : {T : Type} →
+  [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → Kagome.Plateau.Operator (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) =>
+  ∑ f : Kagome.Plateau.Cells T,
+    Kagome.Plateau.bonds3 (Kagome.Plateau.first v f) (Kagome.Plateau.second u f) (Kagome.Plateau.third f)
+def Kagome.Plateau.H : {T : Type} →
+  [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → ℝ → ℝ → Kagome.Plateau.Operator (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ) =>
+  ↑J • Kagome.Plateau.exchangeSum u v - ↑h • Kagome.Plateau.moment (Kagome.Plateau.Spins T)
+def Kagome.Plateau.K : {T : Type} →
+  [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → Kagome.Plateau.Operator (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) =>
+  ∑ f : Kagome.Plateau.Cells T,
+    Kagome.Plateau.penalty (Kagome.Plateau.first v f) (Kagome.Plateau.second u f) (Kagome.Plateau.third f)
+def Kagome.Plateau.polarized : (T : Type) → [Fintype T] → ℝ → ℝ :=
+fun (T : Type) [Fintype T] (J : ℝ) => -(3 / 2) * J * ↑(Fintype.card (Kagome.Plateau.Cells T))
+Kagome.Plateau.H_preserves {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ) :
+  Kagome.Plateau.Preserves (Kagome.Plateau.H u v J h)
+Kagome.Plateau.count_both {T : Type} [AddCommGroup T] [Fintype T] (u v : T)
+  (z : Kagome.Plateau.Spins T → Kagome.Plateau.Operator (Kagome.Plateau.Spins T)) :
+  ∑ f : Kagome.Plateau.Cells T,
+      (z (Kagome.Plateau.first v f) + z (Kagome.Plateau.second u f) + z (Kagome.Plateau.third f)) =
+    2 • ∑ e : Kagome.Plateau.Spins T, z e
+Kagome.Plateau.exchange_expansion {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) :
+  Kagome.Plateau.exchangeSum u v =
+    Kagome.Plateau.K u v + 3 • Kagome.Plateau.moment (Kagome.Plateau.Spins T) -
+      (3 / 2 * ↑(Fintype.card (Kagome.Plateau.Cells T))) • 1
+Kagome.Plateau.field_shift {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ) :
+  Kagome.Plateau.H u v J h =
+    ↑J • Kagome.Plateau.K u v + ↑(Kagome.Plateau.polarized T J) • 1 +
+      ↑(3 * J - h) • Kagome.Plateau.moment (Kagome.Plateau.Spins T)
+Kagome.Plateau.saturation {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J : ℝ) :
+  Kagome.Plateau.H u v J (3 * J) = ↑J • Kagome.Plateau.K u v + ↑(Kagome.Plateau.polarized T J) • 1
+Kagome.Plateau.K_nonneg {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) : 0 ≤ Kagome.Plateau.form (Kagome.Plateau.K u v) ψ
+Kagome.Plateau.shift_form {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ)
+  (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) :
+  Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ =
+    J * Kagome.Plateau.form (Kagome.Plateau.K u v) ψ + Kagome.Plateau.polarized T J * Kagome.Plateau.size ψ +
+      (3 * J - h) * Kagome.Plateau.form (Kagome.Plateau.moment (Kagome.Plateau.Spins T)) ψ
+def Kagome.Plateau.filling : (T : Type) → [Fintype T] → ℕ :=
+fun (T : Type) [Fintype T] => Fintype.card T / 3
+def Kagome.Plateau.periodicState : {T : Type} →
+  [inst : AddCommGroup T] →
+    [Fintype T] →
+      [DecidableEq T] →
+        T → T → (T →+ Kagome.Plateau.Color3) → Kagome.Plateau.Color3 → Kagome.Plateau.Vec (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (χ : T →+ Kagome.Plateau.Color3)
+    (a : Kagome.Plateau.Color3) =>
+  Kagome.Plateau.unitFactor (Kagome.Plateau.crystal u v χ a) • Kagome.Plateau.crystal u v χ a
+def Kagome.Plateau.reference : (T : Type) → [Fintype T] → ℝ → ℝ → ℝ :=
+fun (T : Type) [Fintype T] (J h : ℝ) =>
+  Kagome.Plateau.polarized T J +
+    (3 * J - h) * Kagome.Plateau.spinValue (Kagome.Plateau.Spins T) (Kagome.Plateau.filling T)
+def Kagome.Plateau.density : ℝ → ℝ → ℝ :=
+fun (J h : ℝ) => J / 2 - h / 2 - (3 * J - h) / 9
+Kagome.Plateau.crystal_unit {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (a : Kagome.Plateau.Color3) :
+  Kagome.Plateau.size (Kagome.Plateau.periodicState u v χ a) = 1
+Kagome.Plateau.crystal_pure {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (a : Kagome.Plateau.Color3) :
+  Kagome.Plateau.Pure (Kagome.Plateau.filling T) (Kagome.Plateau.periodicState u v χ a)
+Kagome.Plateau.crystal_kernel {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (a : Kagome.Plateau.Color3) :
+  (Kagome.Plateau.K u v) (Kagome.Plateau.periodicState u v χ a) = 0
+Kagome.Plateau.eval_at {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  {ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (p : Kagome.Plateau.Pure (Kagome.Plateau.filling T) ψ)
+  (zero : (Kagome.Plateau.K u v) ψ = 0) (J h : ℝ) : (Kagome.Plateau.H u v J h) ψ = ↑(Kagome.Plateau.reference T J h) • ψ
+Kagome.Plateau.crystal_eigen {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (a : Kagome.Plateau.Color3) (J h : ℝ) :
+  (Kagome.Plateau.H u v J h) (Kagome.Plateau.periodicState u v χ a) =
+    ↑(Kagome.Plateau.reference T J h) • Kagome.Plateau.periodicState u v χ a
+Kagome.Plateau.crystal_value {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (a : Kagome.Plateau.Color3) (J h : ℝ) :
+  Kagome.Plateau.form (Kagome.Plateau.H u v J h) (Kagome.Plateau.periodicState u v χ a) = Kagome.Plateau.reference T J h
+Kagome.Plateau.spins_eq {T : Type} [AddCommGroup T] [Fintype T] (u : T) (χ : T →+ Kagome.Plateau.Color3)
+  (hu : χ u = 1) : Fintype.card (Kagome.Plateau.Spins T) = 9 * Kagome.Plateau.filling T
+Kagome.Plateau.density_formula {T : Type} [AddCommGroup T] [Fintype T] (u : T) (χ : T →+ Kagome.Plateau.Color3)
+  (hu : χ u = 1) (J h : ℝ) :
+  Kagome.Plateau.reference T J h = ↑(Fintype.card (Kagome.Plateau.Spins T)) * Kagome.Plateau.density J h
+def Kagome.Plateau.Floor : {T : Type} → [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → ℝ → Prop :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (c : ℝ) =>
+  ∀ (k : ℕ) (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)),
+    Kagome.Plateau.Pure k ψ →
+      Kagome.Plateau.size ψ = 1 → c * (↑k - ↑(Kagome.Plateau.filling T)) ≤ Kagome.Plateau.form (Kagome.Plateau.K u v) ψ
+Kagome.Plateau.cost {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) {k : ℕ}
+  {ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (p : Kagome.Plateau.Pure k ψ) (n : Kagome.Plateau.size ψ = 1)
+  (J h : ℝ) :
+  Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ - Kagome.Plateau.reference T J h =
+    J * Kagome.Plateau.form (Kagome.Plateau.K u v) ψ - (3 * J - h) * (↑k - ↑(Kagome.Plateau.filling T))
+Kagome.Plateau.pin {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) {c J h : ℝ}
+  (floor : Kagome.Plateau.Floor u v c) (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J) :
+  Kagome.Plateau.SectorBounds (Kagome.Plateau.H u v J h) (Kagome.Plateau.filling T) (Kagome.Plateau.reference T J h)
+Kagome.Plateau.lower_all {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) {c J h : ℝ}
+  (floor : Kagome.Plateau.Floor u v c) (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J)
+  (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) :
+  Kagome.Plateau.reference T J h * Kagome.Plateau.size ψ ≤ Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ
+Kagome.Plateau.exact_minimum {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) {c J h : ℝ}
+  (floor : Kagome.Plateau.Floor u v c) (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) :
+  Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) ψ ↔
+    Kagome.Plateau.size ψ = 1 ∧
+      Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ = Kagome.Plateau.reference T J h ∧
+        Kagome.Plateau.Pure (Kagome.Plateau.filling T) ψ
+Kagome.Plateau.crystal_ground {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) {c J h : ℝ}
+  (floor : Kagome.Plateau.Floor u v c) (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (a : Kagome.Plateau.Color3) :
+  Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) (Kagome.Plateau.periodicState u v χ a)
+Kagome.Plateau.plateau {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) {c J h : ℝ}
+  (floor : Kagome.Plateau.Floor u v c) (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) {ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)}
+  (g : Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) ψ) :
+  Kagome.Plateau.Pure (Kagome.Plateau.filling T) ψ ∧
+    (Kagome.Plateau.moment (Kagome.Plateau.Spins T)) ψ = ↑(7 / 18 * ↑(Fintype.card (Kagome.Plateau.Spins T))) • ψ ∧
+      Kagome.Plateau.fraction ψ = 7 / 9 ∧
+        Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ =
+          ↑(Fintype.card (Kagome.Plateau.Spins T)) * Kagome.Plateau.density J h
+Kagome.Plateau.no_pair {E : Type} [DecidableEq E] [Fintype E] (i j : E) {ψ : Kagome.Plateau.Vec E}
+  (h : Kagome.Plateau.form (Kagome.Plateau.num i * Kagome.Plateau.num j) ψ = 0) (w : Finset E) (hi : i ∈ w)
+  (hj : j ∈ w) : ψ w = 0
+Kagome.Plateau.detect {E : Type} [DecidableEq E] [Fintype E] (i j k : E) {ψ : Kagome.Plateau.Vec E}
+  (h : Kagome.Plateau.form (Kagome.Plateau.penalty i j k) ψ = 0) : Kagome.Plateau.TripleOK ψ i j k
+Kagome.Plateau.ker_of_zero {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (zero : Kagome.Plateau.form (Kagome.Plateau.K u v) φ = 0) :
+  (Kagome.Plateau.K u v) φ = 0
+Kagome.Plateau.ground_kernel {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) {c J h : ℝ} (floor : Kagome.Plateau.Floor u v c)
+  (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J) (φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) :
+  Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) φ ↔
+    Kagome.Plateau.size φ = 1 ∧ Kagome.Plateau.Pure (Kagome.Plateau.filling T) φ ∧ (Kagome.Plateau.K u v) φ = 0
+Kagome.Plateau.ground_eigen {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) {c J h : ℝ} (floor : Kagome.Plateau.Floor u v c)
+  (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J) {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)}
+  (g : Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) φ) :
+  (Kagome.Plateau.H u v J h) φ = ↑(Kagome.Plateau.reference T J h) • φ
+Kagome.Plateau.diagonal_limit {E : Type} [Fintype E] (ψ : Kagome.Plateau.Vec E) {B : Kagome.Plateau.Operator E}
+  (h : ∀ (w : Finset E), |(B ψ w).re| ≤ |(ψ w).re| ∧ |(B ψ w).im| ≤ |(ψ w).im|) :
+  |Kagome.Plateau.form B ψ| ≤ Kagome.Plateau.size ψ
+Kagome.Plateau.z_contract {E : Type} [DecidableEq E] (i : E) (ψ : Kagome.Plateau.Vec E) (w : Finset E) :
+  |((Kagome.Plateau.spinZ i) ψ w).re| ≤ |(ψ w).re| ∧ |((Kagome.Plateau.spinZ i) ψ w).im| ≤ |(ψ w).im|
+Kagome.Plateau.z_limit {E : Type} [DecidableEq E] [Fintype E] (i : E) (ψ : Kagome.Plateau.Vec E) :
+  |Kagome.Plateau.form (Kagome.Plateau.spinZ i) ψ| ≤ Kagome.Plateau.size ψ
+Kagome.Plateau.raise_limit {E : Type} [DecidableEq E] [Fintype E] (i : E) (ψ : Kagome.Plateau.Vec E) :
+  Kagome.Plateau.size ((Kagome.Plateau.raise i) ψ) ≤ Kagome.Plateau.size ψ
+Kagome.Plateau.pair_limit {E : Type} [DecidableEq E] [Fintype E] (i j : E) (ψ : Kagome.Plateau.Vec E) :
+  |Kagome.Plateau.form (Kagome.Plateau.num i * Kagome.Plateau.num j) ψ| ≤ Kagome.Plateau.size ψ
+Kagome.Plateau.cross_limit (x y : ℂ) : |(star x * y).re| ≤ (Complex.normSq x + Complex.normSq y) / 2
+Kagome.Plateau.hop_limit {E : Type} [DecidableEq E] [Fintype E] (i j : E) (ψ : Kagome.Plateau.Vec E) :
+  |Kagome.Plateau.form (Kagome.Plateau.lower i * Kagome.Plateau.raise j) ψ| ≤ Kagome.Plateau.size ψ
+Kagome.Plateau.bond_limit {E : Type} [DecidableEq E] [Fintype E] (i j : E) (ψ : Kagome.Plateau.Vec E) :
+  |Kagome.Plateau.form (Kagome.Plateau.bond i j) ψ| ≤ 2 * Kagome.Plateau.size ψ
+def Kagome.Plateau.absent : {E : Type} → [DecidableEq E] → Finset E → E → ℝ :=
+fun {E : Type} [DecidableEq E] (S : Finset E) (i : E) => if i ∈ S then 0 else 1
+def Kagome.Plateau.keepZ : {E : Type} → [DecidableEq E] → Finset E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (S : Finset E) (i : E) => if i ∈ S then Kagome.Plateau.spinZ i else 0
+def Kagome.Plateau.keepBond : {E : Type} → [DecidableEq E] → Finset E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (S : Finset E) (i j : E) => if i ∈ S ∧ j ∈ S then Kagome.Plateau.bond i j else 0
+def Kagome.Plateau.keep3 : {E : Type} → [DecidableEq E] → Finset E → E → E → E → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (S : Finset E) (i j k : E) =>
+  Kagome.Plateau.keepBond S i j + Kagome.Plateau.keepBond S j k + Kagome.Plateau.keepBond S k i
+def Kagome.Plateau.openMoment : {E : Type} → [DecidableEq E] → Finset E → [Fintype E] → Kagome.Plateau.Operator E :=
+fun {E : Type} [DecidableEq E] (S : Finset E) [Fintype E] => ∑ i : E, Kagome.Plateau.keepZ S i
+Kagome.Plateau.zero_form {E : Type} [Fintype E] (φ : Kagome.Plateau.Vec E) : Kagome.Plateau.form 0 φ = 0
+Kagome.Plateau.missingZ {E : Type} [DecidableEq E] (S : Finset E) [Fintype E] {ψ : Kagome.Plateau.Vec E}
+  (norm : Kagome.Plateau.size ψ = 1) (i : E) :
+  |Kagome.Plateau.form (Kagome.Plateau.keepZ S i) ψ - Kagome.Plateau.form (Kagome.Plateau.spinZ i) ψ| ≤
+    Kagome.Plateau.absent S i
+Kagome.Plateau.missingBond {E : Type} [DecidableEq E] (S : Finset E) [Fintype E] {ψ : Kagome.Plateau.Vec E}
+  (norm : Kagome.Plateau.size ψ = 1) (i j : E) :
+  |Kagome.Plateau.form (Kagome.Plateau.keepBond S i j) ψ - Kagome.Plateau.form (Kagome.Plateau.bond i j) ψ| ≤
+    2 * (Kagome.Plateau.absent S i + Kagome.Plateau.absent S j)
+Kagome.Plateau.missing3 {E : Type} [DecidableEq E] (S : Finset E) [Fintype E] {ψ : Kagome.Plateau.Vec E}
+  (norm : Kagome.Plateau.size ψ = 1) (i j k : E) :
+  |Kagome.Plateau.form (Kagome.Plateau.keep3 S i j k) ψ - Kagome.Plateau.form (Kagome.Plateau.bonds3 i j k) ψ| ≤
+    4 * (Kagome.Plateau.absent S i + Kagome.Plateau.absent S j + Kagome.Plateau.absent S k)
+Kagome.Plateau.absent_sum {E : Type} [DecidableEq E] (S : Finset E) [Fintype E] :
+  ∑ i : E, Kagome.Plateau.absent S i = ↑(Fintype.card E) - ↑S.card
+Kagome.Plateau.moment_error {E : Type} [DecidableEq E] (S : Finset E) [Fintype E] {ψ : Kagome.Plateau.Vec E}
+  (norm : Kagome.Plateau.size ψ = 1) :
+  |Kagome.Plateau.form (Kagome.Plateau.openMoment S) ψ - Kagome.Plateau.form (Kagome.Plateau.moment E) ψ| ≤
+    ↑(Fintype.card E) - ↑S.card
+def Kagome.Plateau.openExchange : {T : Type} →
+  [AddCommGroup T] →
+    [Fintype T] →
+      [DecidableEq T] → T → T → Finset (Kagome.Plateau.Spins T) → Kagome.Plateau.Operator (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (A : Finset (Kagome.Plateau.Spins T)) =>
+  ∑ f : Kagome.Plateau.Cells T,
+    Kagome.Plateau.keep3 A (Kagome.Plateau.first v f) (Kagome.Plateau.second u f) (Kagome.Plateau.third f)
+def Kagome.Plateau.openH : {T : Type} →
+  [AddCommGroup T] →
+    [Fintype T] →
+      [DecidableEq T] →
+        T → T → Finset (Kagome.Plateau.Spins T) → ℝ → ℝ → Kagome.Plateau.Operator (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (A : Finset (Kagome.Plateau.Spins T)) (J h : ℝ) =>
+  ↑J • Kagome.Plateau.openExchange u v A - ↑h • Kagome.Plateau.openMoment A
+Kagome.Plateau.incidence_twice {T : Type} [AddCommGroup T] [Fintype T] (u v : T) (z : Kagome.Plateau.Spins T → ℝ) :
+  ∑ f : Kagome.Plateau.Cells T,
+      (z (Kagome.Plateau.first v f) + z (Kagome.Plateau.second u f) + z (Kagome.Plateau.third f)) =
+    2 * ∑ e : Kagome.Plateau.Spins T, z e
+Kagome.Plateau.exchange_error {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (A : Finset (Kagome.Plateau.Spins T)) {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)}
+  (unit : Kagome.Plateau.size φ = 1) :
+  |Kagome.Plateau.form (Kagome.Plateau.openExchange u v A) φ - Kagome.Plateau.form (Kagome.Plateau.exchangeSum u v) φ| ≤
+    8 * (↑(Fintype.card (Kagome.Plateau.Spins T)) - ↑A.card)
+def Kagome.Plateau.toll : ℝ → ℝ → ℝ :=
+fun (J h : ℝ) => 8 * |J| + |h|
+Kagome.Plateau.surface {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (A : Finset (Kagome.Plateau.Spins T)) (J h : ℝ) {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)}
+  (unit : Kagome.Plateau.size φ = 1) :
+  |Kagome.Plateau.form (Kagome.Plateau.openH u v A J h) φ - Kagome.Plateau.form (Kagome.Plateau.H u v J h) φ| ≤
+    Kagome.Plateau.toll J h * (↑(Fintype.card (Kagome.Plateau.Spins T)) - ↑A.card)
+def Kagome.Plateau.missing : {E : Type} → [Fintype E] → Finset E → ℝ :=
+fun {E : Type} [Fintype E] (S : Finset E) => ↑(Fintype.card E) - ↑S.card
+Kagome.Plateau.missing_nonneg {T : Type} [Fintype T] (A : Finset (Kagome.Plateau.Spins T)) :
+  0 ≤ Kagome.Plateau.missing A
+Kagome.Plateau.field_line {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) (J h d : ℝ) :
+  Kagome.Plateau.form (Kagome.Plateau.H u v J (h + d)) ψ =
+    Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ -
+      d * Kagome.Plateau.form (Kagome.Plateau.moment (Kagome.Plateau.Spins T)) ψ
+Kagome.Plateau.density_line (J h d : ℝ) : Kagome.Plateau.density J (h + d) = Kagome.Plateau.density J h - d * (7 / 18)
+Kagome.Plateau.open_line {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (A : Finset (Kagome.Plateau.Spins T)) (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) (J h d : ℝ) :
+  Kagome.Plateau.form (Kagome.Plateau.openH u v A J (h + d)) ψ =
+    Kagome.Plateau.form (Kagome.Plateau.openH u v A J h) ψ - d * Kagome.Plateau.form (Kagome.Plateau.openMoment A) ψ
+Kagome.Plateau.trial {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (χ : T →+ Kagome.Plateau.Color3)
+  (hu : χ u = 1) (hv : χ v = -1) {J h : ℝ} (A : Finset (Kagome.Plateau.Spins T))
+  {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (g : Kagome.Plateau.Ground (Kagome.Plateau.openH u v A J h) φ) :
+  Kagome.Plateau.form (Kagome.Plateau.openH u v A J h) φ ≤
+    ↑(Fintype.card (Kagome.Plateau.Spins T)) * Kagome.Plateau.density J h +
+      Kagome.Plateau.toll J h * Kagome.Plateau.missing A
+Kagome.Plateau.open_lower {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) {c J h : ℝ} (floor : Kagome.Plateau.Floor u v c) (pos : 0 < J)
+  (lo : (3 - c) * J < h) (hi : h < 3 * J) (A : Finset (Kagome.Plateau.Spins T))
+  {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (unit : Kagome.Plateau.size φ = 1) :
+  ↑(Fintype.card (Kagome.Plateau.Spins T)) * Kagome.Plateau.density J h -
+      Kagome.Plateau.toll J h * Kagome.Plateau.missing A ≤
+    Kagome.Plateau.form (Kagome.Plateau.openH u v A J h) φ
+Kagome.Plateau.energy_surface {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) {c J h : ℝ} (floor : Kagome.Plateau.Floor u v c)
+  (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J) (A : Finset (Kagome.Plateau.Spins T))
+  {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (g : Kagome.Plateau.Ground (Kagome.Plateau.openH u v A J h) φ) :
+  |Kagome.Plateau.form (Kagome.Plateau.openH u v A J h) φ - ↑A.card * Kagome.Plateau.density J h| ≤
+    (Kagome.Plateau.toll J h + |Kagome.Plateau.density J h|) * Kagome.Plateau.missing A
+Kagome.Plateau.magnetic_surface {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) {c J h : ℝ} (floor : Kagome.Plateau.Floor u v c)
+  (pos : 0 < J) (lo : (3 - c) * J < h) (hi : h < 3 * J) (A : Finset (Kagome.Plateau.Spins T))
+  {φ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)} (g : Kagome.Plateau.Ground (Kagome.Plateau.openH u v A J h) φ)
+  {d : ℝ} (dp : 0 < d) (ml : (3 - c) * J < h - d) (mh : h + d < 3 * J) :
+  |Kagome.Plateau.form (Kagome.Plateau.openMoment A) φ - ↑A.card * (7 / 18)| ≤
+    ((2 * Kagome.Plateau.toll J h + d) / d + 7 / 18) * Kagome.Plateau.missing A
+def Kagome.Plateau.Spans : {T : Type} → [AddCommGroup T] → T → T → Prop :=
+fun {T : Type} [AddCommGroup T] (u v : T) => ∀ (x : T), ∃ (i : ℤ) (j : ℤ), x = i • u + j • v
+def Kagome.Plateau.Long : {T : Type} → [AddCommGroup T] → T → T → ℕ → Prop :=
+fun {T : Type} [AddCommGroup T] (u v : T) (L : ℕ) =>
+  ∀ (i j : ℤ), i • u + j • v = 0 → i ≠ 0 ∨ j ≠ 0 → L ≤ max (max i.natAbs j.natAbs) (i + j).natAbs
+def Kagome.Plateau.Uniform : ℕ → ℝ → Prop :=
+fun (L : ℕ) (c : ℝ) =>
+  ∀ (T : Type) [inst : AddCommGroup T] [inst_1 : Fintype T] [inst_2 : DecidableEq T] (u v : T),
+    Kagome.Plateau.Spans u v →
+      Kagome.Plateau.Long u v L → ∀ (χ : T →+ Kagome.Plateau.Color3), χ u = 1 → χ v = -1 → Kagome.Plateau.Floor u v c
+def Kagome.Plateau.pad : ℕ → ℕ :=
+fun (x : ℕ) => 3 * (x / 3 + 1)
+Kagome.Plateau.larger (x : ℕ) : x < Kagome.Plateau.pad x ∧ Kagome.Plateau.pad x ≤ x + 3
+Kagome.Plateau.padding {x : ℕ} : 3 ∣ Kagome.Plateau.pad x
+@[reducible] def Kagome.Plateau.Rect : ℕ → ℕ → Type :=
+fun (m n : ℕ) => ZMod m × ZMod n
+def Kagome.Plateau.right : (m n : ℕ) → Kagome.Plateau.Rect m n :=
+fun (m n : ℕ) => (1, 0)
+def Kagome.Plateau.above : (m n : ℕ) → Kagome.Plateau.Rect m n :=
+fun (m n : ℕ) => (0, 1)
+Kagome.Plateau.generated_box (m n : ℕ) [NeZero m] [NeZero n] :
+  Kagome.Plateau.Spans (Kagome.Plateau.right m n) (Kagome.Plateau.above m n)
+Kagome.Plateau.periods_box {m n L : ℕ} (a : L ≤ m) (b : L ≤ n) :
+  Kagome.Plateau.Long (Kagome.Plateau.right m n) (Kagome.Plateau.above m n) L
+def Kagome.Plateau.boxPaint : {m n : ℕ} → 3 ∣ m → 3 ∣ n → Kagome.Plateau.Rect m n →+ Kagome.Plateau.Color3 :=
+fun {m n : ℕ} (dm : 3 ∣ m) (dn : 3 ∣ n) =>
+  { toFun := fun (x : Kagome.Plateau.Rect m n) => (ZMod.castHom dm (ZMod 3)) x.1 - (ZMod.castHom dn (ZMod 3)) x.2,
+    map_zero' := ⋯, map_add' := ⋯ }
+Kagome.Plateau.box_colors {m n : ℕ} (dm : 3 ∣ m) (dn : 3 ∣ n) :
+  (Kagome.Plateau.boxPaint dm dn) (Kagome.Plateau.right m n) = 1 ∧
+    (Kagome.Plateau.boxPaint dm dn) (Kagome.Plateau.above m n) = -1
+def Kagome.Plateau.indices : (m : ℕ) → ℕ → Finset (ZMod m) :=
+fun (m x : ℕ) => Finset.image (fun (i : ℕ) => ↑i) (Finset.range x)
+def Kagome.Plateau.rectangle : (m n : ℕ) → ℕ → ℕ → Finset (Kagome.Plateau.Rect m n) :=
+fun (m n x y : ℕ) => Kagome.Plateau.indices m x ×ˢ Kagome.Plateau.indices n y
+def Kagome.Plateau.sample : (m n : ℕ) → ℕ → ℕ → Finset (Kagome.Plateau.Spins (Kagome.Plateau.Rect m n)) :=
+fun (m n x y : ℕ) =>
+  have B := Kagome.Plateau.rectangle m n x y;
+  B.disjSum (B.disjSum B)
+Kagome.Plateau.index_card {m x : ℕ} (a : x < m) : (Kagome.Plateau.indices m x).card = x
+Kagome.Plateau.sample_card {m n x y : ℕ} (a : x < m) (b : y < n) : (Kagome.Plateau.sample m n x y).card = 3 * x * y
+Kagome.Plateau.site_total (m n : ℕ) [NeZero m] [NeZero n] :
+  Fintype.card (Kagome.Plateau.Spins (Kagome.Plateau.Rect m n)) = 3 * m * n
+theorem Kagome.Plateau.pad_ne : ∀ (x : ℕ), NeZero (Kagome.Plateau.pad x) :=
+fun (x : ℕ) =>
+  {
+    out :=
+      have this := Kagome.Plateau.larger x;
+      fun (a : Kagome.Plateau.pad x = 0) => Kagome.Plateau.pad_ne._proof_1 x this a }
+@[reducible] def Kagome.Plateau.Host : ℕ → ℕ → Type :=
+fun (x y : ℕ) => Kagome.Plateau.Rect (Kagome.Plateau.pad x) (Kagome.Plateau.pad y)
+def Kagome.Plateau.active : (x y : ℕ) →
+  Finset (Kagome.Plateau.Spins (Kagome.Plateau.Rect (Kagome.Plateau.pad x) (Kagome.Plateau.pad y))) :=
+fun (x y : ℕ) => Kagome.Plateau.sample (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y
+def Kagome.Plateau.openBox : (x y : ℕ) →
+  ℝ →
+    ℝ →
+      Kagome.Plateau.Operator
+        (Kagome.Plateau.Spins (Kagome.Plateau.Rect (Kagome.Plateau.pad x) (Kagome.Plateau.pad y))) :=
+fun (x y : ℕ) (J h : ℝ) =>
+  Kagome.Plateau.openH (Kagome.Plateau.right (Kagome.Plateau.pad x) (Kagome.Plateau.pad y))
+    (Kagome.Plateau.above (Kagome.Plateau.pad x) (Kagome.Plateau.pad y)) (Kagome.Plateau.active x y) J h
+Kagome.Plateau.active_count (x y : ℕ) : (Kagome.Plateau.active x y).card = 3 * x * y
+Kagome.Plateau.active_pos {x y : ℕ} (hx : 0 < x) (hy : 0 < y) : 0 < ↑(Kagome.Plateau.active x y).card
+Kagome.Plateau.surface_area {n x y : ℕ} (hn : 1 ≤ n) (hx : n ≤ x) (hy : n ≤ y) :
+  ↑n * Kagome.Plateau.missing (Kagome.Plateau.active x y) ≤ 15 * ↑(Kagome.Plateau.active x y).card
+Kagome.Plateau.per_spin {n x y : ℕ} (hn : 1 ≤ n) (hx : n ≤ x) (hy : n ≤ y) {C ε v r : ℝ} (pos : 0 ≤ C)
+  (small : 15 * C < ε * ↑n)
+  (err : |v - ↑(Kagome.Plateau.active x y).card * r| ≤ C * Kagome.Plateau.missing (Kagome.Plateau.active x y)) :
+  |v / ↑(Kagome.Plateau.active x y).card - r| < ε
+Kagome.Plateau.continuous_size {E : Type} [Fintype E] : Continuous Kagome.Plateau.size
+Kagome.Plateau.continuous_form {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) :
+  Continuous (Kagome.Plateau.form A)
+Kagome.Plateau.ground_exists {E : Type} [Fintype E] (A : Kagome.Plateau.Operator E) :
+  ∃ (ψ : Kagome.Plateau.Vec E), Kagome.Plateau.Ground A ψ
+def Kagome.Plateau.Thermodynamic : ℝ → ℝ → Prop :=
+fun (J h : ℝ) =>
+  (∀ (x y : ℕ),
+      ∃ (ψ :
+        Kagome.Plateau.Vec (Kagome.Plateau.Spins (Kagome.Plateau.Rect (Kagome.Plateau.pad x) (Kagome.Plateau.pad y)))),
+        Kagome.Plateau.Ground (Kagome.Plateau.openBox x y J h) ψ) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ (N : ℕ),
+          ∀ (x y : ℕ),
+            N ≤ x →
+              N ≤ y →
+                ∀
+                  (ψ :
+                    Kagome.Plateau.Vec
+                      (Kagome.Plateau.Spins (Kagome.Plateau.Rect (Kagome.Plateau.pad x) (Kagome.Plateau.pad y)))),
+                  Kagome.Plateau.Ground (Kagome.Plateau.openBox x y J h) ψ →
+                    |Kagome.Plateau.form (Kagome.Plateau.openBox x y J h) ψ / ↑(Kagome.Plateau.active x y).card -
+                            Kagome.Plateau.density J h| <
+                        ε ∧
+                      |Kagome.Plateau.form (Kagome.Plateau.openMoment (Kagome.Plateau.active x y)) ψ /
+                                ↑(Kagome.Plateau.active x y).card -
+                              7 / 18| <
+                          ε ∧
+                        |Kagome.Plateau.form (Kagome.Plateau.openMoment (Kagome.Plateau.active x y)) ψ /
+                                (↑(Kagome.Plateau.active x y).card / 2) -
+                              7 / 9| <
+                          ε
+Kagome.Plateau.threshold (L : ℕ) (A B : ℝ) {ε : ℝ} (eps : 0 < ε) :
+  ∃ (N : ℕ), 1 ≤ N ∧ L ≤ N ∧ 15 * A < ε * ↑N ∧ 15 * B < ε * ↑N
+Kagome.Plateau.interior {c J h : ℝ} (lo : (3 - c) * J < h) (hi : h < 3 * J) :
+  ∃ (d : ℝ), 0 < d ∧ (3 - c) * J < h - d ∧ h + d < 3 * J
+Kagome.Plateau.open_limit {L : ℕ} {c J h : ℝ} (uniform : Kagome.Plateau.Uniform L c) (pos : 0 < J)
+  (lo : (3 - c) * J < h) (hi : h < 3 * J) : Kagome.Plateau.Thermodynamic J h
+Kagome.Plateau.same_num {E : Type} [DecidableEq E] (i : E) : Kagome.Plateau.num i = Kagome.Spin.number i
+Kagome.Plateau.same_z {E : Type} [DecidableEq E] (i : E) : Kagome.Plateau.spinZ i = Kagome.Spin.sz i
+Kagome.Plateau.same_bond {E : Type} [DecidableEq E] {i j : E} (ne : i ≠ j) :
+  Kagome.Plateau.bond i j = Kagome.Spin.exchange i j
+Kagome.Plateau.same_triangle {E : Type} [DecidableEq E] (i j k : E) :
+  Kagome.Plateau.penalty i j k = Kagome.Spin.localK i j k
+Kagome.Plateau.same_moment {T : Type} [Fintype T] [DecidableEq T] :
+  Kagome.Plateau.moment (Kagome.Plateau.Spins T) = ∑ i : Kagome.Projection.Periodic.Site T, Kagome.Spin.sz i
+Kagome.Plateau.same_K {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) :
+  Kagome.Plateau.K u v = Kagome.Spin.K (Kagome.Projection.Periodic.torus u v)
+Kagome.Plateau.same_exchange {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) :
+  Kagome.Plateau.exchangeSum u v =
+    ∑ f : Kagome.Projection.Periodic.Face T,
+      (Kagome.Spin.exchange ((Kagome.Projection.Periodic.torus u v).a f) ((Kagome.Projection.Periodic.torus u v).b f) +
+          Kagome.Spin.exchange ((Kagome.Projection.Periodic.torus u v).b f)
+            ((Kagome.Projection.Periodic.torus u v).c f) +
+        Kagome.Spin.exchange ((Kagome.Projection.Periodic.torus u v).c f) ((Kagome.Projection.Periodic.torus u v).a f))
+Kagome.Plateau.same_H {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J : ℝ) :
+  Kagome.Plateau.H u v J (3 * J) = Kagome.Spin.uniformH (Kagome.Projection.Periodic.torus u v) J
+Kagome.Plateau.same_weight {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)) :
+  Kagome.Plateau.form (Kagome.Plateau.K u v) ψ = Kagome.Spin.weight (Kagome.Projection.Periodic.torus u v) ψ
+def Kagome.Plateau.width : ℝ :=
+Kagome.Guide.rate Kagome.Cover.gamma
+Kagome.Plateau.width_pos : 0 < Kagome.Plateau.width
+Kagome.Plateau.from_guide : Kagome.Plateau.Uniform (100 * 2 ^ 100) Kagome.Plateau.width
+def Kagome.Plateau.Periodic : ℝ → ℝ → Prop :=
+fun (J h : ℝ) =>
+  ∀ (T : Type) [inst : AddCommGroup T] [inst_1 : Fintype T] [inst_2 : DecidableEq T] (u v : T),
+    Kagome.Color.Generated u v →
+      Kagome.Color.Compatible u v →
+        Kagome.Projection.Periodic.SystoleAtLeast u v (100 * 2 ^ 100) →
+          (∃ (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)), Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) ψ) ∧
+            ∀ (ψ : Kagome.Plateau.Vec (Kagome.Plateau.Spins T)),
+              Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) ψ →
+                Kagome.Spin.Sector (Kagome.Color.packing T) ψ ∧
+                  (Kagome.Plateau.H u v J h) ψ = ↑(Kagome.Plateau.reference T J h) • ψ ∧
+                    (Kagome.Plateau.moment (Kagome.Plateau.Spins T)) ψ =
+                        ↑(7 / 18 * ↑(Fintype.card (Kagome.Projection.Periodic.Site T))) • ψ ∧
+                      Kagome.Plateau.fraction ψ = 7 / 9 ∧
+                        Kagome.Plateau.form (Kagome.Plateau.H u v J h) ψ =
+                          ↑(Fintype.card (Kagome.Projection.Periodic.Site T)) * Kagome.Plateau.density J h
+Kagome.Plateau.periodic_plateau {J h : ℝ} (pos : 0 < J) (lo : (3 - Kagome.Plateau.width) * J < h) (hi : h < 3 * J) :
+  Kagome.Plateau.Periodic J h
+Kagome.Plateau.open_plateau {J h : ℝ} (pos : 0 < J) (lo : (3 - Kagome.Plateau.width) * J < h) (hi : h < 3 * J) :
+  Kagome.Plateau.Thermodynamic J h
+Kagome.Plateau.seven_ninths :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∀ (J : ℝ),
+        0 < J →
+          (3 - c) * J < 3 * J ∧
+            ∀ (h : ℝ), (3 - c) * J < h → h < 3 * J → Kagome.Plateau.Periodic J h ∧ Kagome.Plateau.Thermodynamic J h
+Kagome.Plateau.three_states {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (gen : Kagome.Color.Generated u v) (compat : Kagome.Color.Compatible u v)
+  (sys : Kagome.Projection.Periodic.SystoleAtLeast u v (100 * 2 ^ 100)) {J h : ℝ} (pos : 0 < J)
+  (lo : (3 - Kagome.Plateau.width) * J < h) (hi : h < 3 * J) (a : Kagome.Plateau.Color3) :
+  Kagome.Plateau.Ground (Kagome.Plateau.H u v J h)
+    (Kagome.Plateau.periodicState u v (Kagome.Color.paint gen compat).hue a)
+Kagome.Plateau.all_minimizers {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (gen : Kagome.Color.Generated u v) (compat : Kagome.Color.Compatible u v)
+  (sys : Kagome.Projection.Periodic.SystoleAtLeast u v (100 * 2 ^ 100)) {J h : ℝ} (pos : 0 < J)
+  (lo : (3 - Kagome.Plateau.width) * J < h) (hi : h < 3 * J)
+  (ψ : Kagome.Spin.State (Kagome.Projection.Periodic.Site T)) :
+  Kagome.Plateau.Ground (Kagome.Plateau.H u v J h) ψ ↔
+    Kagome.Spin.mass ψ = 1 ∧
+      Kagome.Spin.Sector (Kagome.Color.packing T) ψ ∧ (Kagome.Spin.K (Kagome.Projection.Periodic.torus u v)) ψ = 0
+def Kagome.Plateau.selectEdge : {T : Type} → [DecidableEq T] → T → T → Kagome.Plateau.Spins T :=
+fun {T : Type} [DecidableEq T] (x z : T) => if z = x then Sum.inr (Sum.inl z) else Sum.inl z
+Kagome.Plateau.select_inj {T : Type} [DecidableEq T] (x : T) : Function.Injective (Kagome.Plateau.selectEdge x)
+Kagome.Plateau.exclusive {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (a : Kagome.Plateau.Color3)
+  (two : 2 ≤ (Kagome.Plateau.cellsOf χ a).card) :
+  ∃ (w : Finset (Kagome.Plateau.Spins T)),
+    Kagome.Plateau.periodicState u v χ a w ≠ 0 ∧
+      ∀ (b : Kagome.Plateau.Color3), b ≠ a → Kagome.Plateau.periodicState u v χ b w = 0
+Kagome.Plateau.independent {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (sys : Kagome.Plateau.Long u v (100 * 2 ^ 100)) :
+  LinearIndependent ℂ (Kagome.Plateau.periodicState u v χ)
+Kagome.Plateau.index_iff {x : ℕ} (i : ZMod (Kagome.Plateau.pad x)) :
+  i ∈ Kagome.Plateau.indices (Kagome.Plateau.pad x) x ↔ i.val < x
+Kagome.Plateau.no_wrap {x : ℕ} (i : ZMod (Kagome.Plateau.pad x)) (hi : i.val < x) : (i + 1).val = i.val + 1
+Kagome.Plateau.down_base {x y : ℕ} (z : Kagome.Plateau.Host x y)
+  (hu :
+    z + Kagome.Plateau.right (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) ∈
+      Kagome.Plateau.rectangle (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y)
+  (hv :
+    z + Kagome.Plateau.above (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) ∈
+      Kagome.Plateau.rectangle (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y) :
+  z ∈ Kagome.Plateau.rectangle (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y
+Kagome.Plateau.seam {x y : ℕ} (z : Kagome.Plateau.Host x y)
+  (h :
+    z ∈ Kagome.Plateau.rectangle (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y ∨
+      z + Kagome.Plateau.right (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) ∈
+          Kagome.Plateau.rectangle (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y ∧
+        z + Kagome.Plateau.above (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) ∈
+          Kagome.Plateau.rectangle (Kagome.Plateau.pad x) (Kagome.Plateau.pad y) x y) :
+  (z + Kagome.Plateau.right (Kagome.Plateau.pad x) (Kagome.Plateau.pad y)).1.val = z.1.val + 1 ∧
+    (z + Kagome.Plateau.above (Kagome.Plateau.pad x) (Kagome.Plateau.pad y)).2.val = z.2.val + 1
+Kagome.Pauli.sub {E : Type} [Fintype E] {A B : Kagome.Plateau.Operator E} (a : Kagome.Spin.Hermitian A)
+  (b : Kagome.Spin.Hermitian B) : Kagome.Spin.Hermitian (A - B)
+Kagome.Pauli.scaled {E : Type} [Fintype E] (r : ℝ) : Kagome.Spin.Hermitian (↑r • 1)
+Kagome.Pauli.zero {E : Type} [Fintype E] : Kagome.Spin.Hermitian 0
+Kagome.Pauli.z {E : Type} [Fintype E] [DecidableEq E] (i : E) : Kagome.Spin.Hermitian (Kagome.Plateau.spinZ i)
+Kagome.Pauli.hop {E : Type} [Fintype E] [DecidableEq E] (i j : E) :
+  Kagome.Spin.Hermitian
+    (Kagome.Plateau.lower i * Kagome.Plateau.raise j + Kagome.Plateau.lower j * Kagome.Plateau.raise i)
+Kagome.Pauli.pair {E : Type} [Fintype E] [DecidableEq E] (i j : E) : Kagome.Spin.Hermitian (Kagome.Plateau.bond i j)
+Kagome.Pauli.periodic_selfadjoint {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ) :
+  Kagome.Spin.Hermitian (Kagome.Plateau.H u v J h)
+Kagome.Pauli.induced_selfadjoint {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ)
+  (S : Finset (Kagome.Plateau.Spins T)) : Kagome.Spin.Hermitian (Kagome.Plateau.openH u v S J h)
+def Kagome.Pauli.totalZ : (T : Type) →
+  [Fintype T] → [DecidableEq T] → Kagome.Spin.Op (Kagome.Projection.Periodic.Site T) :=
+fun (T : Type) [Fintype T] [DecidableEq T] => ∑ i : Kagome.Projection.Periodic.Site T, Kagome.Spin.sz i
+def Kagome.Pauli.heisenberg : {T : Type} →
+  [AddCommGroup T] →
+    [Fintype T] → [DecidableEq T] → T → T → ℝ → ℝ → Kagome.Plateau.Operator (Kagome.Projection.Periodic.Site T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ) =>
+  ↑J •
+      ∑ f : Kagome.Projection.Periodic.Face T,
+        (Kagome.Spin.exchange ((Kagome.Projection.Periodic.torus u v).a f)
+              ((Kagome.Projection.Periodic.torus u v).b f) +
+            Kagome.Spin.exchange ((Kagome.Projection.Periodic.torus u v).b f)
+              ((Kagome.Projection.Periodic.torus u v).c f) +
+          Kagome.Spin.exchange ((Kagome.Projection.Periodic.torus u v).c f)
+            ((Kagome.Projection.Periodic.torus u v).a f)) -
+    ↑h • Kagome.Pauli.totalZ T
+Kagome.Pauli.dictionary {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ) :
+  Kagome.Pauli.heisenberg u v J h = Kagome.Plateau.H u v J h
+Kagome.Pauli.spin_half_plateau {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (J h : ℝ)
+  (gen : Kagome.Color.Generated u v) (compat : Kagome.Color.Compatible u v)
+  (sys : Kagome.Projection.Periodic.SystoleAtLeast u v (100 * 2 ^ 100)) (pos : 0 < J)
+  (lo : (3 - Kagome.Plateau.width) * J < h) (hi : h < 3 * J) :
+  Kagome.Spin.Hermitian (Kagome.Pauli.heisenberg u v J h) ∧
+    (∃ (ψ : Kagome.Plateau.Vec (Kagome.Projection.Periodic.Site T)),
+        Kagome.Plateau.Ground (Kagome.Pauli.heisenberg u v J h) ψ) ∧
+      ∀ (ψ : Kagome.Spin.State (Kagome.Projection.Periodic.Site T)),
+        Kagome.Spin.mass ψ = 1 →
+          (∀ (φ : Kagome.Spin.State (Kagome.Projection.Periodic.Site T)),
+              Kagome.Spin.mass φ = 1 →
+                ((Kagome.Spin.bra ψ) ((Kagome.Pauli.heisenberg u v J h) ψ)).re ≤
+                  ((Kagome.Spin.bra φ) ((Kagome.Pauli.heisenberg u v J h) φ)).re) →
+            Kagome.Spin.Sector (Fintype.card (Kagome.Projection.Periodic.Site T) / 9) ψ ∧
+              (Kagome.Pauli.heisenberg u v J h) ψ =
+                  ↑(↑(Fintype.card (Kagome.Projection.Periodic.Site T)) * (J / 6 - 7 * h / 18)) • ψ ∧
+                (Kagome.Pauli.totalZ T) ψ = ↑(7 / 18 * ↑(Fintype.card (Kagome.Projection.Periodic.Site T))) • ψ ∧
+                  ((Kagome.Spin.bra ψ) ((Kagome.Pauli.totalZ T) ψ)).re /
+                      (↑(Fintype.card (Kagome.Projection.Periodic.Site T)) / 2) =
+                    7 / 9

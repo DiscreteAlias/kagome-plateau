@@ -1,14 +1,11 @@
 import Kagome.Quantum.Annuli
 
-/-! Inject the earlier active scales into changed triangles. Thus the physical
-row can pay the weight of the current word with its scale discount. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
 open Finset Kagome.Color Kagome.Projection.Periodic Kagome.Guide Kagome.Spin
 
 open Kagome.Triangle
-
 variable {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T]
   {u v : T} {p : Paint u v} {y : T} {a b : Hue} {t r : ℕ}
   (g : Root p y t r a b)

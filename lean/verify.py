@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build the pinned project and check the proof dependencies reported by Lean."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from tempfile import TemporaryDirectory
 import json
 from pathlib import Path
 import re
@@ -51,13 +53,12 @@ KEY = {"Kagome.Guide.uniformFromModel", "Kagome.Guide.oneExtraFromModel",
        "Kagome.Cover.eight_or_ring", "Kagome.Cover.shortfall", "Kagome.Cover.square_compare",
        "Kagome.Cover.physical_active", "Kagome.Cover.word_D", "Kagome.Cover.physical_D",
        "Kagome.Cover.one_flip_D", "Kagome.Cover.Qbound", "Kagome.Cover.energy_if_Q",
-       "Kagome.Quantum.remains", "Kagome.Quantum.count_same", "Kagome.Quantum.unique_word",
-       "Kagome.Quantum.physical_charge", "Kagome.Quantum.entry_inj", "Kagome.Quantum.rank_le",
-       "Kagome.Quantum.ticket_sum", "Kagome.Quantum.sixteen", "Kagome.Quantum.leakage",
-       "Kagome.Quantum.all_loss", "Kagome.Quantum.all_pairs", "Kagome.Quantum.hits_cover",
-       "Kagome.Quantum.sharp_Q", "Kagome.Quantum.physical_Q", "Kagome.Quantum.lattice_Q",
-       "Kagome.Quantum.one_flip", "Kagome.Quantum.bulk", "Kagome.Quantum.extra_energy",
-       "Kagome.Quantum.uniform_bulk", "Kagome.Quantum.lattice_energy"}
+       "Kagome.Quantum.physical_Q", "Kagome.Quantum.uniform_bulk", "Kagome.Quantum.extra_energy",
+       "Kagome.Plateau.from_guide", "Kagome.Plateau.field_shift", "Kagome.Plateau.ground_kernel",
+       "Kagome.Plateau.three_states", "Kagome.Plateau.all_minimizers", "Kagome.Plateau.independent",
+       "Kagome.Plateau.seam", "Kagome.Plateau.periodic_plateau", "Kagome.Plateau.open_plateau",
+       "Kagome.Plateau.seven_ninths", "Kagome.Pauli.spin_half_plateau",
+       "Kagome.Pauli.periodic_selfadjoint", "Kagome.Pauli.induced_selfadjoint"}
 
 
 def require(ok, msg):
@@ -67,7 +68,7 @@ def require(ok, msg):
 
 def run(*cmd, capture=False):
     print("+", " ".join(cmd), flush=True)
-    if capture and cmd[-1] == "Audit.lean":
+    if capture and Path(cmd[-1]).name.startswith("Audit") and cmd[-1].endswith(".lean"):
         # Printing transitive dependencies can take several minutes. Keep the
         # progress messages separate from the byte-for-byte Lean record.
         start = time.monotonic()
@@ -79,7 +80,7 @@ def run(*cmd, capture=False):
                     break
                 except subprocess.TimeoutExpired:
                     elapsed = round(time.monotonic()-start)
-                    print(f"  Axiom audit still running ({elapsed} s).", flush=True)
+                    print(f"  {Path(cmd[-1]).name} still running ({elapsed} s).", flush=True)
         result = subprocess.CompletedProcess(cmd, proc.returncode, output)
     else:
         result = subprocess.run(cmd, cwd=ROOT, text=True, encoding="utf-8",
@@ -127,11 +128,38 @@ def check_output(text, names):
     return set().union(*answers.values())
 
 
+def audit(names, jobs):
+    """Use one Lean invocation by default. Optional parallel files retain report order."""
+    command = ("lake", "env", "lean", "-DwarningAsError=true")
+    if jobs == 1:
+        return run(*command, "Audit.lean", capture=True)
+    source = (ROOT / "Audit.lean").read_text(encoding="utf-8")
+    directives = [s for s in source.splitlines() if s.strip() and not s.startswith("--")]
+    require(directives == ["import Kagome"] + ["#print axioms " + n for n in names],
+            "Audit.lean has extra directives. Use --jobs 1 to run it directly.")
+    # Consecutive chunks keep each raw line intact. Leave a fresh environment for
+    # each import. Each chunk is also checked independently for unexpected axioms.
+    with TemporaryDirectory(dir=ROOT / ".lake") as directory:
+        def chunk(i):
+            group = names[i*len(names)//jobs:(i+1)*len(names)//jobs]
+            path = Path(directory) / f"Audit{i+1}.lean"
+            path.write_text("import Kagome\n"+"".join(
+                "#print axioms "+name+"\n" for name in group), encoding="utf-8")
+            report = run(*command, str(path), capture=True)
+            check_output(report, group)
+            print(f"  Axiom batch {i+1}/{jobs} complete.", flush=True)
+            return report
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            return "".join(pool.map(chunk, range(jobs)))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fetch", action="store_true", help="download the required Mathlib cache first")
     ap.add_argument("--verbose", action="store_true", help="show every Lean axiom report")
     ap.add_argument("--records", action="store_true", help="compare the Lean records and the exact finite calculations")
+    ap.add_argument("--jobs", type=int, choices=range(1, 9), default=1,
+                    help="split axiom reporting into 1 to 8 simultaneous Lean processes")
     args = ap.parse_args()
     require(shutil.which("lake"), "lake is missing. Install Elan and open a new terminal.")
     require((ROOT / "lean-toolchain").read_text().strip() == TOOLCHAIN, "toolchain file changed")
@@ -149,8 +177,8 @@ def main():
     project = ["Kagome", *sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
                                  for p in (ROOT / "Kagome").rglob("*.lean"))]
     run("lake", "env", "lean", "-DwarningAsError=true", "--run", "Replay.lean", *project)
-    print(f"Checking dependencies for {len(names)} declarations. Progress every 30 s.", flush=True)
-    result = run("lake", "env", "lean", "-DwarningAsError=true", "Audit.lean", capture=True)
+    print(f"Checking dependencies for {len(names)} declarations with {args.jobs} worker(s).", flush=True)
+    result = audit(names, args.jobs)
     if args.verbose:
         print(result, end="")
     used = check_output(result, names)
@@ -187,16 +215,18 @@ def main():
         if args.verbose:
             print(cover, end="")
         print("PASS  Routing, hole coverage and shell checks match records/cover.txt.")
-        quantum = run(sys.executable, "quantum_check.py", capture=True)
-        require(quantum == (ROOT / "records/quantum.txt").read_text(encoding="utf-8"),
-                "amplitude groups or scale budgets differ from records/quantum.txt")
-        if args.verbose:
-            print(quantum, end="")
-        print("PASS  Physical groups and multiscale checks match records/quantum.txt.")
-        run("lake", "env", "lean", "-DwarningAsError=true", "QuantumExamples.lean")
-        print("PASS  One-extra-flip example on an unbounded family of compatible tori.")
-    print("Scope  Physical (Q) proved. Uniform bulk energy proved for systole >= 100 * 2^100.")
-    print("       Full plateau and thin-torus results remain outside this verification.")
+        for tag in ("quantum", "plateau"):
+            actual = run(sys.executable, tag+"_check.py", capture=True)
+            path = "records/"+tag+".txt"
+            require(actual == (ROOT / path).read_text(encoding="utf-8"),
+                    f"{tag} checks differ from {path}")
+            if args.verbose:
+                print(actual, end="")
+            print(f"PASS  {tag.capitalize()} checks match {path}.")
+            run("lake", "env", "lean", "-DwarningAsError=true", tag.capitalize()+"Examples.lean")
+            print(f"PASS  {tag.capitalize()} applications elaborated.")
+    print("Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.")
+    print("       Open rectangles as both sides grow. No exact ground-space count claimed.")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,5 @@
 import Kagome.Quantum.Embed
 
-/-! Recover the target from the modified word, then recover its coordinates.
-At a charged coordinate, erase the old spin to expose a common exterior. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 namespace Kagome.Quantum
