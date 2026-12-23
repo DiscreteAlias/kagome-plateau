@@ -13,5 +13,6 @@ import Kagome.Color.Quotient
 import Kagome.Color.State
 import Kagome.Cover.Counting
 import Kagome.Plateau.Pauli
+import Kagome.Variational.Result
 
 /-! Physical counting (D), routing rigidity, three-color geometry, signed deficits, patch projections, failure bounds, cut-product bases and the bulk 7/9 plateau. -/

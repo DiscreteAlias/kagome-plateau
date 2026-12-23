@@ -1,3 +1,44 @@
+Selected output for the 29-site branch, based on v0.9.1
+Command in lean/ with the pinned dependencies cached
+python3 verify.py --records --jobs 4
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2533 jobs).
+PASS  Shared helper Pi.uniqueOfIsEmpty.congr_simp has the same type and proof.
+PASS  Kernel replay of 3457 declarations from 176 project modules.
+PASS  1253 theorems and 452 supporting definitions audited.
+PASS  Only allowed axioms found (Classical.choice, Quot.sound, propext).
+PASS  Axiom and statement records match Lean output.
+PASS  Exact Pauli and support checks match records/spin.txt.
+PASS  Exact projection and overlap checks match records/projection.txt.
+PASS  Three-color and signed deficit checks match records/color.txt.
+PASS  Routing, hole coverage and shell checks match records/cover.txt.
+PASS  Quantum checks match records/quantum.txt.
+PASS  Quantum applications elaborated.
+PASS  Exterior checks match records/exterior.txt.
+PASS  Exterior applications elaborated.
+PASS  Plateau checks match records/plateau.txt.
+PASS  Plateau applications elaborated.
+PASS  External 29-site calculations match records/width.txt.
+Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.
+       Open rectangles as both sides grow. No exact ground-space count claimed.
+       The 29-site upper bounds are conditional on the integer certificates.
+
+New proof sensitivity controls
+python3 width_mutations.py
+
+PASS  Frozen.bond_element original accepted. Altered proof rejected (halve the longitudinal contribution).
+PASS  star_bonds original accepted. Altered proof rejected (omit one shared bond).
+PASS  energy_join original accepted. Altered proof rejected (subtract the polarized reference twice).
+PASS  trial_energy original accepted. Altered proof rejected (reverse the field shift).
+PASS  int_bond original accepted. Altered proof rejected (count each hop twice).
+PASS  heisenberg_if original accepted. Altered proof rejected (tighten the decimal threshold past the witness).
+
+The numerical endpoints take explicit certificate hypotheses.
+Python is separate from Lean replay. See VARIATIONAL.md.
+
+Historical record included in the unmodified release
+-----------------------------------------------------
 Selected output of the 0.9.0 plateau run with python3 verify.py --fetch --records --verbose --jobs 4
 Version 0.9.1 also checks records/exterior.txt and ExteriorExamples.lean.
 

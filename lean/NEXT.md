@@ -11,7 +11,11 @@ The most useful checks involve the meaning of the hypotheses and observables. A 
 3. Check the quantifiers of [the thermodynamic statement](Kagome/Plateau/Limit.lean). Verify the induced free boundary, the inactive coordinates and the normalization by $3xy/2$. The limit requires both sides to diverge.
 4. Compare the geometry and constants in [the bulk guide](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-bulk-guide.pdf) with the Lean proof. The exterior accounting and the padding argument are alternate derivations. A discrepancy with an intermediate line of the guide requires tracing the actual dependency in Lean.
 
-## Next theorem to formalize
+## Next step for the 29-site upper bound
+
+Discharge both finite integer premises of [the conditional width results](Kagome/Variational/Result.lean). Start with the [no-pair vector](width29/nonadjacent.i16.gz). Prove that its indexing agrees with the original five-subset order and that omitted adjacent configurations contribute zero. Then prove the three [integer sums](Kagome/Variational/Integer.lean). The [guide](VARIATIONAL.md) gives the geometry and verification boundary.
+
+## Separate question about the ground space
 
 In the same periodic regime, prove the reverse inclusion
 

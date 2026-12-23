@@ -58,7 +58,11 @@ KEY = {"Kagome.Guide.uniformFromModel", "Kagome.Guide.oneExtraFromModel",
        "Kagome.Plateau.three_states", "Kagome.Plateau.all_minimizers", "Kagome.Plateau.independent",
        "Kagome.Plateau.seam", "Kagome.Plateau.periodic_plateau", "Kagome.Plateau.open_plateau",
        "Kagome.Plateau.seven_ninths", "Kagome.Pauli.spin_half_plateau",
-       "Kagome.Pauli.periodic_selfadjoint", "Kagome.Pauli.induced_selfadjoint"}
+       "Kagome.Pauli.periodic_selfadjoint", "Kagome.Pauli.induced_selfadjoint",
+       "Kagome.Variational.Certificate", "Kagome.Variational.finiteWidth",
+       "Kagome.Variational.bulkWidth", "Kagome.Variational.both_widths",
+       "Kagome.Variational.frozen_star", "Kagome.Variational.energy_join",
+       "Kagome.Variational.heisenberg_if", "Kagome.Variational.xxz_if"}
 
 
 def require(ok, msg):
@@ -225,8 +229,15 @@ def main():
             print(f"PASS  {tag.capitalize()} checks match {path}.")
             run("lake", "env", "lean", "-DwarningAsError=true", tag.capitalize()+"Examples.lean")
             print(f"PASS  {tag.capitalize()} applications elaborated.")
+        observed = run(sys.executable, "width_check.py", capture=True)
+        require(observed == (ROOT / "records/width.txt").read_text(encoding="utf-8"),
+                "external width check differs from records/width.txt")
+        if args.verbose:
+            print(observed, end="")
+        print("PASS  External 29-site calculations match records/width.txt.")
     print("Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.")
     print("       Open rectangles as both sides grow. No exact ground-space count claimed.")
+    print("       The 29-site upper bounds are conditional on the integer certificates.")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,12 @@
 
 [Read the argument](PLATEAU.md) · [Main theorem](Kagome/Plateau/Result.lean) · [Pauli operators](Kagome/Plateau/Pauli.lean) · [Printed declarations](records/statements.txt) · [Axioms](records/axioms.txt) · [Test summary](records/verification.txt) · [Scope and further work](NEXT.md)
 
+## New variational results
+
+[Read the proof guide](VARIATIONAL.md) · [Check the explicit hypotheses](Kagome/Variational/Result.lean) · [Reproduce the three integer sums](width_check.py)
+
+The 29-site work is separate from the bulk lower bound. The finite and bulk upper bounds each require a fixed integer certificate in Lean. Its values are currently checked externally. Run `python3 width_mutations.py` after the full build to test six intentional errors.
+
 ## What is proved?
 
 `Kagome.Plateau.seven_ninths` produces one $c>0$ such that for every $J>0$ and every field
@@ -42,8 +48,8 @@ The default axiom check uses one process and gives Lean the complete [Audit.lean
 
 1. Check the pinned Lean and Mathlib versions and build `Kagome` with warnings fatal.
 2. [Replay](Replay.lean) reads the compiled project declarations and checks them in a fresh environment containing only external imports. It rejects project axioms, incomplete proofs, partial and unsafe declarations. One shared generated helper is accepted only after its type and proof match exactly. This uses the same Lean kernel as the build.
-3. Request transitive dependencies for 1,104 named theorems and 360 supporting declarations. The allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Replay covers 3,053 declarations from 155 modules, including generated declarations.
-4. With `--records`, compare Lean output byte for byte, run seven Python control suites and compile the quantum, exterior and plateau applications. The proof has no dependency on these Python calculations.
+3. Request transitive dependencies for 1,253 named theorems and 452 supporting declarations. The allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Replay covers 3,457 declarations from 176 modules, including generated declarations.
+4. With `--records`, compare Lean output byte for byte, run eight Python control suites and compile the quantum, exterior and plateau applications. The proof has no dependency on these Python calculations.
 
 ### A short review path
 
@@ -80,7 +86,7 @@ The mutation scripts alter temporary copies. Each original must elaborate and ea
 
 ## Provenance
 
-This repository integrates the 0.8.0 quantum work and the 0.9.0 plateau work as version 0.9.1. Every project module under `Kagome/` and the replay code match the tested 0.9.0 distribution byte for byte. The [additional quantum examples](ExteriorExamples.lean), [exterior test](exterior_check.py) and [its recorded output](records/exterior.txt) are the original 0.8.0 files under new names.
+The base release v0.9.1 integrates the 0.8.0 quantum work and the 0.9.0 plateau work. This branch leaves the original modules under `Kagome/` and the kernel replay code unchanged. The new proofs are in `Kagome/Variational/`. The [additional quantum examples](ExteriorExamples.lean), [exterior test](exterior_check.py) and [its recorded output](records/exterior.txt) are the original 0.8.0 files under new names.
 
 The two distributions differ in the internal quantum proofs. During integration we also built the 0.9.0 project with all 16 files under `Kagome/Quantum/` replaced by their 0.8.0 versions. This alternate build passed kernel replay and the plateau applications. The quantum bound, the main theorem and the Pauli formulation all reported only the three allowed axioms. The distributed records refer to the primary build. This comparison tests compatibility of implementations that share much of their reasoning.
 

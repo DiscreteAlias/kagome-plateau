@@ -1,0 +1,5 @@
+432 spins: complex factors add. Omitting a bond costs 1/4. Active cross-bond error at Delta=2: 2.
+Chart: 29 active sites, 24 triangles, 44 internal and 28 outward bonds, 14 neighbours.
+heisenberg: 118755 entries, D=24209798462, T=-117005909084, P=1037375469, at Delta=1: 5080458695/24209798462
+nonadjacent: 32425 entries, D=19423135533, T=-91148538298, P=0, at Delta=1: 5967139367/19423135533
+PASS  Both numerical premises reproduced externally. Lean certificates remain open.

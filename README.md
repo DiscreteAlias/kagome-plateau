@@ -17,6 +17,12 @@
 
 **Review status.** Development used AI assistance. Independent expert review is welcome, especially of the correspondence between the physical model and the Lean definitions. [Review checklist](lean/NEXT.md) · [Main manuscript, 36 pages](paper/kagome-79.pdf) · [Reading guide](docs/guide.md) · [Clarifications](docs/clarifications.md)
 
+## The 29-site upper bound
+
+[Review the variational proof](lean/VARIATIONAL.md) · [Read the endpoint theorems](lean/Kagome/Variational/Result.lean) · [Original note and vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1)
+
+This branch adds a separate Lean reduction for square-period tori of side 9, 12, 15 and onwards. It proves shared frozen-spin accounting, additivity, translated patch geometry, and the finite and bulk implications of a five-flip vector. **The numerical upper bounds remain conditional in Lean.** The external integer check reproduces the required sums for each published vector. The lower bound above uses neither vector.
+
 ## Verify the formal proof
 
 From the repository root on Linux with [Elan](https://lean-lang.org/install/manual/), Git, curl and Python 3.10 or newer, run
@@ -27,7 +33,7 @@ sha256sum -c SHA256SUMS
 python3 verify.py --fetch --records --jobs 4
 ```
 
-The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 3,053 declarations across 155 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
+The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 3,457 declarations across 176 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
 
 ## The single extra flip
 

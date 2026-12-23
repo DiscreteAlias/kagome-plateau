@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   lean:
-    name: Build, replay and audit the bulk theorem
+    name: Build, replay and audit the bulk and variational proofs
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
@@ -45,3 +45,4 @@ jobs:
         run: |
           python3 quantum_mutations.py
           python3 plateau_mutations.py
+          python3 width_mutations.py
