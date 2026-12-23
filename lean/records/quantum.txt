@@ -1,0 +1,2 @@
+Toy scale. 36 groups, 14,580 words, 27,216 exterior rows.
+65,536 alert masks. Maximum 15/2. Energy and leakage constants passed.

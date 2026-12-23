@@ -1,0 +1,8 @@
+1 x 1, 5 spins. Exact projections in all six sectors, 10 of 32 words allowed.
+First positive eigenvalue in [41548/65536, 41549/65536) in units of J.
+D <= I-P verified. Reversing the order fails in the one-flip sector.
+All 128 embedded Pauli columns agree for two spectator spins.
+Entangled two-flip state. Failure 178/557, residual 3411/4456, energy/J 1637/1114.
+63 spins. Exact mn overlap for 12 embedded sizes, 13 noninjective sizes excluded.
+72 spins. Exact mn overlap for 15 embedded sizes, 10 noninjective sizes excluded.
+PASS  Exact finite projection, failure and overlap checks.

@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Manuscript](../paper/kagome-79.pdf) · [Source](../paper/kagome-79.tex) · [Checks](testing.md)
 
+## Formal verification
+
+Start with the [precise scope](../lean/README.md) and the [physical Pauli statement](../lean/Kagome/Plateau/Pauli.lean). [The formal proof guide](../lean/PLATEAU.md) follows the crystal construction, sector decomposition and open-boundary comparison. The notes below also discuss results beyond that scope.
+
 ## A shorter route to the bulk question
 
 Start with the [ten-page bulk guide](../paper/kagome-bulk-guide.pdf) and [its three estimates](bulk.md). Page 3 shares the disk argument with the manuscript. Pages 5–6 weight changes on disjoint triangles. Page 8 sums over centers before choosing a single shell. The guide uses its own constants and a large shortest-period hypothesis. It leaves the thin and bounded cases to the paper.

@@ -1,0 +1,5 @@
+All 512 words on the 9-spin quotient passed. Incompatible period rejected.
+458 period labels, 296 with s >= 5. 2748 signed totals and support checks.
+N=14283, k=1588, F_4=0, switches=344, sum d=-6, sum |d|=294.
+N=52272, k=5809, F_4=0, switches=660, sum d=-6, sum |d|=570.
+PASS  Signed deficits, local support, dyadic switches and path controls.

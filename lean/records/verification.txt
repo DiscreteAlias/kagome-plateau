@@ -1,0 +1,35 @@
+Selected output of the 0.9.0 plateau run with python3 verify.py --fetch --records --verbose --jobs 4
+Version 0.9.1 also checks records/exterior.txt and ExteriorExamples.lean.
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2512 jobs).
+PASS  Shared helper Pi.uniqueOfIsEmpty.congr_simp has the same type and proof.
+PASS  Kernel replay of 3053 declarations from 155 project modules.
+PASS  1104 theorems and 360 supporting definitions audited.
+PASS  Only allowed axioms found (Classical.choice, Quot.sound, propext).
+PASS  Axiom and statement records match Lean output.
+PASS  All sectors checked by Gram rows and route enumeration.
+PASS  Exact Pauli and support checks match records/spin.txt.
+PASS  Exact finite projection, failure and overlap checks.
+PASS  Exact projection and overlap checks match records/projection.txt.
+PASS  Signed deficits, local support, dyadic switches and path controls.
+PASS  Three-color and signed deficit checks match records/color.txt.
+PASS  Local hole witnesses, coverage, load conservation and signed comparison.
+PASS  Routing, hole coverage and shell checks match records/cover.txt.
+PASS  Quantum checks match records/quantum.txt.
+PASS  Quantum applications elaborated.
+PASS  Plateau checks match records/plateau.txt.
+PASS  Plateau applications elaborated.
+Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.
+       Open rectangles as both sides grow. No exact ground-space count claimed.
+
+Additional controls from temporary copies
+
+PASS  row_formula original accepted. Altered proof rejected (repeat one amplitude).
+PASS  ticket_sum original accepted. Altered proof rejected (undercount the scale weights).
+PASS  center_factor original accepted. Altered proof rejected (tighten the volume coefficient).
+PASS  extra_energy original accepted. Altered proof rejected (double the one-flip bound).
+PASS  triangle_cancels original accepted. Altered proof rejected (remove the alternating sign).
+PASS  cost original accepted. Altered proof rejected (reverse the field term).
+PASS  contains original accepted. Altered proof rejected (drop the fully reversed sector).
+PASS  larger original accepted. Altered proof rejected (remove the guaranteed seam).

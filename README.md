@@ -1,18 +1,37 @@
 # The 7/9 magnetization plateau on kagome
 
-**Can one extra spin flip cost a positive amount of energy even as the lattice grows without bound?** We propose a proof for the nearest-neighbor spin-1/2 kagome Heisenberg antiferromagnet. The same bound covers any number of extra flips, including bound groups.
+**How much energy does it cost to add one spin flip to a close-packed magnon crystal?** For the nearest-neighbor spin-1/2 kagome Heisenberg antiferromagnet, a Lean proof gives a positive lower bound independent of the system size in the bulk regime. It applies even when many extra flips bind together.
 
-[Start here, 10 pages](paper/kagome-bulk-guide.pdf) · [Main paper, 36 pages](paper/kagome-79.pdf) · [Proof guide](docs/guide.md) · [Clarifications](docs/clarifications.md) · [Reproduce the work](docs/testing.md)
+[Read the 10-page guide](paper/kagome-bulk-guide.pdf) · [Follow the Lean proof](lean/PLATEAU.md) · [Check the physical theorem](lean/Kagome/Plateau/Pauli.lean) · [Reproduce the results](docs/testing.md)
 
-**Status** · Research drafts for independent review. The arguments, software and writing used AI assistance. Internal audits and separate AI reviews have informed the project. There is no independent human validation or formal proof certificate. The short guide and the two crystal notes introduce arguments written after the AI reviews of the main paper. Corrections and relevant earlier work are welcome.
+## What Lean proves
 
-## First check for readers
+[`Kagome.Plateau.seven_ninths`](lean/Kagome/Plateau/Result.lean) gives one $c>0$ such that for every $J>0$ and every field $(3-c)J<h<3J$ the magnetization is $7/9$ of saturation in the following sense.
 
-Open [page 9 of the bulk guide](paper/kagome-bulk-guide.pdf#page=9). With one extra flip, the counting deficit is exactly −6 at every size. Can any of the three estimates on that page lose an amount that grows with the lattice?
+| System | Conclusion |
+|---|---|
+| Periodic tori preserving the three-coloring with shortest center-lattice period $s\ge 100\cdot 2^{100}$ | Every ground state has exactly $N/9$ down spins. Three explicit, linearly independent crystals attain the minimum. |
+| Open rectangles of primitive cells as both sides grow | Every choice of ground states has limiting magnetization $7/9$ of saturation and energy per spin $J/6-7h/18$. The sides need no divisibility or aspect-ratio restriction. |
 
-The guide gives a shorter proposed argument for tori with sufficiently large shortest period and for the bulk plateau. It shares the disk argument with the main paper and uses a weighted triangle estimate and one radius for the whole lattice. The main paper also treats thin and small tori.
+**Scope of the formal proof.** The certified width is very conservative. The stronger finite-size claim down to $s=5$, exact three-dimensionality, the gap at fixed magnetization and classification of infinite-volume states remain separate manuscript claims. The Lean proof follows the bulk route and uses a direct boundary comparison for open rectangles.
 
-[Check the three estimates](docs/bulk.md) · [Guide source](paper/kagome-bulk-guide.tex) · [Run the tests](docs/testing.md)
+**Review status.** Development used AI assistance. Independent expert review is welcome, especially of the correspondence between the physical model and the Lean definitions. [Review checklist](lean/NEXT.md) · [Main manuscript, 36 pages](paper/kagome-79.pdf) · [Reading guide](docs/guide.md) · [Clarifications](docs/clarifications.md)
+
+## Verify the formal proof
+
+From the repository root on Linux with [Elan](https://lean-lang.org/install/manual/), Git, curl and Python 3.10 or newer, run
+
+```sh
+cd lean
+sha256sum -c SHA256SUMS
+python3 verify.py --fetch --records --jobs 4
+```
+
+The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 3,053 declarations across 155 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
+
+## The single extra flip
+
+Open [page 9 of the bulk guide](paper/kagome-bulk-guide.pdf#page=9). The signed deficit for one extra flip is exactly $-6$ at every size. Even a tiny fixed error per site would eventually overwhelm it. Follow [the three estimates](docs/bulk.md) to [the size-independent bound](lean/Kagome/Quantum/Bulk.lean), then inspect [the comparison across all sectors](lean/Kagome/Plateau/Pinning.lean).
 
 ![One of three colors of kagome hexagons is occupied. Signs alternate around each highlighted hexagon.](docs/crystal.svg)
 
@@ -22,11 +41,11 @@ One highlighted hexagon carries **one** spin flip distributed over six sites. It
 
 | Question | Proposed answer | Where to start |
 |---|---|---|
-| Is there a plateau of positive width? | A common energetic penalty per excess flip. | [Main paper](paper/kagome-79.pdf) · [TeX](paper/kagome-79.tex). Try to break the fixed-exterior count in (11) or the signed sum leading to (22). The large-square case suffices for the bulk claim. |
+| Is there a plateau of positive width? | Lean proves the bulk result. The manuscript also proposes an extension to shorter tori. | [Physical theorem](lean/Kagome/Plateau/Pauli.lean) · [Main paper](paper/kagome-79.pdf) · [TeX](paper/kagome-79.tex). Check the thin and small regimes separately. |
 | Which periodic states reach maximum density at zero energy? | On the infinite plane, precisely the mixtures of the three crystals. Full translation invariance selects the equal mixture. | [Periodic states, 6 pages](paper/crystals.pdf) · [TeX](paper/crystals.tex). Check the disk argument on pp. 2–3 and conditioning on p. 4. The classification uses no plateau bound. |
 | Are there any more close-packed states on a finite torus? | A computer-assisted argument gives dimension three in the $k=q$ kernel for every compatible torus with $s\ge5$. Other sectors behave differently. | [Finite tori, 6 pages](paper/tori.pdf) · [TeX](paper/tori.tex). Check the equality case on p. 3, the finite reduction on pp. 4–5 or the independent witnesses on p. 6. |
 
-## The proposed energy bound
+## The proposed extension to shorter tori
 
 Let $J>0$ be the exchange and $E_k(h)$ the minimum energy with $k$ down spins. At the saturation field $3J$, the all-up energy is $E_{\rm pol}(3J)$. The main paper proposes one constant $c_*>0$ such that
 
@@ -36,9 +55,9 @@ $$
 
 The periods in the triangular lattice of hexagon centers must preserve $x-y$ modulo three. Their shortest nonzero graph length $s$ must be at least five. The same constant must work for every allowed shape and size. For $k=q+1$ a fixed error per site would swamp the entire proposed bound. This is why the error estimates in Sections 5–6 matter.
 
-The bound would pin the bulk magnetization for $(3-c_*)J<h<3J$. The constant is far too small to estimate the physical width. At $3J$ there are also zero modes with fewer flips. Statements about the full ground space inside the plateau require an additional argument within the $q$ sector.
+The bound down to $s=5$ would extend the periodic result to smaller and thinner systems. The [formal bulk argument](lean/PLATEAU.md) already gives the plateau in the two-dimensional limit. At $3J$ there are also zero modes with fewer flips. Statements about the full ground space inside the plateau require an additional argument within the $q$ sector.
 
-## Run the checks
+## Run the manuscript calculations
 
 Python 3.10 or newer, standard library only. Run from the repository root. The first command tests the short guide, the second runs eight groups, and the last runs all fifteen. Each checks the release manifest.
 
@@ -48,7 +67,7 @@ python3 reproduce.py --quick
 python3 reproduce.py
 ```
 
-The tests verify finite calculations and conditional implications. The analytic inputs still need review.
+This Python suite checks finite calculations and conditional implications. The [Lean verifier](lean/README.md) checks the general bulk argument separately.
 
 For a short, independent test, run `python3 checks/extensions/certificate.py`. This checks two explicit zero modes and an obstruction to writing each as a sum of products of vertex-disjoint simple loop states. It reads the vectors directly and needs no rank calculation. [Instructions and limits](docs/testing.md) · [Data](checks/extensions/records)
 
@@ -69,4 +88,4 @@ The first shape matches the hard-hexagon counts in [Schnack et al., Table VI](ht
 
 [Schulenburg et al.](https://arxiv.org/abs/cond-mat/0108498) described localized magnons and the saturation jump. [Capponi et al.](https://arxiv.org/abs/1307.0975) studied the threefold crystal and estimated a plateau width of order $0.1J$. [Motruk and Mielke](https://arxiv.org/abs/1112.0131) developed related planar line-graph methods. Establishing exactly how much of the equality case follows from prior work is a review question. We make no priority claim.
 
-Please [open an issue](https://github.com/DiscreteAlias/kagome-plateau/issues/new/choose) with a disputed implication, a counterexample, a reproducibility failure or a relevant reference. A check of a single page is useful. Please identify the paper, page or equation and commit so later readers can follow the discussion.
+Please [open an issue](https://github.com/DiscreteAlias/kagome-plateau/issues/new/choose) with a disputed implication, a counterexample, a reproducibility failure or a relevant reference. A check of a single page is useful. Please identify the paper and page or the Lean declaration, along with the commit so later readers can follow the discussion.

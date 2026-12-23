@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Short guide](../paper/kagome-bulk-guide.pdf) · [Main manuscript](../paper/kagome-79.pdf) · [Testing guide](testing.md)
 
-The ten-page guide gives a proposed alternative argument for the bulk plateau. It shares the disk spanning argument and triangle Hamiltonian with the 36-page paper. It leaves small tori, thin tori and the gap at fixed magnetization outside its scope. Neither paper has a complete formal verification.
+The ten-page guide gives a route to the bulk plateau. It shares the disk spanning argument and triangle Hamiltonian with the 36-page paper. The [Lean proof](../lean/PLATEAU.md) covers the large-period regime and open-box limit. The claims for small tori, thin tori and the gap at fixed magnetization remain outside that formal theorem.
 
 ## Start with the one-flip test
 
@@ -65,7 +65,17 @@ The program verifies every multiplier is nonnegative and checks equality in each
 
 Give a first reader page 9 and definitions only. Ask them to derive one of the three inputs before they see the corresponding argument. Give a second reader the full note and request the earliest implication they cannot justify. Ask each to record which hypotheses they used and whether they proved the step, found a gap or checked examples only. Neither a test pass nor an absence of objections is a proof of an unchecked step.
 
-For a proof assistant, the clean first targets are the six-coordinate implication, the common-radius double count and the weighted one-triangle identity. Next formalize the scale count with a fixed exterior, followed by the disk spanning and routing theorem. A formalization must also connect the encoded assumptions to the physical Hamiltonian. No proof-assistant run is claimed here.
+## Locate the formal arguments
+
+| Step | Lean entry points |
+|---|---|
+| P | [Physical projection and square estimate](../lean/Kagome/Projection/Bulk.lean) and [local support](../lean/PHYSICS.md) |
+| Q | [Physical ambiguity](../lean/Kagome/Quantum/Ambiguity.lean) and [exterior row accounting](../lean/QUANTUM.md) |
+| D | [Routing and holes](../lean/COVER.md) and [signed counting](../lean/Kagome/Cover/Counting.lean) |
+| Uniform cost | [Energy estimate and one extra flip](../lean/Kagome/Quantum/Bulk.lean) |
+| Bulk plateau | [Periodic theorem](../lean/Kagome/Plateau/Result.lean), [Pauli formulation](../lean/Kagome/Plateau/Pauli.lean) and [open rectangles](../lean/Kagome/Plateau/Limit.lean) |
+
+[The review checklist](../lean/NEXT.md) focuses on the model, the observable and the boundary conditions. Some intermediate arguments differ from the guide, especially the use of padded rectangles to compare open and periodic systems.
 
 ## Rebuild the guide
 

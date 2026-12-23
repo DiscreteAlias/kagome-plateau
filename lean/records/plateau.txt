@@ -1,0 +1,6 @@
+(3, 3, 0): 27 spins, 3 flips. Three independent crystals.
+(3, 4, 1): 36 spins, 4 flips. Three independent crystals.
+(6, 2, 2): 36 spins, 4 flips. Three independent crystals.
+(3, 5, 2): 45 spins, 5 flips. Three independent crystals.
+31,752 amplitudes. Direct exchange action at four fields and sign controls passed.
+400 open rectangles. All induced bond lists and boundary estimates agree.
