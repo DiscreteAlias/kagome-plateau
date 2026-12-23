@@ -1,0 +1,3 @@
+q = 7..24. 458 color-preserving period labels, 296 with s >= 5.
+Sides 1..4. 4503 embedded label/size pairs, 250980 individual placements.
+PASS  Each host triangle occurs exactly mn times in every translation family.

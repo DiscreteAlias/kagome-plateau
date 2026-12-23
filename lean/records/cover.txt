@@ -1,0 +1,5 @@
+192 seven-crossing walks. 174 have eight different faces, 18 close a star.
+26 cut routings. Paid 1377 stars, 297 longer cycles and 59 open paths.
+104 small shell checks, 68 with nonzero net charge.
+Positive charges near a hole: 144. Requiring two colors: 88.
+PASS  Local hole witnesses, coverage, load conservation and signed comparison.
