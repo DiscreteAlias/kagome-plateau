@@ -1,4 +1,5 @@
-Selected output of python3 verify.py --fetch --records --verbose --jobs 4
+Selected output of the 0.9.0 plateau run with python3 verify.py --fetch --records --verbose --jobs 4
+Version 0.9.1 also checks records/exterior.txt and ExteriorExamples.lean.
 
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Build completed successfully (2512 jobs).

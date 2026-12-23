@@ -178,4 +178,3 @@ if __name__ == "__main__":
     embedded()
     translations()
     print("PASS  Exact finite projection, failure and overlap checks.")
-

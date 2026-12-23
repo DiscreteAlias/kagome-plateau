@@ -34,4 +34,3 @@ if __name__ == "__main__":
         test("Counting", "6 + meanCount (fun w => Complex.normSq (ψ w)) (F p) / 2^52",
              "7 + meanCount (fun w => Complex.normSq (ψ w)) (F p) / 2^52",
              "linarith failed", Path(tmp))
-

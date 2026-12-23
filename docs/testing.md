@@ -2,11 +2,23 @@
 
 [Overview](../README.md) · [Proof guide](guide.md) · [Manuscript](../paper/kagome-79.pdf)
 
+## Check the bulk theorem in Lean
+
+Use the [pinned project and instructions](../lean/README.md). From the repository root, run
+
+```sh
+(cd lean && sha256sum -c SHA256SUMS && python3 verify.py --fetch --records --jobs 4)
+```
+
+The first run needs network access, Elan and several GB of disk space. Use one worker if memory is tight. After a successful build, run `(cd lean && python3 quantum_mutations.py && python3 plateau_mutations.py)` to challenge eight specific proof steps in temporary copies. The [scope statement](../lean/PLATEAU.md) explains how the formal result relates to the papers.
+
+## Reproduce the manuscript calculations
+
 The default runner uses Python 3.10+ with the standard library, checks every listed digest, executes each group in its own process and compares the actual output with the corresponding UTF-8 record. It compares the three historical finite tables and the two new period ledgers to their distributed copies. The two witness files are inputs checked by direct substitution. It needs a writable temporary directory. The full 63-spin neutral check stores several large sets, so allow a few hundred MB of memory. Runtime depends on the computer. The full suite takes roughly one to several minutes on a typical workstation.
 
 ## Check the short guide
 
-Run `python3 reproduce.py --only bulk --verbose` from the root. This verifies the repository manifest and compares the output with [the bulk record](../records/bulk.txt). For just the scalar implications and the local triangle inequality, use `python3 checks/bulk/verify.py --algebra`. The [review instructions](bulk.md) explain the hypotheses that still require a mathematical proof.
+Run `python3 reproduce.py --only bulk --verbose` from the root. This verifies the repository manifest and compares the output with [the bulk record](../records/bulk.txt). For just the scalar implications and the local triangle inequality, use `python3 checks/bulk/verify.py --algebra`. The [review instructions](bulk.md) map those hypotheses to the corresponding formal arguments.
 
 ## Choose a group
 
@@ -83,10 +95,12 @@ For experiments edit a separate copy, then run `python3 reproduce.py --working-c
 
 ### Preparing a subsequent revision
 
-With the intended tracked changes reviewed and staged in Git, first run the working-copy tests. Once the changes to sources, data and documentation are intentional, the release maintainer can rebuild the manifest on Linux. It records the working-tree bytes of every tracked file except itself. Check for unstaged edits first.
+With the intended tracked changes reviewed and staged in Git, first run the working-copy tests. Once the changes to sources, data and documentation are intentional, the release maintainer can rebuild the manifest on Linux. It records the working-tree bytes of every tracked file except itself. When files inside `lean/` change, update the nested manifest first and stage it before updating the root manifest. Check for unstaged edits first.
 
 ```sh
 git diff --exit-code
+(cd lean && git ls-files -z -- . ':!SHA256SUMS' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS)
+git add lean/SHA256SUMS
 git ls-files -z -- . ':!SHA256SUMS' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
 python3 reproduce.py
 git add SHA256SUMS

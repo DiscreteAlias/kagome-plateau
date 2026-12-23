@@ -5,7 +5,7 @@ about: Report a mismatch or supply an independent calculation
 
 **Version and environment**
 
-Include the commit, operating system and Python version.
+Include the commit, operating system and Python version. For a Lean failure, also include the Lean version, the command and the first failing declaration or build step.
 
 **Command or independent method**
 

@@ -5,7 +5,7 @@ about: Identify one mathematical step, possible counterexample or prior result
 
 **Reference**
 
-Give the commit, paper title and equation or page.
+Give the commit and either the Lean declaration or the paper title and equation or page. For a model mismatch, specify the physical convention and the definition that encodes it.
 
 **Claim under review**
 

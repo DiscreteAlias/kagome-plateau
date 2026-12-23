@@ -215,7 +215,7 @@ def main():
         if args.verbose:
             print(cover, end="")
         print("PASS  Routing, hole coverage and shell checks match records/cover.txt.")
-        for tag in ("quantum", "plateau"):
+        for tag in ("quantum", "exterior", "plateau"):
             actual = run(sys.executable, tag+"_check.py", capture=True)
             path = "records/"+tag+".txt"
             require(actual == (ROOT / path).read_text(encoding="utf-8"),

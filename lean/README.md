@@ -43,7 +43,7 @@ The default axiom check uses one process and gives Lean the complete [Audit.lean
 1. Check the pinned Lean and Mathlib versions and build `Kagome` with warnings fatal.
 2. [Replay](Replay.lean) reads the compiled project declarations and checks them in a fresh environment containing only external imports. It rejects project axioms, incomplete proofs, partial and unsafe declarations. One shared generated helper is accepted only after its type and proof match exactly. This uses the same Lean kernel as the build.
 3. Request transitive dependencies for 1,104 named theorems and 360 supporting declarations. The allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Replay covers 3,053 declarations from 155 modules, including generated declarations.
-4. With `--records`, compare Lean output byte for byte, run all six Python control suites, and compile the quantum and plateau applications. The proof has no dependency on these Python calculations.
+4. With `--records`, compare Lean output byte for byte, run seven Python control suites and compile the quantum, exterior and plateau applications. The proof has no dependency on these Python calculations.
 
 ### A short review path
 
@@ -60,8 +60,10 @@ After the build, these standalone checks target the new material.
 ```sh
 lake env lean -DwarningAsError=true PlateauExamples.lean
 lake env lean -DwarningAsError=true QuantumExamples.lean
+lake env lean -DwarningAsError=true ExteriorExamples.lean
 python3 plateau_check.py
 python3 quantum_check.py
+python3 exterior_check.py
 python3 plateau_mutations.py
 python3 quantum_mutations.py
 ```
@@ -78,6 +80,8 @@ The mutation scripts alter temporary copies. Each original must elaborate and ea
 
 ## Provenance
 
-This is a cumulative source distribution, version 0.9.0. The earlier project modules through the cover release and its kernel replay are retained. The quantum layer and its diagnostics were reconstructed and rechecked against that source. The 0.8.0 archive was unavailable for byte comparison. Keep the earlier working tree if comparing implementations.
+This repository integrates the 0.8.0 quantum work and the 0.9.0 plateau work as version 0.9.1. Every project module under `Kagome/` and the replay code match the tested 0.9.0 distribution byte for byte. The [additional quantum examples](ExteriorExamples.lean), [exterior test](exterior_check.py) and [its recorded output](records/exterior.txt) are the original 0.8.0 files under new names.
 
-The mathematical reference is the [bulk guide](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-bulk-guide.pdf) alongside the [long manuscript](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-79.pdf). This formalization follows the bulk route. It does not certify every statement in either PDF or establish publication priority.
+The two distributions differ in the internal quantum proofs. During integration we also built the 0.9.0 project with all 16 files under `Kagome/Quantum/` replaced by their 0.8.0 versions. This alternate build passed kernel replay and the plateau applications. The quantum bound, the main theorem and the Pauli formulation all reported only the three allowed axioms. The distributed records refer to the primary build. This comparison tests compatibility of implementations that share much of their reasoning.
+
+The mathematical references are the [bulk guide](../paper/kagome-bulk-guide.pdf) and the [long manuscript](../paper/kagome-79.pdf). The formalization follows the bulk route. Its scope is narrower than the collection of results proposed in those manuscripts. We make no publication priority claim.
