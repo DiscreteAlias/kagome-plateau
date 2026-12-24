@@ -177,4 +177,4 @@ if __name__ == "__main__":
     internal = geometry()
     for case in FILES:
         check(internal, *case)
-    print("PASS  Both numerical premises reproduced externally. Lean certificates remain open.")
+    print("PASS  Both 29-site vectors reproduced by independent integer sums.")

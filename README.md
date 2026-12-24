@@ -19,9 +19,9 @@
 
 ## The 29-site upper bound
 
-[Review the variational proof](lean/VARIATIONAL.md) · [Read the endpoint theorems](lean/Kagome/Variational/Result.lean) · [Original note and vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1)
+[Review the variational proof](lean/VARIATIONAL.md) · [Check the integer certificate](lean/CERTIFICATE.md) · [Read the endpoint theorems](lean/Kagome/Certificate/Result.lean) · [Original note and vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1)
 
-This branch adds a separate Lean reduction for square-period tori of side 9, 12, 15 and onwards. It proves shared frozen-spin accounting, additivity, translated patch geometry, and the finite and bulk implications of a five-flip vector. **The numerical upper bounds remain conditional in Lean.** The external integer check reproduces the required sums for each published vector. The lower bound above uses neither vector.
+**Lean proves the XXZ width is at most $5967139367/19423135533 < 0.308$** in units of the transverse exchange, for $\Delta>-1/2$. This applies to each square torus of period $9,12,15,\ldots$ and to bulk energy-density agreement along that sequence. The proof verifies the [indexing](lean/Kagome/Certificate/Order.lean) and all three integer sums of the original 32,425-entry nonadjacent witness. The stronger $0.210$ bound at $\Delta=1$ still has an explicit certificate hypothesis in Lean. The bulk lower bound above uses neither vector.
 
 ## Verify the formal proof
 
@@ -33,7 +33,7 @@ sha256sum -c SHA256SUMS
 python3 verify.py --fetch --records --jobs 4
 ```
 
-The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 3,457 declarations across 176 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
+The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 4,108 declarations across 200 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
 
 ## The single extra flip
 

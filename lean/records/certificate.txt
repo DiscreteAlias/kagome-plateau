@@ -1,0 +1,3 @@
+PASS  All 32,425 masks and signed values in source order, including 704 zeros.
+PASS  Compiled witness constructors match all 32,425 entries of nonadjacent.i16.gz.
+PASS  One norm, 44 swaps and 44 occupied-pair rows agree with direct enumeration.

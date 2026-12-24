@@ -5922,3 +5922,87 @@ Kagome.Variational.xxz_if (cert : Kagome.Variational.Certificate 19423135533 (-9
   (range : -(1 / 2) < Δ) (n : ℕ) :
   max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533 ∧
     5967139367 / 19423135533 < 308 / 1000
+def Kagome.Local29.positions : List Kagome.Local29.Site :=
+[Kagome.Variational.east (0, 0), Kagome.Variational.north (0, 0), Kagome.Variational.diag (-1, 0),
+  Kagome.Variational.east (-1, 0), Kagome.Variational.north (0, -1), Kagome.Variational.diag (0, -1),
+  Kagome.Variational.east (1, 1), Kagome.Variational.north (1, 1), Kagome.Variational.diag (0, 1),
+  Kagome.Variational.east (0, 1), Kagome.Variational.north (1, 0), Kagome.Variational.diag (1, 0),
+  Kagome.Variational.east (-1, 2), Kagome.Variational.north (-1, 2), Kagome.Variational.diag (-2, 2),
+  Kagome.Variational.east (-2, 2), Kagome.Variational.north (-1, 1), Kagome.Variational.diag (-1, 1),
+  Kagome.Variational.east (0, 3), Kagome.Variational.north (0, 3), Kagome.Variational.diag (-1, 3),
+  Kagome.Variational.east (-1, 3), Kagome.Variational.north (0, 2), Kagome.Variational.diag (0, 2),
+  Kagome.Variational.diag (0, 0), Kagome.Variational.east (-1, 1), Kagome.Variational.east (0, 2),
+  Kagome.Variational.north (0, 1), Kagome.Variational.diag (-1, 2)]
+def Kagome.Local29.mode : {α : Type} → [DecidableEq α] → Finset α → Finset α → α → Kagome.Local29.Gate :=
+fun {α : Type} [DecidableEq α] (L R : Finset α) (x : α) =>
+  if x ∈ L then if x ∈ R then Kagome.Local29.Gate.both else Kagome.Local29.Gate.left
+  else if x ∈ R then Kagome.Local29.Gate.right else Kagome.Local29.Gate.free
+structure Kagome.Local29.Layout (xs : List Kagome.Local29.Site) (t : Kagome.Local29.Tree) : Prop
+number of parameters: 2
+fields:
+  Kagome.Local29.Layout.unique : xs.Nodup
+  Kagome.Local29.Layout.sites : xs.toFinset = Kagome.Variational.patch29
+  Kagome.Local29.Layout.sector : Kagome.Local29.five t 0 = true
+constructor:
+  Kagome.Local29.Layout.mk {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} (unique : xs.Nodup)
+    (sites : xs.toFinset = Kagome.Variational.patch29) (sector : Kagome.Local29.five t 0 = true) :
+    Kagome.Local29.Layout xs t
+Kagome.Local29.contraction {α : Type} [DecidableEq α] (xs : List α) (nd : xs.Nodup) (L R : Finset α)
+  (t u : Kagome.Local29.Tree) :
+  Kagome.Local29.contract (List.map (Kagome.Local29.mode L R) xs) t u =
+    ∑ w ∈ (xs.toFinset \ (L ∪ R)).powerset, Kagome.Local29.read xs t (w ∪ L) * Kagome.Local29.read xs u (w ∪ R)
+Kagome.Local29.Layout.norm {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} (ok : Kagome.Local29.Layout xs t) :
+  Kagome.Variational.intD (Kagome.Local29.read xs t) = Kagome.Local29.score (List.map (Kagome.Local29.mode ∅ ∅) xs) t
+Kagome.Local29.Layout.hop {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} {i j : Kagome.Local29.Site}
+  (ok : Kagome.Local29.Layout xs t) (a : i ∈ Kagome.Variational.patch29) (b : j ∈ Kagome.Variational.patch29) :
+  Kagome.Variational.swapSum (Kagome.Local29.read xs t) i j =
+    Kagome.Local29.score (List.map (Kagome.Local29.mode {i} {j}) xs) t
+Kagome.Local29.Layout.pair {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} {i j : Kagome.Local29.Site}
+  (ok : Kagome.Local29.Layout xs t) (a : i ∈ Kagome.Variational.patch29) (b : j ∈ Kagome.Variational.patch29) :
+  Kagome.Variational.pairSum (Kagome.Local29.read xs t) i j =
+    Kagome.Local29.score (List.map (Kagome.Local29.mode {i, j} {i, j}) xs) t
+Kagome.Local29.outward {i j : Kagome.Local29.Site} (c : Kagome.Variational.Coeff)
+  (out : i ∉ Kagome.Variational.patch29 ∨ j ∉ Kagome.Variational.patch29) :
+  Kagome.Variational.swapSum c i j = 0 ∧ Kagome.Variational.pairSum c i j = 0
+Kagome.Local29.geometry :
+  List.map (fun (p : Kagome.Local29.Site × Kagome.Local29.Site) => Kagome.Local29.mark p.1 p.2)
+      Kagome.Local29.oriented =
+    Kagome.Local29.codes
+Kagome.Local29.Batch.physical {t : Kagome.Local29.Tree} {a b : ℤ} (h : Kagome.Local29.Batch t Kagome.Local29.codes a b)
+  (ok : Kagome.Local29.Layout Kagome.Local29.positions t) :
+  Kagome.Variational.intT (Kagome.Local29.read Kagome.Local29.positions t) = a ∧
+    Kagome.Variational.intP (Kagome.Local29.read Kagome.Local29.positions t) = b
+Kagome.Local29.witness : Kagome.Local29.Tree
+Kagome.Local29.table_length : (Kagome.Local29.entries Kagome.Local29.witness).length = 32425
+def Kagome.Local29.Valid : Kagome.Variational.Word → Prop :=
+fun (w : Kagome.Variational.Word) =>
+  w ⊆ Kagome.Variational.patch29 ∧ Finset.card w = 5 ∧ ∀ i ∈ w, ∀ j ∈ w, ¬Kagome.Local29.adjacent i j
+def Kagome.Local29.adjacent : Kagome.Local29.Site → Kagome.Local29.Site → Prop :=
+fun (x y : Kagome.Local29.Site) => (x, y) ∈ Kagome.Variational.bonds29 ∨ (y, x) ∈ Kagome.Variational.bonds29
+Kagome.Local29.encodes (x : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  x ∈ Kagome.Variational.patch29 →
+    ∀ y ∈ Kagome.Variational.patch29,
+      (Kagome.Local29.mask x).testBit (Kagome.Local29.bit y) = true ↔ Kagome.Local29.adjacent x y
+Kagome.Local29.covered {w : Kagome.Variational.Word} (sub : w ⊆ Kagome.Variational.patch29) :
+  Kagome.Local29.present Kagome.Local29.positions Kagome.Local29.witness w = true ↔ Kagome.Local29.Valid w
+Kagome.Local29.outside_table {w : Kagome.Variational.Word} (h : ¬Kagome.Local29.Valid w) :
+  Kagome.Variational.coeff5 Kagome.Local29.amplitudes w = 0
+Kagome.Local29.rank_bijective : Function.Bijective Kagome.Local29.rank
+Kagome.Local29.numbering : Kagome.Local29.Allowed ≃ Fin 32425
+Kagome.Local29.lexicographic {u v : Kagome.Local29.Allowed}
+  (e : Kagome.Local29.earlier Kagome.Local29.positions ↑u ↑v) : Kagome.Local29.numbering u < Kagome.Local29.numbering v
+Kagome.Local29.lookup (w : Kagome.Local29.Allowed) :
+  (Kagome.Local29.entries Kagome.Local29.witness)[↑(Kagome.Local29.numbering w)]? =
+    some (Kagome.Variational.coeff5 Kagome.Local29.amplitudes ↑w)
+def Kagome.Local29.amplitudes : Kagome.Variational.Coeff :=
+Kagome.Local29.read Kagome.Local29.positions Kagome.Local29.witness
+Kagome.Local29.sums :
+  Kagome.Variational.intD Kagome.Local29.amplitudes = 19423135533 ∧
+    Kagome.Variational.intT Kagome.Local29.amplitudes = -91148538298 ∧
+      Kagome.Variational.intP Kagome.Local29.amplitudes = 0
+Kagome.Local29.certified : Kagome.Variational.Certificate 19423135533 (-91148538298) 0
+Kagome.Local29.xxz_upper {Δ : ℝ} (range : -(1 / 2) < Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533 ∧
+    5967139367 / 19423135533 < 308 / 1000
+Kagome.Local29.xxz_closed {Δ : ℝ} (range : -(1 / 2) ≤ Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533

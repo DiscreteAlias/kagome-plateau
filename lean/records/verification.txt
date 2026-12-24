@@ -1,3 +1,58 @@
+Selected output for the nonadjacent XXZ certificate
+
+The build used the pinned dependencies and a populated cache.
+Command in lean/
+python3 verify.py --records --jobs 4
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2557 jobs).
+PASS  Shared helper Pi.uniqueOfIsEmpty.congr_simp has the same type and proof.
+PASS  Kernel replay of 4108 declarations from 200 project modules.
+PASS  1481 theorems and 495 supporting definitions audited.
+PASS  Only allowed axioms found (Classical.choice, Quot.sound, propext).
+PASS  Axiom and statement records match Lean output.
+PASS  Exact Pauli and support checks match records/spin.txt.
+PASS  Exact projection and overlap checks match records/projection.txt.
+PASS  Three-color and signed deficit checks match records/color.txt.
+PASS  Routing, hole coverage and shell checks match records/cover.txt.
+PASS  Quantum checks match records/quantum.txt.
+PASS  Quantum applications elaborated.
+PASS  Exterior checks match records/exterior.txt.
+PASS  Exterior applications elaborated.
+PASS  Plateau checks match records/plateau.txt.
+PASS  Plateau applications elaborated.
+PASS  External 29-site calculations match records/width.txt.
+PASS  Compiled Lean witness and ordered signed coefficients match the original.
+Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.
+       Open rectangles as both sides grow. No exact ground-space count claimed.
+       XXZ width below 0.308 for Delta > -1/2. The tighter 0.210 bound at Delta = 1 remains conditional.
+
+Additional checks in lean/
+lake env lean -DwarningAsError=true CertificateExamples.lean
+Completed without diagnostics.
+
+python3 certificate_check.py --compiled
+PASS  All 32,425 masks and signed values in source order, including 704 zeros.
+PASS  Compiled witness constructors match all 32,425 entries of nonadjacent.i16.gz.
+PASS  One norm, 44 swaps and 44 occupied-pair rows agree with direct enumeration.
+
+python3 certificate_mutations.py
+PASS  countWords rejected a changed witness (delete a zero leaf without changing the norm).
+PASS  normRow rejected a changed witness (change its amplitude from zero to one).
+PASS  index_strict rejected a changed proof (reverse lexicographic order).
+PASS  bonds rejected a changed proof (substitute another zero pair row).
+PASS  xxz_upper rejected a changed proof (tighten the decimal comparison past the witness).
+
+The six width, four quantum and four plateau mutation tests also passed.
+The root-level python3 reproduce.py reproduced all fifteen calculation groups.
+
+The width bound applies to the square-period family in CERTIFICATE.md.
+The tighter Heisenberg certificate is still a hypothesis of heisenberg_if.
+The compiled-data comparison is external to the Lean theorem.
+
+Historical verification of the preceding conditional reduction (c16a7ef)
+The status and counts below describe that earlier tree and its base.
+
 Selected output for the 29-site branch, based on v0.9.1
 Command in lean/ with the pinned dependencies cached
 python3 verify.py --records --jobs 4

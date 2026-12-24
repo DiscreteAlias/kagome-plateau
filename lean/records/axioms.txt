@@ -1703,3 +1703,274 @@
 'Kagome.Variational.both_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kagome.Variational.heisenberg_if' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kagome.Variational.xxz_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Tree' does not depend on any axioms
+'Kagome.Local29.Gate' does not depend on any axioms
+'Kagome.Local29.Form' does not depend on any axioms
+'Kagome.Local29.finish' does not depend on any axioms
+'Kagome.Local29.advance' does not depend on any axioms
+'Kagome.Local29.contract' does not depend on any axioms
+'Kagome.Local29.score' does not depend on any axioms
+'Kagome.Local29.five' does not depend on any axioms
+'Kagome.Local29.leafCount' does not depend on any axioms
+'Kagome.Local29.child' does not depend on any axioms
+'Kagome.Local29.terminal' does not depend on any axioms
+'Kagome.Local29.read' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.mode' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.read_blank' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.read_irrelevant' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.read_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.contract_nil' depends on axioms: [propext]
+'Kagome.Local29.contract_left' does not depend on any axioms
+'Kagome.Local29.contract_right' does not depend on any axioms
+'Kagome.Local29.contract_free' depends on axioms: [propext]
+'Kagome.Local29.contract_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Site' does not depend on any axioms
+'Kagome.Local29.Layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Layout.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Layout.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.no_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.all_hops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Layout.hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Layout.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.positions' does not depend on any axioms
+'Kagome.Local29.triangles' does not depend on any axioms
+'Kagome.Local29.ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.face_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.edgesAt' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.oriented' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.expand_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Code' does not depend on any axioms
+'Kagome.Local29.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.joint' does not depend on any axioms
+'Kagome.Local29.joint_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.free_sites' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.codes' does not depend on any axioms
+'Kagome.Local29.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Batch' does not depend on any axioms
+'Kagome.Local29.Batch.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Batch.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.witness' does not depend on any axioms
+'Kagome.Local29.smallHop' does not depend on any axioms
+'Kagome.Local29.allFive' does not depend on any axioms
+'Kagome.Local29.countWords' does not depend on any axioms
+'Kagome.Local29.normRow' does not depend on any axioms
+'Kagome.Local29.hop_15_16' does not depend on any axioms
+'Kagome.Local29.pair_15_16' does not depend on any axioms
+'Kagome.Local29.hop_15_14' does not depend on any axioms
+'Kagome.Local29.pair_15_14' does not depend on any axioms
+'Kagome.Local29.hop_13_14' does not depend on any axioms
+'Kagome.Local29.pair_13_14' does not depend on any axioms
+'Kagome.Local29.pair_3_4' does not depend on any axioms
+'Kagome.Local29.hop_3_2' does not depend on any axioms
+'Kagome.Local29.pair_3_2' does not depend on any axioms
+'Kagome.Local29.hop_25_1' does not depend on any axioms
+'Kagome.Local29.pair_25_1' does not depend on any axioms
+'Kagome.Local29.hop_1_2' does not depend on any axioms
+'Kagome.Local29.pair_1_2' does not depend on any axioms
+'Kagome.Local29.hop_2_25' does not depend on any axioms
+'Kagome.Local29.pair_2_25' does not depend on any axioms
+'Kagome.Local29.hop_25_17' does not depend on any axioms
+'Kagome.Local29.pair_25_17' does not depend on any axioms
+'Kagome.Local29.hop_17_16' does not depend on any axioms
+'Kagome.Local29.pair_17_16' does not depend on any axioms
+'Kagome.Local29.hop_16_25' does not depend on any axioms
+'Kagome.Local29.pair_16_25' does not depend on any axioms
+'Kagome.Local29.hop_12_27' does not depend on any axioms
+'Kagome.Local29.pair_12_27' does not depend on any axioms
+'Kagome.Local29.hop_27_17' does not depend on any axioms
+'Kagome.Local29.pair_27_17' does not depend on any axioms
+'Kagome.Local29.hop_17_12' does not depend on any axioms
+'Kagome.Local29.pair_17_12' does not depend on any axioms
+'Kagome.Local29.hop_12_28' does not depend on any axioms
+'Kagome.Local29.pair_12_28' does not depend on any axioms
+'Kagome.Local29.hop_28_13' does not depend on any axioms
+'Kagome.Local29.pair_28_13' does not depend on any axioms
+'Kagome.Local29.hop_13_12' does not depend on any axioms
+'Kagome.Local29.pair_13_12' does not depend on any axioms
+'Kagome.Local29.hop_21_22' does not depend on any axioms
+'Kagome.Local29.pair_21_22' does not depend on any axioms
+'Kagome.Local29.hop_22_28' does not depend on any axioms
+'Kagome.Local29.pair_22_28' does not depend on any axioms
+'Kagome.Local29.hop_28_21' does not depend on any axioms
+'Kagome.Local29.pair_28_21' does not depend on any axioms
+'Kagome.Local29.hop_21_20' does not depend on any axioms
+'Kagome.Local29.pair_21_20' does not depend on any axioms
+'Kagome.Local29.hop_19_20' does not depend on any axioms
+'Kagome.Local29.pair_19_20' does not depend on any axioms
+'Kagome.Local29.hop_5_4' does not depend on any axioms
+'Kagome.Local29.pair_5_4' does not depend on any axioms
+'Kagome.Local29.hop_5_0' does not depend on any axioms
+'Kagome.Local29.pair_5_0' does not depend on any axioms
+'Kagome.Local29.hop_0_24' does not depend on any axioms
+'Kagome.Local29.pair_0_24' does not depend on any axioms
+'Kagome.Local29.hop_24_1' does not depend on any axioms
+'Kagome.Local29.pair_24_1' does not depend on any axioms
+'Kagome.Local29.hop_1_0' does not depend on any axioms
+'Kagome.Local29.pair_1_0' does not depend on any axioms
+'Kagome.Local29.hop_9_10' does not depend on any axioms
+'Kagome.Local29.pair_9_10' does not depend on any axioms
+'Kagome.Local29.hop_10_24' does not depend on any axioms
+'Kagome.Local29.pair_10_24' does not depend on any axioms
+'Kagome.Local29.hop_24_9' does not depend on any axioms
+'Kagome.Local29.pair_24_9' does not depend on any axioms
+'Kagome.Local29.hop_9_8' does not depend on any axioms
+'Kagome.Local29.pair_9_8' does not depend on any axioms
+'Kagome.Local29.hop_8_27' does not depend on any axioms
+'Kagome.Local29.pair_8_27' does not depend on any axioms
+'Kagome.Local29.hop_27_9' does not depend on any axioms
+'Kagome.Local29.pair_27_9' does not depend on any axioms
+'Kagome.Local29.hop_26_7' does not depend on any axioms
+'Kagome.Local29.pair_26_7' does not depend on any axioms
+'Kagome.Local29.hop_7_8' does not depend on any axioms
+'Kagome.Local29.pair_7_8' does not depend on any axioms
+'Kagome.Local29.hop_8_26' does not depend on any axioms
+'Kagome.Local29.pair_8_26' does not depend on any axioms
+'Kagome.Local29.hop_26_23' does not depend on any axioms
+'Kagome.Local29.pair_26_23' does not depend on any axioms
+'Kagome.Local29.hop_23_22' does not depend on any axioms
+'Kagome.Local29.pair_23_22' does not depend on any axioms
+'Kagome.Local29.hop_22_26' does not depend on any axioms
+'Kagome.Local29.pair_22_26' does not depend on any axioms
+'Kagome.Local29.hop_23_18' does not depend on any axioms
+'Kagome.Local29.pair_23_18' does not depend on any axioms
+'Kagome.Local29.hop_19_18' does not depend on any axioms
+'Kagome.Local29.pair_19_18' does not depend on any axioms
+'Kagome.Local29.hop_11_10' does not depend on any axioms
+'Kagome.Local29.pair_11_10' does not depend on any axioms
+'Kagome.Local29.hop_11_6' does not depend on any axioms
+'Kagome.Local29.pair_11_6' does not depend on any axioms
+'Kagome.Local29.hop_7_6' does not depend on any axioms
+'Kagome.Local29.pair_7_6' does not depend on any axioms
+'Kagome.Local29.entries' does not depend on any axioms
+'Kagome.Local29.length_entries' depends on axioms: [propext]
+'Kagome.Local29.present' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.indexOfWord' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.no_entry' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.omitted' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.index_lt' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.indexed' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.earlier' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.index_strict' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.schedule' does not depend on any axioms
+'Kagome.Local29.emptyNode' does not depend on any axioms
+'Kagome.Local29.tip' does not depend on any axioms
+'Kagome.Local29.testShape' depends on axioms: [propext]
+'Kagome.Local29.branch' depends on axioms: [propext]
+'Kagome.Local29.allow' depends on axioms: [propext]
+'Kagome.Local29.block_high' depends on axioms: [propext]
+'Kagome.Local29.bit' does not depend on any axioms
+'Kagome.Local29.mask' does not depend on any axioms
+'Kagome.Local29.row' does not depend on any axioms
+'Kagome.Local29.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.row_order' does not depend on any axioms
+'Kagome.Local29.encodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.irreflexive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.include_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.shape00000000000' depends on axioms: [propext]
+'Kagome.Local29.shape00000000001' depends on axioms: [propext]
+'Kagome.Local29.shape0000000000' depends on axioms: [propext]
+'Kagome.Local29.shape0000000001' depends on axioms: [propext]
+'Kagome.Local29.shape000000000' depends on axioms: [propext]
+'Kagome.Local29.shape000000001' depends on axioms: [propext]
+'Kagome.Local29.shape00000000' depends on axioms: [propext]
+'Kagome.Local29.shape00000001' depends on axioms: [propext]
+'Kagome.Local29.shape0000000' depends on axioms: [propext]
+'Kagome.Local29.shape0000001' depends on axioms: [propext]
+'Kagome.Local29.shape000000' depends on axioms: [propext]
+'Kagome.Local29.shape000001000' depends on axioms: [propext]
+'Kagome.Local29.shape000001001' depends on axioms: [propext]
+'Kagome.Local29.shape00000100' depends on axioms: [propext]
+'Kagome.Local29.shape00000101' depends on axioms: [propext]
+'Kagome.Local29.shape0000010' depends on axioms: [propext]
+'Kagome.Local29.shape0000011' depends on axioms: [propext]
+'Kagome.Local29.shape000001' depends on axioms: [propext]
+'Kagome.Local29.shape00000' depends on axioms: [propext]
+'Kagome.Local29.shape000010000' depends on axioms: [propext]
+'Kagome.Local29.shape000010001' depends on axioms: [propext]
+'Kagome.Local29.shape00001000' depends on axioms: [propext]
+'Kagome.Local29.shape00001001' depends on axioms: [propext]
+'Kagome.Local29.shape0000100' depends on axioms: [propext]
+'Kagome.Local29.shape0000101' depends on axioms: [propext]
+'Kagome.Local29.shape000010' depends on axioms: [propext]
+'Kagome.Local29.shape00001' depends on axioms: [propext]
+'Kagome.Local29.shape0000' depends on axioms: [propext]
+'Kagome.Local29.shape000100000' depends on axioms: [propext]
+'Kagome.Local29.shape000100001' depends on axioms: [propext]
+'Kagome.Local29.shape00010000' depends on axioms: [propext]
+'Kagome.Local29.shape00010001' depends on axioms: [propext]
+'Kagome.Local29.shape0001000' depends on axioms: [propext]
+'Kagome.Local29.shape0001001' depends on axioms: [propext]
+'Kagome.Local29.shape000100' depends on axioms: [propext]
+'Kagome.Local29.shape000101' depends on axioms: [propext]
+'Kagome.Local29.shape00010' depends on axioms: [propext]
+'Kagome.Local29.shape0001' depends on axioms: [propext]
+'Kagome.Local29.shape000' depends on axioms: [propext]
+'Kagome.Local29.shape00100000' depends on axioms: [propext]
+'Kagome.Local29.shape00100001' depends on axioms: [propext]
+'Kagome.Local29.shape0010000' depends on axioms: [propext]
+'Kagome.Local29.shape0010001' depends on axioms: [propext]
+'Kagome.Local29.shape001000' depends on axioms: [propext]
+'Kagome.Local29.shape001001' depends on axioms: [propext]
+'Kagome.Local29.shape00100' depends on axioms: [propext]
+'Kagome.Local29.shape00101' depends on axioms: [propext]
+'Kagome.Local29.shape0010' depends on axioms: [propext]
+'Kagome.Local29.shape001' depends on axioms: [propext]
+'Kagome.Local29.shape00' depends on axioms: [propext]
+'Kagome.Local29.shape0100000' depends on axioms: [propext]
+'Kagome.Local29.shape0100001' depends on axioms: [propext]
+'Kagome.Local29.shape010000' depends on axioms: [propext]
+'Kagome.Local29.shape010001' depends on axioms: [propext]
+'Kagome.Local29.shape01000' depends on axioms: [propext]
+'Kagome.Local29.shape01001' depends on axioms: [propext]
+'Kagome.Local29.shape0100' depends on axioms: [propext]
+'Kagome.Local29.shape0101' depends on axioms: [propext]
+'Kagome.Local29.shape010' depends on axioms: [propext]
+'Kagome.Local29.shape01' depends on axioms: [propext]
+'Kagome.Local29.shape0' depends on axioms: [propext]
+'Kagome.Local29.shape10000000' depends on axioms: [propext]
+'Kagome.Local29.shape10000001' depends on axioms: [propext]
+'Kagome.Local29.shape1000000' depends on axioms: [propext]
+'Kagome.Local29.shape1000001' depends on axioms: [propext]
+'Kagome.Local29.shape100000' depends on axioms: [propext]
+'Kagome.Local29.shape10000' depends on axioms: [propext]
+'Kagome.Local29.shape10001' depends on axioms: [propext]
+'Kagome.Local29.shape1000' depends on axioms: [propext]
+'Kagome.Local29.shape1001' depends on axioms: [propext]
+'Kagome.Local29.shape100' depends on axioms: [propext]
+'Kagome.Local29.shape101' depends on axioms: [propext]
+'Kagome.Local29.shape10' depends on axioms: [propext]
+'Kagome.Local29.shape1' depends on axioms: [propext]
+'Kagome.Local29.shape' depends on axioms: [propext]
+'Kagome.Local29.skip_insert' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.none_left' depends on axioms: [propext]
+'Kagome.Local29.branches' depends on axioms: [propext]
+'Kagome.Local29.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.exists_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.compare_words' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.unique_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.bonds' does not depend on any axioms
+'Kagome.Local29.amplitudes' depends on axioms: [propext, Quot.sound]
+'Kagome.Local29.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.xxz_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.xxz_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.table_shape' depends on axioms: [propext]
+'Kagome.Local29.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.outside_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.Allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.present_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.in_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.rank_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.lexicographic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Local29.table_length' depends on axioms: [propext]
+'Kagome.Local29.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]

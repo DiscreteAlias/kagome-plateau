@@ -62,7 +62,10 @@ KEY = {"Kagome.Guide.uniformFromModel", "Kagome.Guide.oneExtraFromModel",
        "Kagome.Variational.Certificate", "Kagome.Variational.finiteWidth",
        "Kagome.Variational.bulkWidth", "Kagome.Variational.both_widths",
        "Kagome.Variational.frozen_star", "Kagome.Variational.energy_join",
-       "Kagome.Variational.heisenberg_if", "Kagome.Variational.xxz_if"}
+       "Kagome.Variational.heisenberg_if", "Kagome.Variational.xxz_if",
+       "Kagome.Local29.witness", "Kagome.Local29.numbering", "Kagome.Local29.lookup",
+       "Kagome.Local29.rank_bijective", "Kagome.Local29.sums", "Kagome.Local29.certified",
+       "Kagome.Local29.xxz_upper", "Kagome.Local29.xxz_closed"}
 
 
 def require(ok, msg):
@@ -235,9 +238,15 @@ def main():
         if args.verbose:
             print(observed, end="")
         print("PASS  External 29-site calculations match records/width.txt.")
+        table = run(sys.executable, "certificate_check.py", "--compiled", capture=True)
+        require(table == (ROOT / "records/certificate.txt").read_text(encoding="utf-8"),
+                "witness comparison differs from records/certificate.txt")
+        if args.verbose:
+            print(table, end="")
+        print("PASS  Compiled Lean witness and ordered signed coefficients match the original.")
     print("Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.")
     print("       Open rectangles as both sides grow. No exact ground-space count claimed.")
-    print("       The 29-site upper bounds are conditional on the integer certificates.")
+    print("       XXZ width below 0.308 for Delta > -1/2. The tighter 0.210 bound at Delta = 1 remains conditional.")
 
 
 if __name__ == "__main__":

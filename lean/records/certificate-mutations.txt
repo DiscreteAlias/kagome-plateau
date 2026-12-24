@@ -1,0 +1,5 @@
+PASS  countWords rejected a changed witness (delete a zero leaf without changing the norm).
+PASS  normRow rejected a changed witness (change its amplitude from zero to one).
+PASS  index_strict rejected a changed proof (reverse lexicographic order).
+PASS  bonds rejected a changed proof (substitute another zero pair row).
+PASS  xxz_upper rejected a changed proof (tighten the decimal comparison past the witness).

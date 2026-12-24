@@ -13,7 +13,7 @@ The most useful checks involve the meaning of the hypotheses and observables. A 
 
 ## Next step for the 29-site upper bound
 
-Discharge both finite integer premises of [the conditional width results](Kagome/Variational/Result.lean). Start with the [no-pair vector](width29/nonadjacent.i16.gz). Prove that its indexing agrees with the original five-subset order and that omitted adjacent configurations contribute zero. Then prove the three [integer sums](Kagome/Variational/Integer.lean). The [guide](VARIATIONAL.md) gives the geometry and verification boundary.
+The [nonadjacent certificate](CERTIFICATE.md) is complete. Next, discharge `heisenberg_if` in [Result](Kagome/Variational/Result.lean) using the [118,755-entry Heisenberg vector](width29/heisenberg.i16.gz). Its table contains every five-subset. The general contraction theorem, site ordering, exterior proof and bond schedule apply unchanged. The pair sum is positive for this vector, so all three sums must be recomputed. Split the large tree into smaller prefix subtrees if needed to limit memory, keeping the prefix cross terms in the hopping calculation.
 
 ## Separate question about the ground space
 

@@ -1507,3 +1507,31 @@ set_option pp.funBinderTypes true
 #check Kagome.Variational.both_widths
 #check Kagome.Variational.heisenberg_if
 #check Kagome.Variational.xxz_if
+
+-- 29-site integer certificate and indexing
+#print Kagome.Local29.positions
+#print Kagome.Local29.mode
+#print Kagome.Local29.Layout
+#check Kagome.Local29.contraction
+#check Kagome.Local29.Layout.norm
+#check Kagome.Local29.Layout.hop
+#check Kagome.Local29.Layout.pair
+#check Kagome.Local29.outward
+#check Kagome.Local29.geometry
+#check Kagome.Local29.Batch.physical
+#check Kagome.Local29.witness
+#check Kagome.Local29.table_length
+#print Kagome.Local29.Valid
+#print Kagome.Local29.adjacent
+#check Kagome.Local29.encodes
+#check Kagome.Local29.covered
+#check Kagome.Local29.outside_table
+#check Kagome.Local29.rank_bijective
+#check Kagome.Local29.numbering
+#check Kagome.Local29.lexicographic
+#check Kagome.Local29.lookup
+#print Kagome.Local29.amplitudes
+#check Kagome.Local29.sums
+#check Kagome.Local29.certified
+#check Kagome.Local29.xxz_upper
+#check Kagome.Local29.xxz_closed

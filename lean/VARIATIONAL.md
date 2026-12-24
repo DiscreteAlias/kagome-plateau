@@ -1,12 +1,12 @@
 # The 29-site upper bound in Lean
 
-**Status.** The shared-spin identities, product-state energies, geometry, embedding, and reduction of the finite and bulk widths to a fixed integer calculation are proved in Lean. Each numerical upper bound still takes one explicit `Certificate` hypothesis. The external checks below reproduce the required data. No external calculation is admitted as a theorem.
+**Status.** The [nonadjacent witness](CERTIFICATE.md) now gives a Lean proof of the XXZ upper bound below $0.308$ without a numerical premise. The sharper Heisenberg estimate below $0.210$ still has one explicit `Certificate` hypothesis. External programs check the provenance of the compiled data and reproduce both sets of integer sums.
 
 The starting point is the [four-page note and original vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1). The 29-site trial was motivated by [Kou Misaki’s suggestion in Section 9](https://hexagonmath.org/pdf/2612.06198v1#page=33). The [bulk existence proof](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/v0.9.1) is unchanged. This branch uses the same Lean 4.24.0 toolchain and Mathlib revision. Development used AI assistance.
 
 ## Fast review
 
-Start with [Result.lean](Kagome/Variational/Result.lean). Its last two theorems begin with an explicit premise. [Integer.lean](Kagome/Variational/Integer.lean) defines the integers in that premise. Read [Width.lean](Kagome/Variational/Width.lean) to check the ground energy, reference line, supremum, and sequence of sizes.
+Start with [the certified XXZ theorem](Kagome/Certificate/Result.lean). The [general reduction](Kagome/Variational/Result.lean) accepts a certificate for either vector. [Integer.lean](Kagome/Variational/Integer.lean) defines the three sums. Read [Width.lean](Kagome/Variational/Width.lean) to check the ground energy, reference line, supremum, and sequence of sizes.
 
 Run these commands in `lean/`. The standalone integer calculation uses Python 3.10+ and the standard library.
 
@@ -89,15 +89,15 @@ $$
 
 [Width.lean](Kagome/Variational/Width.lean) takes the minimum over the full normalized complex spin space and proves it agrees with the supremum of all quadratic lower bounds. For every $L=3(n+3)$, one block excludes finite agreement at any $\mu>\varepsilon$. On even sides [Tile.lean](Kagome/Variational/Tile.lean) uses the four distinct parity classes of the center offsets to tile with $m=V/36$ blocks. The ground energy minus the reference, divided by $V$, is then at most $(\varepsilon-\mu)/36<0$ on arbitrarily large sides. Convergence to zero along the full sequence is impossible. No assumption about convexity, sector gaps or existence of a limit at other offsets is needed.
 
-## 5. The remaining obligation
+## 5. The two integer witnesses
 
-The only numerical hypothesis in each endpoint theorem is the existence of one integer coefficient function with all three indicated sums. The support and five-flip restriction are built into `coeff5`. The 72 bond entries are summed before using the zeros outside the patch. $D$ sums squared amplitudes over five-site subsets. $T$ uses four spectators and the two possible occupied endpoints of a bond, counting the swap once. $P$ sums squared amplitudes over occupied pairs. The quotient is $(5D+T+\Delta P)/D$.
+The reduction needs one integer coefficient function with all three indicated sums. The support and five-flip restriction are built into `coeff5`. All 72 bond terms are represented, including the terms that vanish outside the patch. $D$ sums squared amplitudes over five-site subsets. $T$ uses four spectators and the two possible occupied endpoints of a bond, counting the swap once. $P$ sums squared amplitudes over occupied pairs. The quotient is $(5D+T+\Delta P)/D$.
 
-| Original witness | $D$ | $T$ | $P$ | Conditional conclusion |
+| Original witness | $D$ | $T$ | $P$ | Conclusion and Lean status |
 |---|---:|---:|---:|---|
-| Heisenberg | 24,209,798,462 | −117,005,909,084 | 1,037,375,469 | $\max(w_L(1),w(1))\le5080458695/24209798462<0.210$ |
-| No adjacent pair | 19,423,135,533 | −91,148,538,298 | 0 | $\max(w_L(\Delta),w(\Delta))\le5967139367/19423135533<0.308$ for $\Delta>-1/2$ |
+| Heisenberg (conditional) | 24,209,798,462 | −117,005,909,084 | 1,037,375,469 | $\max(w_L(1),w(1))\le5080458695/24209798462<0.210$ |
+| No adjacent pair (proved) | 19,423,135,533 | −91,148,538,298 | 0 | $\max(w_L(\Delta),w(\Delta))\le5967139367/19423135533<0.308$ for $\Delta>-1/2$ |
 
 [width_check.py](width_check.py) verifies the two compressed input digests and evaluates these sums directly. Files under [width29](width29/) are byte copies of the two `original/` files in `width-29-v1`. The order consists of the centers $0,a,b,a+b$, each with the six entries in `ring` order, then the five entries in `bridges` order. Signed little-endian 16-bit amplitudes follow lexicographic five-subsets. The second file omits adjacent pairs, whose coefficients are zero.
 
-To discharge the hypotheses, define this ordering as a bijection in Lean, give the integer amplitudes as checked data, then certify the three sums in small disjoint batches. In particular the hopping proof must identify the two five-subsets for every four-spectator row. A digest check alone cannot establish those equalities. The sharper alternative vectors in the note are outside this package.
+For the nonadjacent vector, [Order](Kagome/Certificate/Order.lean) proves the indexing bijection and [Result](Kagome/Certificate/Result.lean) supplies the certificate. The [walkthrough](CERTIFICATE.md) explains the high-first traversal, the four-spectator identity and the relation to the distributed bytes. The sharper alternative vectors in the note are outside this package.
