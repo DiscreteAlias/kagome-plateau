@@ -1,0 +1,6 @@
+PASS  All 118,755 five-subsets and signed amplitudes, including 14,296 zeros.
+PASS  Compiled stateTree matches every entry of heisenberg.i16.gz.
+PASS  All 44 swaps and 44 pair rows match the signed and residue targets.
+PASS  D=24209798462, T=-117005909084, P=1037375469.
+PASS  Direct sum of all 24 triangle forms gives twice the energy numerator 10160917390.
+PASS  5080458695/24209798462 < 210/1000. Cross-product margin 3598982020.

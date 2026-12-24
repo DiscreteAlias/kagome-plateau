@@ -1,0 +1,7 @@
+PASS  chunk11 rejected a modified table (change the first nonzero amplitude).
+PASS  chunk11 rejected a modified table (remove an allowed adjacent configuration).
+PASS  lift_residue rejected a changed proof (allow a full modulus of ambiguity).
+PASS  bonds rejected a changed proof (misread a negative hopping residue).
+PASS  sums rejected a changed proof (ignore the pair contribution).
+PASS  heisenberg_upper rejected a changed proof (claim less than 0.2098).
+PASS  two_witnesses rejected a changed proof (drop anisotropy dependence).

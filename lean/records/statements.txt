@@ -5038,3 +5038,1061 @@ Kagome.Pauli.spin_half_plateau {T : Type} [AddCommGroup T] [Fintype T] [Decidabl
                   ((Kagome.Spin.bra ψ) ((Kagome.Pauli.totalZ T) ψ)).re /
                       (↑(Fintype.card (Kagome.Projection.Periodic.Site T)) / 2) =
                     7 / 9
+def Kagome.Variational.Frozen : {E : Type} → E → Kagome.Spin.State E → Prop :=
+fun {E : Type} (f : E) (ψ : Kagome.Spin.State E) => ∀ (w : Finset E), f ∈ w → ψ w = 0
+Kagome.Variational.Frozen.raise_zero {E : Type} [DecidableEq E] {f : E} {ψ : Kagome.Spin.State E}
+  (h : Kagome.Variational.Frozen f ψ) : (Kagome.Spin.raise f) ψ = 0
+Kagome.Variational.Frozen.z_up {E : Type} [DecidableEq E] {f : E} {ψ : Kagome.Spin.State E}
+  (h : Kagome.Variational.Frozen f ψ) : (Kagome.Spin.sz f) ψ = (1 / 2) • ψ
+def Kagome.Variational.transverse : {E : Type} → [DecidableEq E] → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (i j : E) => Kagome.Spin.sx i * Kagome.Spin.sx j + Kagome.Spin.sy i * Kagome.Spin.sy j
+def Kagome.Variational.bond : {E : Type} → [DecidableEq E] → ℝ → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (Δ : ℝ) (i j : E) =>
+  Kagome.Variational.transverse i j + ↑Δ • (Kagome.Spin.sz i * Kagome.Spin.sz j)
+def Kagome.Variational.interaction : {E : Type} → [DecidableEq E] → ℝ → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (Δ : ℝ) (i j : E) =>
+  Kagome.Variational.transverse i j + ↑Δ • (Kagome.Spin.number i * Kagome.Spin.number j)
+Kagome.Variational.bond_one {E : Type} [DecidableEq E] (i j : E) :
+  Kagome.Variational.bond 1 i j = Kagome.Spin.exchange i j
+Kagome.Variational.bond_expand {E : Type} [DecidableEq E] (Δ : ℝ) (i j : E) :
+  Kagome.Variational.bond Δ i j =
+    Kagome.Variational.interaction Δ i j + (↑Δ / 4) • 1 - (↑Δ / 2) • (Kagome.Spin.number i + Kagome.Spin.number j)
+Kagome.Variational.transverse_element {E : Type} [DecidableEq E] {f j : E} [Fintype E] (ne : f ≠ j)
+  (ψ φ : Kagome.Spin.State E) :
+  (Kagome.Spin.bra ψ) ((Kagome.Variational.transverse f j) φ) =
+    1 / 2 *
+      ((Kagome.Spin.bra ((Kagome.Spin.raise j) ψ)) ((Kagome.Spin.raise f) φ) +
+        (Kagome.Spin.bra ((Kagome.Spin.raise f) ψ)) ((Kagome.Spin.raise j) φ))
+Kagome.Variational.Frozen.transverse_zero {E : Type} [DecidableEq E] {f j : E} {ψ φ : Kagome.Spin.State E} [Fintype E]
+  (h : Kagome.Variational.Frozen f ψ) (k : Kagome.Variational.Frozen f φ) (ne : f ≠ j) :
+  (Kagome.Spin.bra ψ) ((Kagome.Variational.transverse f j) φ) = 0
+Kagome.Variational.Frozen.longitudinal {E : Type} [DecidableEq E] {f : E} {ψ : Kagome.Spin.State E} [Fintype E]
+  (h : Kagome.Variational.Frozen f ψ) (j : E) (φ : Kagome.Spin.State E) :
+  (Kagome.Spin.bra ψ) ((Kagome.Spin.sz f * Kagome.Spin.sz j) φ) = 1 / 2 * (Kagome.Spin.bra ψ) ((Kagome.Spin.sz j) φ)
+Kagome.Variational.Frozen.bond_element {E : Type} [DecidableEq E] {f j : E} {ψ φ : Kagome.Spin.State E} [Fintype E]
+  (h : Kagome.Variational.Frozen f ψ) (k : Kagome.Variational.Frozen f φ) (ne : f ≠ j) (Δ : ℝ) :
+  (Kagome.Spin.bra ψ) ((Kagome.Variational.bond Δ f j) φ) = ↑Δ / 2 * (Kagome.Spin.bra ψ) ((Kagome.Spin.sz j) φ)
+Kagome.Variational.Frozen.field {E : Type} [DecidableEq E] {f : E} {ψ : Kagome.Spin.State E} [Fintype E]
+  (h : Kagome.Variational.Frozen f ψ) : (Kagome.Spin.bra ψ) ((Kagome.Spin.sz f) ψ) = 1 / 2 * ↑(Kagome.Spin.mass ψ)
+Kagome.Variational.interaction_element {E : Type} [DecidableEq E] {f j : E} [Fintype E] (ne : f ≠ j) (Δ : ℝ)
+  (ψ : Kagome.Spin.State E) :
+  (Kagome.Spin.bra ψ) ((Kagome.Variational.interaction Δ f j) ψ) =
+    1 / 2 *
+        ((Kagome.Spin.bra ((Kagome.Spin.raise j) ψ)) ((Kagome.Spin.raise f) ψ) +
+          (Kagome.Spin.bra ((Kagome.Spin.raise f) ψ)) ((Kagome.Spin.raise j) ψ)) +
+      ↑Δ * (Kagome.Spin.bra ((Kagome.Spin.number f) ψ)) ((Kagome.Spin.number j) ψ)
+def Kagome.Variational.On : {E : Type} → Finset E → Kagome.Spin.State E → Prop :=
+fun {E : Type} (S : Finset E) (ψ : Kagome.Spin.State E) => ∀ (w : Finset E), ψ w ≠ 0 → w ⊆ S
+Kagome.Variational.On.frozen {E : Type} {S : Finset E} {ψ : Kagome.Spin.State E} (a : Kagome.Variational.On S ψ) {i : E}
+  (out : i ∉ S) : Kagome.Variational.Frozen i ψ
+Kagome.Variational.On.raise {E : Type} [DecidableEq E] {S : Finset E} {ψ : Kagome.Spin.State E}
+  (a : Kagome.Variational.On S ψ) (i : E) : Kagome.Variational.On S ((Kagome.Spin.raise i) ψ)
+Kagome.Variational.On.number {E : Type} [DecidableEq E] {S : Finset E} {ψ : Kagome.Spin.State E}
+  (a : Kagome.Variational.On S ψ) (i : E) : Kagome.Variational.On S ((Kagome.Spin.number i) ψ)
+def Kagome.Variational.join : {E : Type} →
+  [DecidableEq E] → Finset E → Kagome.Spin.State E → Kagome.Spin.State E → Kagome.Spin.State E :=
+fun {E : Type} [DecidableEq E] (S : Finset E) (ψ φ : Kagome.Spin.State E) (w : Finset E) => ψ (w ∩ S) * φ (w \ S)
+Kagome.Variational.join_on {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E}
+  (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) :
+  Kagome.Variational.On (S ∪ T) (Kagome.Variational.join S ψ φ)
+Kagome.Variational.join_sector {E : Type} [DecidableEq E] {ψ φ : Kagome.Spin.State E} {k l : ℕ}
+  (a : Kagome.Spin.Sector k ψ) (b : Kagome.Spin.Sector l φ) (S : Finset E) :
+  Kagome.Spin.Sector (k + l) (Kagome.Variational.join S ψ φ)
+Kagome.Variational.join_comm {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} (d : Disjoint S T)
+  (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) :
+  Kagome.Variational.join S ψ φ = Kagome.Variational.join T φ ψ
+Kagome.Variational.join_raise {E : Type} [DecidableEq E] {S : Finset E} {i : E} (m : i ∈ S)
+  (ψ φ : Kagome.Spin.State E) :
+  (Kagome.Spin.raise i) (Kagome.Variational.join S ψ φ) = Kagome.Variational.join S ((Kagome.Spin.raise i) ψ) φ
+Kagome.Variational.join_number {E : Type} [DecidableEq E] {S : Finset E} {i : E} (m : i ∈ S)
+  (ψ φ : Kagome.Spin.State E) :
+  (Kagome.Spin.number i) (Kagome.Variational.join S ψ φ) = Kagome.Variational.join S ((Kagome.Spin.number i) ψ) φ
+Kagome.Variational.bra_on {E : Type} {S : Finset E} {ψ : Kagome.Spin.State E} [Fintype E]
+  (a : Kagome.Variational.On S ψ) (φ : Kagome.Spin.State E) :
+  (Kagome.Spin.bra ψ) φ = ∑ w ∈ S.powerset, (starRingEnd ℂ) (ψ w) * φ w
+Kagome.Variational.bra_join {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} [Fintype E]
+  (d : Disjoint S T) (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) (x y : Kagome.Spin.State E) :
+  (Kagome.Spin.bra (Kagome.Variational.join S ψ φ)) (Kagome.Variational.join S x y) =
+    (Kagome.Spin.bra ψ) x * (Kagome.Spin.bra φ) y
+Kagome.Variational.mass_join {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} [Fintype E]
+  (d : Disjoint S T) (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) :
+  Kagome.Spin.mass (Kagome.Variational.join S ψ φ) = Kagome.Spin.mass ψ * Kagome.Spin.mass φ
+Kagome.Variational.Frozen.number_zero {E : Type} [DecidableEq E] {ψ : Kagome.Spin.State E} {i : E}
+  (h : Kagome.Variational.Frozen i ψ) : (Kagome.Spin.number i) ψ = 0
+Kagome.Variational.off_raise {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} {i : E}
+  (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) (out : i ∉ T) :
+  (Kagome.Spin.raise i) (Kagome.Variational.join S ψ φ) = Kagome.Variational.join S ((Kagome.Spin.raise i) ψ) φ
+Kagome.Variational.off_number {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} {i : E}
+  (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) (out : i ∉ T) :
+  (Kagome.Spin.number i) (Kagome.Variational.join S ψ φ) = Kagome.Variational.join S ((Kagome.Spin.number i) ψ) φ
+Kagome.Variational.Frozen.interaction_zero {E : Type} [DecidableEq E] {ψ : Kagome.Spin.State E} {i j : E} [Fintype E]
+  (h : Kagome.Variational.Frozen i ψ) (ne : i ≠ j) (Δ : ℝ) :
+  (Kagome.Spin.bra ψ) ((Kagome.Variational.interaction Δ i j) ψ) = 0
+Kagome.Variational.off_interaction {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} {i j : E}
+  [Fintype E] (d : Disjoint S T) (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) (x : i ∉ T) (y : j ∉ T)
+  (ne : i ≠ j) (Δ : ℝ) :
+  (Kagome.Spin.bra (Kagome.Variational.join S ψ φ))
+      ((Kagome.Variational.interaction Δ i j) (Kagome.Variational.join S ψ φ)) =
+    (Kagome.Spin.bra ψ) ((Kagome.Variational.interaction Δ i j) ψ) * ↑(Kagome.Spin.mass φ)
+Kagome.Variational.interaction_join {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} {i j : E}
+  [Fintype E] (d : Disjoint S T) (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ)
+  (sep : i ∉ S ∧ j ∉ S ∨ i ∉ T ∧ j ∉ T) (ne : i ≠ j) (Δ : ℝ) :
+  (Kagome.Spin.bra (Kagome.Variational.join S ψ φ))
+      ((Kagome.Variational.interaction Δ i j) (Kagome.Variational.join S ψ φ)) =
+    (Kagome.Spin.bra ψ) ((Kagome.Variational.interaction Δ i j) ψ) * ↑(Kagome.Spin.mass φ) +
+      (Kagome.Spin.bra φ) ((Kagome.Variational.interaction Δ i j) φ) * ↑(Kagome.Spin.mass ψ)
+Kagome.Variational.number_join {E : Type} [DecidableEq E] {S T : Finset E} {ψ φ : Kagome.Spin.State E} [Fintype E]
+  (d : Disjoint S T) (a : Kagome.Variational.On S ψ) (b : Kagome.Variational.On T φ) (i : E) :
+  (Kagome.Spin.bra (Kagome.Variational.join S ψ φ)) ((Kagome.Spin.number i) (Kagome.Variational.join S ψ φ)) =
+    (Kagome.Spin.bra ψ) ((Kagome.Spin.number i) ψ) * ↑(Kagome.Spin.mass φ) +
+      (Kagome.Spin.bra φ) ((Kagome.Spin.number i) φ) * ↑(Kagome.Spin.mass ψ)
+def Kagome.Variational.tri : {E : Type} → (E → E → Kagome.Spin.Op E) → E → E → E → Kagome.Spin.Op E :=
+fun {E : Type} (B : E → E → Kagome.Spin.Op E) (i j k : E) => B i j + B j k + B k i
+def Kagome.Variational.periodicSum : {T : Type} →
+  [AddCommGroup T] →
+    [Fintype T] →
+      T →
+        T →
+          (Kagome.Plateau.Spins T → Kagome.Plateau.Spins T → Kagome.Spin.Op (Kagome.Plateau.Spins T)) →
+            Kagome.Spin.Op (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] (u v : T)
+    (B : Kagome.Plateau.Spins T → Kagome.Plateau.Spins T → Kagome.Spin.Op (Kagome.Plateau.Spins T)) =>
+  ∑ f : Kagome.Plateau.Cells T,
+    Kagome.Variational.tri B (Kagome.Plateau.first v f) (Kagome.Plateau.second u f) (Kagome.Plateau.third f)
+def Kagome.Variational.xxz : {T : Type} →
+  [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → ℝ → ℝ → Kagome.Spin.Op (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ h : ℝ) =>
+  Kagome.Variational.periodicSum u v (Kagome.Variational.bond Δ) - ↑h • ∑ i : Kagome.Plateau.Spins T, Kagome.Spin.sz i
+def Kagome.Variational.relative : {T : Type} →
+  [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → ℝ → ℝ → Kagome.Spin.Op (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ h : ℝ) =>
+  Kagome.Variational.periodicSum u v (Kagome.Variational.interaction Δ) + ↑(h - 2 * Δ) • Kagome.Spin.flips
+def Kagome.Variational.polarized : (T : Type) → [Fintype T] → ℝ → ℝ → ℝ :=
+fun (T : Type) [Fintype T] (Δ h : ℝ) => ↑(Fintype.card (Kagome.Plateau.Spins T)) * (Δ - h) / 2
+def Kagome.Variational.cost : {T : Type} →
+  [AddCommGroup T] → [Fintype T] → [DecidableEq T] → T → T → ℝ → ℝ → Kagome.Spin.State (Kagome.Plateau.Spins T) → ℝ :=
+fun {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ h : ℝ)
+    (ψ : Kagome.Spin.State (Kagome.Plateau.Spins T)) =>
+  Kagome.Plateau.form (Kagome.Variational.relative u v Δ h) ψ
+Kagome.Variational.xxz_one {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (h : ℝ) :
+  Kagome.Variational.xxz u v 1 h = Kagome.Plateau.H u v 1 h
+Kagome.Variational.tri_expand {E : Type} (Δ : ℝ) [DecidableEq E] (i j k : E) :
+  Kagome.Variational.tri (Kagome.Variational.bond Δ) i j k =
+    Kagome.Variational.tri (Kagome.Variational.interaction Δ) i j k + (3 * ↑Δ / 4) • 1 -
+      ↑Δ • (Kagome.Spin.number i + Kagome.Spin.number j + Kagome.Spin.number k)
+Kagome.Variational.periodic_expand {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ : ℝ) :
+  Kagome.Variational.periodicSum u v (Kagome.Variational.bond Δ) =
+    Kagome.Variational.periodicSum u v (Kagome.Variational.interaction Δ) +
+        (↑(Fintype.card (Kagome.Plateau.Spins T)) * ↑Δ / 2) • 1 -
+      (2 * ↑Δ) • Kagome.Spin.flips
+Kagome.Variational.xxz_expand {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ h : ℝ) :
+  Kagome.Variational.xxz u v Δ h = Kagome.Variational.relative u v Δ h + ↑(Kagome.Variational.polarized T Δ h) • 1
+Kagome.Variational.xxz_form {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ h : ℝ)
+  (ψ : Kagome.Spin.State (Kagome.Plateau.Spins T)) :
+  Kagome.Plateau.form (Kagome.Variational.xxz u v Δ h) ψ =
+    Kagome.Variational.cost u v Δ h ψ + Kagome.Variational.polarized T Δ h * Kagome.Spin.mass ψ
+Kagome.Variational.cost_shift {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) (Δ h μ : ℝ) {k : ℕ}
+  {ψ : Kagome.Spin.State (Kagome.Plateau.Spins T)} (s : Kagome.Spin.Sector k ψ) :
+  Kagome.Variational.cost u v Δ (h - μ) ψ = Kagome.Variational.cost u v Δ h ψ - μ * ↑k * Kagome.Spin.mass ψ
+def Kagome.Variational.Factors : {E : Type} →
+  [DecidableEq E] → [Fintype E] → Finset E → Kagome.Spin.State E → Kagome.Spin.State E → Kagome.Spin.Op E → Prop :=
+fun {E : Type} [DecidableEq E] [Fintype E] (S : Finset E) (ψ φ : Kagome.Spin.State E) (A : Kagome.Spin.Op E) =>
+  Kagome.Plateau.form A (Kagome.Variational.join S ψ φ) =
+    Kagome.Plateau.form A ψ * Kagome.Spin.mass φ + Kagome.Plateau.form A φ * Kagome.Spin.mass ψ
+Kagome.Variational.from_element {E : Type} [DecidableEq E] [Fintype E] {S : Finset E} {ψ φ : Kagome.Spin.State E}
+  {A : Kagome.Spin.Op E}
+  (el :
+    (Kagome.Spin.bra (Kagome.Variational.join S ψ φ)) (A (Kagome.Variational.join S ψ φ)) =
+      (Kagome.Spin.bra ψ) (A ψ) * ↑(Kagome.Spin.mass φ) + (Kagome.Spin.bra φ) (A φ) * ↑(Kagome.Spin.mass ψ)) :
+  Kagome.Variational.Factors S ψ φ A
+Kagome.Variational.Factors.add {E : Type} [DecidableEq E] [Fintype E] {S : Finset E} {ψ φ : Kagome.Spin.State E}
+  {A B : Kagome.Spin.Op E} (a : Kagome.Variational.Factors S ψ φ A) (b : Kagome.Variational.Factors S ψ φ B) :
+  Kagome.Variational.Factors S ψ φ (A + B)
+Kagome.Variational.Factors.scale {E : Type} [DecidableEq E] [Fintype E] {S : Finset E} {ψ φ : Kagome.Spin.State E}
+  {A : Kagome.Spin.Op E} (a : Kagome.Variational.Factors S ψ φ A) (r : ℝ) : Kagome.Variational.Factors S ψ φ (↑r • A)
+Kagome.Variational.Factors.sum {E : Type} [DecidableEq E] [Fintype E] {S : Finset E} {ψ φ : Kagome.Spin.State E}
+  {I : Type} [Fintype I] {A : I → Kagome.Spin.Op E} (a : ∀ (i : I), Kagome.Variational.Factors S ψ φ (A i)) :
+  Kagome.Variational.Factors S ψ φ (∑ i : I, A i)
+def Kagome.Variational.Apart : {T : Type} →
+  [AddCommGroup T] → T → T → Finset (Kagome.Plateau.Spins T) → Finset (Kagome.Plateau.Spins T) → Prop :=
+fun {T : Type} [AddCommGroup T] (u v : T) (X Y : Finset (Kagome.Plateau.Spins T)) =>
+  ∀ (f : Kagome.Projection.Periodic.Face T) (i j : Kagome.Projection.Periodic.Site T),
+    (Kagome.Projection.Periodic.torus u v).onFace f i →
+      (Kagome.Projection.Periodic.torus u v).onFace f j → i ∈ X → j ∈ Y → False
+Kagome.Variational.Apart.disjoint {T : Type} [AddCommGroup T] {u v : T} {X Y : Finset (Kagome.Plateau.Spins T)}
+  (d : Kagome.Variational.Apart u v X Y) : Disjoint X Y
+Kagome.Variational.Apart.pair {T : Type} [AddCommGroup T] {u v : T} {X Y : Finset (Kagome.Plateau.Spins T)}
+  (d : Kagome.Variational.Apart u v X Y) {f : Kagome.Plateau.Cells T} {i j : Kagome.Plateau.Spins T}
+  (mi : (Kagome.Projection.Periodic.torus u v).onFace f i) (mj : (Kagome.Projection.Periodic.torus u v).onFace f j) :
+  i ∉ X ∧ j ∉ X ∨ i ∉ Y ∧ j ∉ Y
+Kagome.Variational.relative_factors {T : Type} [AddCommGroup T] {u v : T} {X Y : Finset (Kagome.Plateau.Spins T)}
+  {p r : Kagome.Spin.State (Kagome.Plateau.Spins T)} [DecidableEq T] [Fintype T] (Δ h : ℝ)
+  (d : Kagome.Variational.Apart u v X Y) (a : Kagome.Variational.On X p) (b : Kagome.Variational.On Y r) :
+  Kagome.Variational.Factors X p r (Kagome.Variational.relative u v Δ h)
+Kagome.Variational.cost_join {T : Type} [AddCommGroup T] {u v : T} {X Y : Finset (Kagome.Plateau.Spins T)}
+  {p r : Kagome.Spin.State (Kagome.Plateau.Spins T)} [DecidableEq T] [Fintype T] (Δ h : ℝ)
+  (d : Kagome.Variational.Apart u v X Y) (a : Kagome.Variational.On X p) (b : Kagome.Variational.On Y r)
+  (np : Kagome.Spin.mass p = 1) (nr : Kagome.Spin.mass r = 1) :
+  Kagome.Variational.cost u v Δ h (Kagome.Variational.join X p r) =
+    Kagome.Variational.cost u v Δ h p + Kagome.Variational.cost u v Δ h r
+Kagome.Variational.energy_join {T : Type} [AddCommGroup T] {u v : T} {X Y : Finset (Kagome.Plateau.Spins T)}
+  {p r : Kagome.Spin.State (Kagome.Plateau.Spins T)} [DecidableEq T] [Fintype T] (Δ h : ℝ)
+  (d : Kagome.Variational.Apart u v X Y) (a : Kagome.Variational.On X p) (b : Kagome.Variational.On Y r)
+  (np : Kagome.Spin.mass p = 1) (nr : Kagome.Spin.mass r = 1) :
+  Kagome.Plateau.form (Kagome.Variational.xxz u v Δ h) (Kagome.Variational.join X p r) =
+    Kagome.Plateau.form (Kagome.Variational.xxz u v Δ h) p + Kagome.Plateau.form (Kagome.Variational.xxz u v Δ h) r -
+      Kagome.Variational.polarized T Δ h
+Kagome.Variational.vacuum_on {E : Type} [DecidableEq E] : Kagome.Variational.On ∅ (Kagome.Spin.ket ∅)
+Kagome.Variational.vacuum_sector {E : Type} [DecidableEq E] : Kagome.Spin.Sector 0 (Kagome.Spin.ket ∅)
+Kagome.Variational.Apart.union {ι T : Type} [AddCommGroup T] {u v : T} {X : Finset (Kagome.Plateau.Spins T)}
+  {U : ι → Finset (Kagome.Plateau.Spins T)} {I : Finset ι} [DecidableEq T]
+  (d : ∀ i ∈ I, Kagome.Variational.Apart u v X (U i)) : Kagome.Variational.Apart u v X (I.biUnion U)
+Kagome.Variational.vacuum_cost {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] (Δ : ℝ) (u v : T) (h : ℝ) :
+  Kagome.Variational.cost u v Δ h (Kagome.Spin.ket ∅) = 0
+Kagome.Variational.assemble {ι T : Type} [AddCommGroup T] {u v : T} [DecidableEq T] [Fintype T] (Δ h : ℝ) (I : Finset ι)
+  (U : ι → Finset (Kagome.Plateau.Spins T)) (p : ι → Kagome.Spin.State (Kagome.Plateau.Spins T)) (k : ι → ℕ)
+  (apart : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Kagome.Variational.Apart u v (U i) (U j))
+  (onS : ∀ i ∈ I, Kagome.Variational.On (U i) (p i)) (unit : ∀ i ∈ I, Kagome.Spin.mass (p i) = 1)
+  (sec : ∀ i ∈ I, Kagome.Spin.Sector (k i) (p i)) :
+  ∃ (ψ : Kagome.Spin.State (Kagome.Plateau.Spins T)),
+    Kagome.Variational.On (I.biUnion U) ψ ∧
+      Kagome.Spin.mass ψ = 1 ∧
+        Kagome.Spin.Sector (∑ i ∈ I, k i) ψ ∧
+          Kagome.Variational.cost u v Δ h ψ = ∑ i ∈ I, Kagome.Variational.cost u v Δ h (p i) ∧
+            ∀ w ⊆ I.biUnion U, ψ w = ∏ i ∈ I, p i (w ∩ U i)
+Kagome.Variational.bond_swap {E : Type} [DecidableEq E] {i j : E} (Δ : ℝ) (ne : i ≠ j) :
+  Kagome.Variational.bond Δ i j = Kagome.Variational.bond Δ j i
+def Kagome.Variational.touching : {E : Type} → [DecidableEq E] → ℝ → E → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (Δ : ℝ) (e i j : E) => if i = e ∨ j = e then Kagome.Variational.bond Δ i j else 0
+def Kagome.Variational.diag : {T : Type} → T → Kagome.Plateau.Spins T :=
+fun {T : Type} (x : T) => Sum.inr (Sum.inr x)
+def Kagome.Variational.east : {T : Type} → T → Kagome.Plateau.Spins T :=
+fun {T : Type} (x : T) => Sum.inl x
+def Kagome.Variational.north : {T : Type} → T → Kagome.Plateau.Spins T :=
+fun {T : Type} (x : T) => Sum.inr (Sum.inl x)
+Kagome.Variational.diag_faces {T : Type} [AddCommGroup T] (u v x : T) (f : Kagome.Plateau.Cells T) :
+  (Kagome.Projection.Periodic.torus u v).onFace f (Kagome.Variational.diag x) ↔ f = (x, false) ∨ f = (x, true)
+Kagome.Variational.four_distinct {T : Type} [AddCommGroup T] (u v x : T) [DecidableEq T] (hu : u ≠ 0) (hv : v ≠ 0) :
+  {Kagome.Variational.east x, Kagome.Variational.north x, Kagome.Variational.east (x + v),
+        Kagome.Variational.north (x + u)}.card =
+    4
+Kagome.Variational.star_bonds {T : Type} (Δ : ℝ) [AddCommGroup T] (u v x : T) [DecidableEq T] [Fintype T] :
+  Kagome.Variational.periodicSum u v (Kagome.Variational.touching Δ (Kagome.Variational.diag x)) =
+    Kagome.Variational.bond Δ (Kagome.Variational.diag x) (Kagome.Variational.east x) +
+        Kagome.Variational.bond Δ (Kagome.Variational.diag x) (Kagome.Variational.north x) +
+      (Kagome.Variational.bond Δ (Kagome.Variational.diag x) (Kagome.Variational.east (x + v)) +
+        Kagome.Variational.bond Δ (Kagome.Variational.diag x) (Kagome.Variational.north (x + u)))
+Kagome.Variational.frozen_star {T : Type} (Δ : ℝ) [AddCommGroup T] (u v x : T) [DecidableEq T] [Fintype T]
+  {ψ φ : Kagome.Spin.State (Kagome.Plateau.Spins T)} (a : Kagome.Variational.Frozen (Kagome.Variational.diag x) ψ)
+  (b : Kagome.Variational.Frozen (Kagome.Variational.diag x) φ) :
+  (Kagome.Spin.bra ψ)
+      ((Kagome.Variational.periodicSum u v (Kagome.Variational.touching Δ (Kagome.Variational.diag x))) φ) =
+    ↑Δ / 2 *
+      ((Kagome.Spin.bra ψ) ((Kagome.Spin.sz (Kagome.Variational.east x)) φ) +
+          (Kagome.Spin.bra ψ) ((Kagome.Spin.sz (Kagome.Variational.north x)) φ) +
+        ((Kagome.Spin.bra ψ) ((Kagome.Spin.sz (Kagome.Variational.east (x + v))) φ) +
+          (Kagome.Spin.bra ψ) ((Kagome.Spin.sz (Kagome.Variational.north (x + u))) φ)))
+def Kagome.Variational.Corner : {T : Type} → [AddCommGroup T] → T → T → Kagome.Plateau.Cells T → T → Prop :=
+fun {T : Type} [AddCommGroup T] (u v : T) (f : Kagome.Plateau.Cells T) (x : T) =>
+  x = f.1 + u ∨ x = f.1 + v ∨ x = if f.2 = true then f.1 + u + v else f.1
+Kagome.Variational.corner_unique {T : Type} [AddCommGroup T] {u v : T} (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1)
+  (hv : χ v = -1) {f : Kagome.Plateau.Cells T} {p q : T} (a : Kagome.Variational.Corner u v f p)
+  (b : Kagome.Variational.Corner u v f q) (e : χ p = χ q) : p = q
+def Kagome.Variational.Guards : {T : Type} → [AddCommGroup T] → T → T → Finset T → Kagome.Plateau.Spins T → Prop :=
+fun {T : Type} [AddCommGroup T] (u v : T) (C : Finset T) (i : Kagome.Plateau.Spins T) =>
+  ∀ (f : Kagome.Projection.Periodic.Face T),
+    (Kagome.Projection.Periodic.torus u v).onFace f i → ∃ x ∈ C, Kagome.Variational.Corner u v f x
+def Kagome.Variational.Covers : {T : Type} →
+  [AddCommGroup T] → T → T → Finset T → Finset (Kagome.Plateau.Spins T) → Prop :=
+fun {T : Type} [AddCommGroup T] (u v : T) (C : Finset T) (X : Finset (Kagome.Plateau.Spins T)) =>
+  ∀ i ∈ X, Kagome.Variational.Guards u v C i
+Kagome.Variational.by_faces {T : Type} [AddCommGroup T] {u v : T} {C : Finset T} {i : Kagome.Plateau.Spins T} {p q : T}
+  (a : p ∈ C) (b : q ∈ C) (l : Kagome.Variational.Corner u v (Kagome.Projection.Periodic.up i, false) p)
+  (r : Kagome.Variational.Corner u v (Kagome.Projection.Periodic.down u v i, true) q) :
+  Kagome.Variational.Guards u v C i
+Kagome.Variational.separate {T : Type} [AddCommGroup T] {u v : T} {C D : Finset T}
+  {X Y : Finset (Kagome.Plateau.Spins T)} (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1)
+  (a : Kagome.Variational.Covers u v C X) (b : Kagome.Variational.Covers u v D Y) (d : Disjoint C D)
+  (same : ∀ p ∈ C, ∀ q ∈ D, χ p = χ q) : Kagome.Variational.Apart u v X Y
+def Kagome.Variational.ringSites : {T : Type} →
+  [AddCommGroup T] → [DecidableEq T] → T → T → T → Finset (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) =>
+  {Kagome.Variational.east x, Kagome.Variational.north x, Kagome.Variational.diag (x - u),
+    Kagome.Variational.east (x - u), Kagome.Variational.north (x - v), Kagome.Variational.diag (x - v)}
+def Kagome.Variational.stepA : {T : Type} → [AddCommGroup T] → T → T → T :=
+fun {T : Type} [AddCommGroup T] (u v : T) => u + v
+def Kagome.Variational.stepB : {T : Type} → [AddCommGroup T] → T → T → T :=
+fun {T : Type} [AddCommGroup T] (u v : T) => v - u + v
+def Kagome.Variational.centers : {T : Type} → [AddCommGroup T] → [DecidableEq T] → T → T → T → Finset T :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) =>
+  {x, x + Kagome.Variational.stepA u v, x + Kagome.Variational.stepB u v,
+    x + Kagome.Variational.stepA u v + Kagome.Variational.stepB u v}
+def Kagome.Variational.bridges : {T : Type} →
+  [AddCommGroup T] → [DecidableEq T] → T → T → T → Finset (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) =>
+  {Kagome.Variational.diag x, Kagome.Variational.east (x + v - u),
+    Kagome.Variational.east (x + Kagome.Variational.stepA u v + v - u), Kagome.Variational.north (x + v),
+    Kagome.Variational.diag (x + Kagome.Variational.stepB u v)}
+def Kagome.Variational.block : {T : Type} →
+  [AddCommGroup T] → [DecidableEq T] → T → T → T → Finset (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) =>
+  (Kagome.Variational.centers u v x).biUnion (Kagome.Variational.ringSites u v) ∪ Kagome.Variational.bridges u v x
+Kagome.Variational.ring_covers {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) {C : Finset T} (m : x ∈ C) :
+  Kagome.Variational.Covers u v C (Kagome.Variational.ringSites u v x)
+Kagome.Variational.bridge_covers {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) :
+  Kagome.Variational.Covers u v (Kagome.Variational.centers u v x) (Kagome.Variational.bridges u v x)
+Kagome.Variational.block_covers {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T) :
+  Kagome.Variational.Covers u v (Kagome.Variational.centers u v x) (Kagome.Variational.block u v x)
+Kagome.Variational.centers_color {T : Type} [AddCommGroup T] [DecidableEq T] (u v x : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (p : T) (m : p ∈ Kagome.Variational.centers u v x) :
+  χ p = χ x
+Kagome.Variational.blocks_apart {T : Type} [AddCommGroup T] [DecidableEq T] (u v x y : T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (col : χ x = χ y)
+  (d : Disjoint (Kagome.Variational.centers u v x) (Kagome.Variational.centers u v y)) :
+  Kagome.Variational.Apart u v (Kagome.Variational.block u v x) (Kagome.Variational.block u v y)
+@[reducible] def Kagome.Variational.Sq : ℕ → Type :=
+fun (L : ℕ) => ZMod L × ZMod L
+def Kagome.Variational.ex : (L : ℕ) → Kagome.Variational.Sq L :=
+fun (L : ℕ) => (1, 0)
+def Kagome.Variational.ey : (L : ℕ) → Kagome.Variational.Sq L :=
+fun (L : ℕ) => (0, 1)
+def Kagome.Variational.hue : {L : ℕ} → 3 ∣ L → Kagome.Variational.Sq L →+ Kagome.Plateau.Color3 :=
+fun {L : ℕ} (d : 3 ∣ L) =>
+  { toFun := fun (x : Kagome.Variational.Sq L) => (ZMod.castHom d (ZMod 3)) x.1 - (ZMod.castHom d (ZMod 3)) x.2,
+    map_zero' := ⋯, map_add' := ⋯ }
+Kagome.Variational.hue_ex {L : ℕ} (d : 3 ∣ L) : (Kagome.Variational.hue d) (Kagome.Variational.ex L) = 1
+Kagome.Variational.hue_ey {L : ℕ} (d : 3 ∣ L) : (Kagome.Variational.hue d) (Kagome.Variational.ey L) = -1
+def Kagome.Variational.left12 : Finset (Kagome.Plateau.Spins (Kagome.Variational.Sq 12)) :=
+Kagome.Variational.block (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) 0
+def Kagome.Variational.right12 : Finset (Kagome.Plateau.Spins (Kagome.Variational.Sq 12)) :=
+Kagome.Variational.block (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) (2, 2)
+def Kagome.Variational.mid12 : Kagome.Plateau.Spins (ZMod 12 × ZMod 12) :=
+Kagome.Variational.diag (1, 1)
+Kagome.Variational.layout12 :
+  Kagome.Variational.left12.card = 29 ∧
+    Kagome.Variational.right12.card = 29 ∧
+      Kagome.Variational.mid12 ∉ Kagome.Variational.left12 ∪ Kagome.Variational.right12 ∧
+        Kagome.Variational.east (1, 1) ∈ Kagome.Variational.left12 ∧
+          Kagome.Variational.north (1, 1) ∈ Kagome.Variational.left12 ∧
+            Kagome.Variational.east ((1, 1) + Kagome.Variational.ey 12) ∈ Kagome.Variational.right12 ∧
+              Kagome.Variational.north ((1, 1) + Kagome.Variational.ex 12) ∈ Kagome.Variational.right12 ∧
+                Kagome.Plateau.source (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) Kagome.Variational.mid12 =
+                    (2, 1) ∧
+                  Kagome.Plateau.target (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) Kagome.Variational.mid12 =
+                    (1, 2)
+Kagome.Variational.apart12 :
+  Kagome.Variational.Apart (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) Kagome.Variational.left12
+    Kagome.Variational.right12
+Kagome.Variational.shared12 (Δ h : ℝ) {p r : Kagome.Spin.State (Kagome.Plateau.Spins (Kagome.Variational.Sq 12))}
+  (a : Kagome.Variational.On Kagome.Variational.left12 p) (b : Kagome.Variational.On Kagome.Variational.right12 r)
+  (np : Kagome.Spin.mass p = 1) (nr : Kagome.Spin.mass r = 1) :
+  Kagome.Variational.Frozen Kagome.Variational.mid12 (Kagome.Variational.join Kagome.Variational.left12 p r) ∧
+    Kagome.Variational.cost (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) Δ h
+        (Kagome.Variational.join Kagome.Variational.left12 p r) =
+      Kagome.Variational.cost (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) Δ h p +
+        Kagome.Variational.cost (Kagome.Variational.ex 12) (Kagome.Variational.ey 12) Δ h r
+Kagome.Variational.missing_bond12 :
+  have ψ := Kagome.Spin.ket ∅;
+  have all :=
+    Kagome.Variational.periodicSum (Kagome.Variational.ex 12) (Kagome.Variational.ey 12)
+      (Kagome.Variational.touching 1 Kagome.Variational.mid12);
+  have three :=
+    Kagome.Variational.bond 1 Kagome.Variational.mid12 (Kagome.Variational.east (1, 1)) +
+        Kagome.Variational.bond 1 Kagome.Variational.mid12 (Kagome.Variational.north (1, 1)) +
+      Kagome.Variational.bond 1 Kagome.Variational.mid12 (Kagome.Variational.east ((1, 1) + Kagome.Variational.ey 12));
+  (Kagome.Spin.bra ψ) (all ψ) - (Kagome.Spin.bra ψ) (three ψ) = 1 / 4
+def Kagome.Variational.pairs : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (i j k : E) =>
+  Kagome.Spin.number i * Kagome.Spin.number j + Kagome.Spin.number j * Kagome.Spin.number k +
+    Kagome.Spin.number k * Kagome.Spin.number i
+def Kagome.Variational.up3 : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (i j k : E) => Kagome.Spin.raise i + Kagome.Spin.raise j + Kagome.Spin.raise k
+def Kagome.Variational.dn3 : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (i j k : E) => Kagome.Spin.lower i + Kagome.Spin.lower j + Kagome.Spin.lower k
+def Kagome.Variational.localXXZ : {E : Type} → [DecidableEq E] → ℝ → E → E → E → Kagome.Spin.Op E :=
+fun {E : Type} [DecidableEq E] (Δ : ℝ) (i j k : E) =>
+  (1 / 2) • (Kagome.Variational.dn3 i j k * Kagome.Variational.up3 i j k) + ↑Δ • Kagome.Variational.pairs i j k
+Kagome.Variational.interaction_hop {E : Type} [DecidableEq E] (Δ : ℝ) (i j : E) (ne : i ≠ j) :
+  Kagome.Variational.interaction Δ i j =
+    (1 / 2) • (Kagome.Spin.lower j * Kagome.Spin.raise i + Kagome.Spin.lower i * Kagome.Spin.raise j) +
+      ↑Δ • (Kagome.Spin.number i * Kagome.Spin.number j)
+Kagome.Variational.local_expand {E : Type} [DecidableEq E] (Δ : ℝ) (i j k : E) (ij : i ≠ j) (jk : j ≠ k) (ki : k ≠ i) :
+  Kagome.Variational.localXXZ Δ i j k =
+    Kagome.Variational.tri (Kagome.Variational.interaction Δ) i j k +
+      (1 / 2) • (Kagome.Spin.number i + Kagome.Spin.number j + Kagome.Spin.number k)
+Kagome.Variational.local_zero {E : Type} [DecidableEq E] (Δ : ℝ) (i j k : E) {p : Kagome.Spin.State E}
+  (a : Kagome.Plateau.TripleOK p i j k) : (Kagome.Variational.localXXZ Δ i j k) p = 0
+Kagome.Variational.saturation (Δ : ℝ) {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T) :
+  Kagome.Variational.relative u v Δ (1 + 2 * Δ) =
+    ∑ f : Kagome.Plateau.Cells T,
+      Kagome.Variational.localXXZ Δ (Kagome.Plateau.first v f) (Kagome.Plateau.second u f) (Kagome.Plateau.third f)
+Kagome.Variational.cost_zero (Δ : ℝ) {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  {p : Kagome.Spin.State (Kagome.Plateau.Spins T)}
+  (a :
+    ∀ (f : Kagome.Plateau.Cells T),
+      Kagome.Plateau.TripleOK p (Kagome.Plateau.first v f) (Kagome.Plateau.second u f) (Kagome.Plateau.third f)) :
+  Kagome.Variational.cost u v Δ (1 + 2 * Δ) p = 0
+Kagome.Variational.costs_of_sector (Δ : ℝ) {T : Type} [AddCommGroup T] [Fintype T] [DecidableEq T] (u v : T)
+  {p : Kagome.Spin.State (Kagome.Plateau.Spins T)} {k : ℕ} (s : Kagome.Spin.Sector k p) :
+  Kagome.Variational.cost u v Δ (1 + 2 * Δ) p =
+    ↑k * Kagome.Spin.mass p + Kagome.Plateau.form (Kagome.Variational.periodicSum u v Kagome.Variational.transverse) p +
+      Δ *
+        Kagome.Plateau.form
+          (Kagome.Variational.periodicSum u v fun (i j : Kagome.Plateau.Spins T) =>
+            Kagome.Spin.number i * Kagome.Spin.number j)
+          p
+def Kagome.Variational.high : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Spin.State E → Kagome.Spin.State E :=
+fun {E : Type} [DecidableEq E] (i j k : E) (p : Kagome.Spin.State E) (w : Finset E) =>
+  if i ∈ w ∧ j ∈ w ∨ j ∈ w ∧ k ∈ w ∨ k ∈ w ∧ i ∈ w then p w else 0
+def Kagome.Variational.low : {E : Type} → [DecidableEq E] → E → E → E → Kagome.Spin.State E → Kagome.Spin.State E :=
+fun {E : Type} [DecidableEq E] (i j k : E) (p : Kagome.Spin.State E) => p - Kagome.Variational.high i j k p
+Kagome.Variational.split_row {E : Type} [DecidableEq E] (i j k : E) (ij : i ≠ j) (jk : j ≠ k) (ki : k ≠ i)
+  (p : Kagome.Spin.State E) (w : Finset E) :
+  star (p w) * (Kagome.Variational.dn3 i j k * Kagome.Variational.up3 i j k - Kagome.Variational.pairs i j k) p w =
+    star (Kagome.Variational.low i j k p w) *
+        (Kagome.Variational.dn3 i j k * Kagome.Variational.up3 i j k) (Kagome.Variational.low i j k p) w +
+      star (Kagome.Variational.high i j k p w) *
+        (Kagome.Variational.up3 i j k * Kagome.Variational.dn3 i j k) (Kagome.Variational.high i j k p) w
+Kagome.Variational.split_gram {E : Type} [DecidableEq E] (i j k : E) [Fintype E] (ij : i ≠ j) (jk : j ≠ k) (ki : k ≠ i)
+  (p : Kagome.Spin.State E) :
+  Kagome.Plateau.form (Kagome.Variational.dn3 i j k * Kagome.Variational.up3 i j k - Kagome.Variational.pairs i j k) p =
+    Kagome.Spin.mass ((Kagome.Variational.up3 i j k) (Kagome.Variational.low i j k p)) +
+      Kagome.Spin.mass ((Kagome.Variational.dn3 i j k) (Kagome.Variational.high i j k p))
+Kagome.Variational.triangle_pos {E : Type} [DecidableEq E] (i j k : E) [Fintype E] (ij : i ≠ j) (jk : j ≠ k)
+  (ki : k ≠ i) {Δ : ℝ} (h : -(1 / 2) ≤ Δ) (p : Kagome.Spin.State E) :
+  0 ≤ Kagome.Plateau.form (Kagome.Variational.localXXZ Δ i j k) p
+Kagome.Variational.saturation_pos {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] (u v : T) {Δ : ℝ}
+  (h : -(1 / 2) ≤ Δ) (p : Kagome.Spin.State (Kagome.Plateau.Spins T)) : 0 ≤ Kagome.Variational.cost u v Δ (1 + 2 * Δ) p
+def Kagome.Variational.rings : {T : Type} →
+  [AddCommGroup T] → [DecidableEq T] → T → T → Finset T → Finset (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (C : Finset T) => C.biUnion (Kagome.Variational.ringSites u v)
+Kagome.Variational.rings_covers {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (C : Finset T) :
+  Kagome.Variational.Covers u v C (Kagome.Variational.rings u v C)
+Kagome.Variational.endpoints {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (e : Kagome.Plateau.Spins T) :
+  e ∈ Kagome.Variational.ringSites u v (Kagome.Plateau.source u v e) ∧
+    e ∈ Kagome.Variational.ringSites u v (Kagome.Plateau.target u v e)
+def Kagome.Variational.background : {T : Type} →
+  [AddCommGroup T] → [DecidableEq T] → T → T → Finset T → Kagome.Spin.State (Kagome.Plateau.Spins T) :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (C : Finset T) =>
+  Kagome.Plateau.productState
+    (Kagome.Plateau.trap (fun (x : T) => x ∈ C) (Kagome.Plateau.source u v) (Kagome.Plateau.target u v)) C.card
+    (Kagome.Plateau.signAt (fun (x : T) => x ∈ C) (Kagome.Plateau.source u v))
+Kagome.Variational.background_on {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (C : Finset T) :
+  Kagome.Variational.On (Kagome.Variational.rings u v C) (Kagome.Variational.background u v C)
+Kagome.Variational.background_cancel {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (C : Finset T)
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (mono : ∀ p ∈ C, χ p = 0)
+  (f : Kagome.Plateau.Cells T) :
+  Kagome.Plateau.TripleOK (Kagome.Variational.background u v C) (Kagome.Plateau.first v f) (Kagome.Plateau.second u f)
+    (Kagome.Plateau.third f)
+def Kagome.Variational.Attains : {T : Type} →
+  [AddCommGroup T] → [DecidableEq T] → T → T → [Fintype T] → ℝ → Finset (Kagome.Plateau.Spins T) → ℕ → ℝ → Prop :=
+fun {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) [Fintype T] (Δ : ℝ) (X : Finset (Kagome.Plateau.Spins T))
+    (k : ℕ) (ε : ℝ) =>
+  ∃ (p : Kagome.Spin.State (Kagome.Plateau.Spins T)),
+    Kagome.Variational.On X p ∧
+      Kagome.Spin.mass p = 1 ∧ Kagome.Spin.Sector k p ∧ Kagome.Variational.cost u v Δ (1 + 2 * Δ) p = ε
+Kagome.Variational.normalize {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) [Fintype T] (Δ : ℝ)
+  {X : Finset (Kagome.Plateau.Spins T)} {p : Kagome.Spin.State (Kagome.Plateau.Spins T)} {k : ℕ}
+  (onS : Kagome.Variational.On X p) (s : Kagome.Spin.Sector k p) (nz : p ≠ 0) :
+  Kagome.Variational.Attains u v Δ X k (Kagome.Variational.cost u v Δ (1 + 2 * Δ) p / Kagome.Spin.mass p)
+Kagome.Variational.remaining_rings {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (C : Finset T) [Fintype T]
+  (Δ : ℝ) (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (mono : ∀ p ∈ C, χ p = 0) :
+  Kagome.Variational.Attains u v Δ (Kagome.Variational.rings u v C) C.card 0
+Kagome.Variational.Attains.plus {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] {u v : T} {Δ : ℝ}
+  {X Y : Finset (Kagome.Plateau.Spins T)} {k l : ℕ} {a b : ℝ} (p : Kagome.Variational.Attains u v Δ X k a)
+  (r : Kagome.Variational.Attains u v Δ Y l b) (d : Kagome.Variational.Apart u v X Y) :
+  Kagome.Variational.Attains u v Δ (X ∪ Y) (k + l) (a + b)
+Kagome.Variational.many_blocks {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] {u v : T} {Δ ε : ℝ}
+  (I : Finset T)
+  (gap :
+    ∀ x ∈ I,
+      ∀ y ∈ I, x ≠ y → Kagome.Variational.Apart u v (Kagome.Variational.block u v x) (Kagome.Variational.block u v y))
+  (one : ∀ x ∈ I, Kagome.Variational.Attains u v Δ (Kagome.Variational.block u v x) 5 ε) :
+  Kagome.Variational.Attains u v Δ (I.biUnion (Kagome.Variational.block u v)) (5 * I.card) (↑I.card * ε)
+Kagome.Variational.blocks_cover {T : Type} [AddCommGroup T] [DecidableEq T] (u v : T) (I : Finset T) :
+  Kagome.Variational.Covers u v (I.biUnion (Kagome.Variational.centers u v)) (I.biUnion (Kagome.Variational.block u v))
+Kagome.Variational.packed {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] {u v : T} {Δ ε : ℝ}
+  (χ : T →+ Kagome.Plateau.Color3) (hu : χ u = 1) (hv : χ v = -1) (I : Finset T) (mono : ∀ x ∈ I, χ x = 0)
+  (dis : ∀ x ∈ I, ∀ y ∈ I, x ≠ y → Disjoint (Kagome.Variational.centers u v x) (Kagome.Variational.centers u v y))
+  (four : ∀ x ∈ I, (Kagome.Variational.centers u v x).card = 4)
+  (one : ∀ x ∈ I, Kagome.Variational.Attains u v Δ (Kagome.Variational.block u v x) 5 ε) :
+  ∃ (X : Finset (Kagome.Plateau.Spins T)),
+    Kagome.Variational.Attains u v Δ X (Fintype.card (Kagome.Plateau.Spins T) / 9 + I.card) (↑I.card * ε)
+Kagome.Variational.four_centers {L : ℕ} (big : 4 ≤ L) (x : Kagome.Variational.Sq L) :
+  (Kagome.Variational.centers (Kagome.Variational.ex L) (Kagome.Variational.ey L) x).card = 4
+def Kagome.Variational.parity : {L : ℕ} → 2 ∣ L → Kagome.Variational.Sq L →+ Kagome.Variational.Sq 2 :=
+fun {L : ℕ} (even : 2 ∣ L) =>
+  { toFun := fun (p : Kagome.Variational.Sq L) => ((ZMod.castHom even (ZMod 2)) p.1, (ZMod.castHom even (ZMod 2)) p.2),
+    map_zero' := ⋯, map_add' := ⋯ }
+def Kagome.Variational.offsets : (L : ℕ) → Finset (Kagome.Variational.Sq L) :=
+fun (L : ℕ) => Kagome.Variational.centers (Kagome.Variational.ex L) (Kagome.Variational.ey L) 0
+Kagome.Variational.all_parities {L : ℕ} (even : 2 ∣ L) :
+  Finset.image (⇑(Kagome.Variational.parity even)) (Kagome.Variational.offsets L) = Finset.univ
+Kagome.Variational.translate {L : ℕ} (x y : Kagome.Variational.Sq L) :
+  y ∈ Kagome.Variational.centers (Kagome.Variational.ex L) (Kagome.Variational.ey L) x ↔
+    y - x ∈ Kagome.Variational.offsets L
+def Kagome.Variational.anchors : {L : ℕ} → [NeZero L] → 3 ∣ L → 2 ∣ L → Finset (Kagome.Variational.Sq L) :=
+fun {L : ℕ} [NeZero L] (d : 3 ∣ L) (even : 2 ∣ L) =>
+  {x ∈ Kagome.Plateau.cellsOf (Kagome.Variational.hue d) 0 | (Kagome.Variational.parity even) x = 0}
+Kagome.Variational.anchor_color {L : ℕ} [NeZero L] (d : 3 ∣ L) (even : 2 ∣ L) (x : Kagome.Variational.Sq L)
+  (m : x ∈ Kagome.Variational.anchors d even) : (Kagome.Variational.hue d) x = 0
+Kagome.Variational.packing_disjoint {L : ℕ} [NeZero L] (d : 3 ∣ L) (even : 2 ∣ L) (big : 4 ≤ L)
+  (x : Kagome.Variational.Sq L) (hx : x ∈ Kagome.Variational.anchors d even) (y : Kagome.Variational.Sq L)
+  (hy : y ∈ Kagome.Variational.anchors d even) (ne : x ≠ y) :
+  Disjoint (Kagome.Variational.centers (Kagome.Variational.ex L) (Kagome.Variational.ey L) x)
+    (Kagome.Variational.centers (Kagome.Variational.ex L) (Kagome.Variational.ey L) y)
+Kagome.Variational.tile {L : ℕ} [NeZero L] (d : 3 ∣ L) (even : 2 ∣ L) :
+  (Kagome.Variational.anchors d even).biUnion
+      (Kagome.Variational.centers (Kagome.Variational.ex L) (Kagome.Variational.ey L)) =
+    Kagome.Plateau.cellsOf (Kagome.Variational.hue d) 0
+Kagome.Variational.tile_count {L : ℕ} [NeZero L] (d : 3 ∣ L) (even : 2 ∣ L) (big : 4 ≤ L) :
+  Fintype.card (Kagome.Plateau.Spins (Kagome.Variational.Sq L)) = 36 * (Kagome.Variational.anchors d even).card
+def Kagome.Variational.bottom : {E : Type} → [Fintype E] → Kagome.Spin.Op E → ℝ :=
+fun {E : Type} [Fintype E] (A : Kagome.Spin.Op E) =>
+  sSup {a : ℝ | ∀ (p : Kagome.Spin.State E), a * Kagome.Spin.mass p ≤ Kagome.Plateau.form A p}
+Kagome.Variational.bottom_minimum {E : Type} [Fintype E] {A : Kagome.Spin.Op E} {p : Kagome.Spin.State E}
+  (h : Kagome.Plateau.Ground A p) : Kagome.Variational.bottom A = Kagome.Plateau.form A p
+Kagome.Variational.bottom_le {E : Type} [Fintype E] (A : Kagome.Spin.Op E) (p : Kagome.Spin.State E)
+  (n : Kagome.Spin.mass p = 1) : Kagome.Variational.bottom A ≤ Kagome.Plateau.form A p
+def Kagome.Variational.line : (T : Type) → [Fintype T] → ℝ → ℝ → ℝ :=
+fun (T : Type) [Fintype T] (Δ μ : ℝ) =>
+  Kagome.Variational.polarized T Δ (1 + 2 * Δ - μ) - μ * ↑(Fintype.card (Kagome.Plateau.Spins T) / 9)
+Kagome.Variational.trial_energy {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] {u v : T} {Δ ε : ℝ} {m : ℕ}
+  (μ : ℝ) {p : Kagome.Spin.State (Kagome.Plateau.Spins T)} (n : Kagome.Spin.mass p = 1)
+  (s : Kagome.Spin.Sector (Fintype.card (Kagome.Plateau.Spins T) / 9 + m) p)
+  (c : Kagome.Variational.cost u v Δ (1 + 2 * Δ) p = ↑m * ε) :
+  Kagome.Plateau.form (Kagome.Variational.xxz u v Δ (1 + 2 * Δ - μ)) p - Kagome.Variational.line T Δ μ = ↑m * (ε - μ)
+Kagome.Variational.variational {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] {u v : T} {Δ ε : ℝ}
+  {X : Finset (Kagome.Plateau.Spins T)} {m : ℕ} (μ : ℝ)
+  (a : Kagome.Variational.Attains u v Δ X (Fintype.card (Kagome.Plateau.Spins T) / 9 + m) (↑m * ε)) :
+  Kagome.Variational.bottom (Kagome.Variational.xxz u v Δ (1 + 2 * Δ - μ)) - Kagome.Variational.line T Δ μ ≤
+    ↑m * (ε - μ)
+Kagome.Variational.at_zero {T : Type} [AddCommGroup T] [DecidableEq T] [Fintype T] {Δ : ℝ} (u v : T)
+  (h : -(1 / 2) ≤ Δ) :
+  Kagome.Variational.bottom (Kagome.Variational.xxz u v Δ (1 + 2 * Δ - 0)) = Kagome.Variational.line T Δ 0
+def Kagome.Variational.side : ℕ → ℕ :=
+fun (n : ℕ) => 3 * (n + 3)
+theorem Kagome.Variational.side_nonzero : ∀ (n : ℕ), NeZero (Kagome.Variational.side n) :=
+fun (n : ℕ) => { out := id fun (a : 3 * (n + 3) = 0) => Kagome.Variational.side_nonzero._proof_1 n a }
+Kagome.Variational.side_big (n : ℕ) : 4 ≤ Kagome.Variational.side n
+Kagome.Variational.side_three (n : ℕ) : 3 ∣ Kagome.Variational.side n
+def Kagome.Variational.volume : ℕ → ℕ :=
+fun (n : ℕ) => Fintype.card (Kagome.Plateau.Spins (Kagome.Variational.Sq (Kagome.Variational.side n)))
+def Kagome.Variational.difference : ℕ → ℝ → ℝ → ℝ :=
+fun (n : ℕ) (Δ μ : ℝ) =>
+  Kagome.Variational.bottom
+      (Kagome.Variational.xxz (Kagome.Variational.ex (Kagome.Variational.side n))
+        (Kagome.Variational.ey (Kagome.Variational.side n)) Δ (1 + 2 * Δ - μ)) -
+    Kagome.Variational.line (Kagome.Variational.Sq (Kagome.Variational.side n)) Δ μ
+def Kagome.Variational.finiteWidth : ℕ → ℝ → ℝ :=
+fun (n : ℕ) (Δ : ℝ) => sSup {μ : ℝ | 0 ≤ μ ∧ Kagome.Variational.difference n Δ μ = 0}
+def Kagome.Variational.agreement : ℝ → Set ℝ :=
+fun (Δ : ℝ) =>
+  {μ : ℝ |
+    0 ≤ μ ∧
+      Filter.Tendsto (fun (n : ℕ) => Kagome.Variational.difference n Δ μ / ↑(Kagome.Variational.volume n)) Filter.atTop
+        (nhds 0)}
+def Kagome.Variational.bulkWidth : ℝ → ℝ :=
+fun (Δ : ℝ) => sSup (Kagome.Variational.agreement Δ)
+Kagome.Variational.spin_volume (n : ℕ) : Kagome.Variational.volume n = 3 * Kagome.Variational.side n ^ 2
+Kagome.Variational.finite_bound {Δ ε : ℝ} (n : ℕ) (h : -(1 / 2) ≤ Δ)
+  (trial :
+    Kagome.Variational.Attains (Kagome.Variational.ex (Kagome.Variational.side n))
+      (Kagome.Variational.ey (Kagome.Variational.side n)) Δ
+      (Kagome.Variational.block (Kagome.Variational.ex (Kagome.Variational.side n))
+        (Kagome.Variational.ey (Kagome.Variational.side n)) 0)
+      5 ε) :
+  Kagome.Variational.finiteWidth n Δ ≤ ε
+Kagome.Variational.even_bound {Δ ε : ℝ} (n : ℕ) (even : 2 ∣ Kagome.Variational.side n)
+  (trial :
+    ∀ x ∈ Kagome.Variational.anchors ⋯ even,
+      Kagome.Variational.Attains (Kagome.Variational.ex (Kagome.Variational.side n))
+        (Kagome.Variational.ey (Kagome.Variational.side n)) Δ
+        (Kagome.Variational.block (Kagome.Variational.ex (Kagome.Variational.side n))
+          (Kagome.Variational.ey (Kagome.Variational.side n)) x)
+        5 ε)
+  (μ : ℝ) : Kagome.Variational.difference n Δ μ / ↑(Kagome.Variational.volume n) ≤ (ε - μ) / 36
+Kagome.Variational.zero_agrees {Δ : ℝ} (h : -(1 / 2) ≤ Δ) : 0 ∈ Kagome.Variational.agreement Δ
+Kagome.Variational.bulk_bound {Δ ε : ℝ} (h : -(1 / 2) ≤ Δ)
+  (trial :
+    ∀ (n : ℕ) (even : 2 ∣ Kagome.Variational.side n),
+      ∀ x ∈ Kagome.Variational.anchors ⋯ even,
+        Kagome.Variational.Attains (Kagome.Variational.ex (Kagome.Variational.side n))
+          (Kagome.Variational.ey (Kagome.Variational.side n)) Δ
+          (Kagome.Variational.block (Kagome.Variational.ex (Kagome.Variational.side n))
+            (Kagome.Variational.ey (Kagome.Variational.side n)) x)
+          5 ε) :
+  Kagome.Variational.bulkWidth Δ ≤ ε
+def Kagome.Variational.lift : {E F : Type} →
+  [DecidableEq F] → Finset E → (E → F) → Kagome.Spin.State E → Kagome.Spin.State F :=
+fun {E F : Type} [DecidableEq F] (B : Finset E) (g : E → F) (p : Kagome.Spin.State E) (w : Finset F) =>
+  if w ⊆ Finset.image g B then p ({i ∈ B | g i ∈ w}) else 0
+Kagome.Variational.lift_on {E F : Type} [DecidableEq F] (B : Finset E) (g : E → F) (p : Kagome.Spin.State E) :
+  Kagome.Variational.On (Finset.image g B) (Kagome.Variational.lift B g p)
+Kagome.Variational.lift_at {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} (d : Set.InjOn g ↑B)
+  (p : Kagome.Spin.State E) {s : Finset E} (a : s ⊆ B) : Kagome.Variational.lift B g p (Finset.image g s) = p s
+Kagome.Variational.lift_sector {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} {p : Kagome.Spin.State E}
+  (d : Set.InjOn g ↑B) {k : ℕ} (s : Kagome.Spin.Sector k p) : Kagome.Spin.Sector k (Kagome.Variational.lift B g p)
+def Kagome.Variational.Faithful : {E F : Type} → Finset E → (E → F) → E → Prop :=
+fun {E F : Type} (B : Finset E) (g : E → F) (i : E) => ∀ j ∈ B, g j = g i → j = i
+Kagome.Variational.faithful_mem {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} {i : E}
+  (l : Kagome.Variational.Faithful B g i) {s : Finset E} (a : s ⊆ B) : g i ∈ Finset.image g s ↔ i ∈ s
+Kagome.Variational.lift_raise {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} {p : Kagome.Spin.State E}
+  [DecidableEq E] (d : Set.InjOn g ↑B) (a : Kagome.Variational.On B p) {i : E} (l : Kagome.Variational.Faithful B g i)
+  {s : Finset E} (m : s ⊆ B) :
+  (Kagome.Spin.raise (g i)) (Kagome.Variational.lift B g p) (Finset.image g s) = (Kagome.Spin.raise i) p s
+Kagome.Variational.lift_number {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} [DecidableEq E]
+  (d : Set.InjOn g ↑B) (p : Kagome.Spin.State E) {i : E} (l : Kagome.Variational.Faithful B g i) {s : Finset E}
+  (m : s ⊆ B) :
+  (Kagome.Spin.number (g i)) (Kagome.Variational.lift B g p) (Finset.image g s) = (Kagome.Spin.number i) p s
+def Kagome.Variational.localBra : {E : Type} → Finset E → Kagome.Spin.State E → Kagome.Spin.State E → ℂ :=
+fun {E : Type} (B : Finset E) (p q : Kagome.Spin.State E) => ∑ s ∈ B.powerset, (starRingEnd ℂ) (p s) * q s
+def Kagome.Variational.weightD : {E : Type} → Finset E → Kagome.Spin.State E → ℝ :=
+fun {E : Type} (B : Finset E) (p : Kagome.Spin.State E) => (Kagome.Variational.localBra B p p).re
+Kagome.Variational.local_bra {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} [Fintype F] (d : Set.InjOn g ↑B)
+  {r : Kagome.Spin.State F} (a : Kagome.Variational.On (Finset.image g B) r) (t : Kagome.Spin.State F) :
+  (Kagome.Spin.bra r) t =
+    Kagome.Variational.localBra B (fun (s : Finset E) => r (Finset.image g s)) fun (s : Finset E) =>
+      t (Finset.image g s)
+Kagome.Variational.lift_mass {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} [Fintype F] (d : Set.InjOn g ↑B)
+  (p : Kagome.Spin.State E) : Kagome.Spin.mass (Kagome.Variational.lift B g p) = Kagome.Variational.weightD B p
+def Kagome.Variational.localBond : {E : Type} → [DecidableEq E] → Finset E → Kagome.Spin.State E → ℝ → E → E → ℝ :=
+fun {E : Type} [DecidableEq E] (B : Finset E) (p : Kagome.Spin.State E) (Δ : ℝ) (i j : E) =>
+  (1 / 2 *
+        (Kagome.Variational.localBra B ((Kagome.Spin.raise j) p) ((Kagome.Spin.raise i) p) +
+          Kagome.Variational.localBra B ((Kagome.Spin.raise i) p) ((Kagome.Spin.raise j) p)) +
+      ↑Δ * Kagome.Variational.localBra B ((Kagome.Spin.number i) p) ((Kagome.Spin.number j) p)).re
+Kagome.Variational.lift_bond {E F : Type} [DecidableEq F] {B : Finset E} {g : E → F} {p : Kagome.Spin.State E}
+  [DecidableEq E] [Fintype F] (d : Set.InjOn g ↑B) (a : Kagome.Variational.On B p) {i j : E}
+  (x : Kagome.Variational.Faithful B g i) (y : Kagome.Variational.Faithful B g j) (ne : g i ≠ g j) (Δ : ℝ) :
+  Kagome.Plateau.form (Kagome.Variational.interaction Δ (g i) (g j)) (Kagome.Variational.lift B g p) =
+    Kagome.Variational.localBond B p Δ i j
+@[reducible] def Kagome.Variational.Plane : Type :=
+ℤ × ℤ
+def Kagome.Variational.eastStep : Kagome.Variational.Plane :=
+(1, 0)
+def Kagome.Variational.northStep : Kagome.Variational.Plane :=
+(0, 1)
+def Kagome.Variational.patch29 : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane) :=
+Kagome.Variational.block Kagome.Variational.eastStep Kagome.Variational.northStep 0
+def Kagome.Variational.faces29 : Finset (Kagome.Plateau.Cells Kagome.Variational.Plane) :=
+Kagome.Variational.patch29.biUnion fun (i : Kagome.Plateau.Spins Kagome.Variational.Plane) =>
+  {(Kagome.Projection.Periodic.up i, false),
+    (Kagome.Projection.Periodic.down Kagome.Variational.eastStep Kagome.Variational.northStep i, true)}
+def Kagome.Variational.halo : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane) :=
+Kagome.Variational.faces29.biUnion fun (f : Kagome.Plateau.Cells Kagome.Variational.Plane) =>
+  {Kagome.Plateau.first Kagome.Variational.northStep f, Kagome.Plateau.second Kagome.Variational.eastStep f,
+    Kagome.Plateau.third f}
+def Kagome.Variational.localBonds : Kagome.Plateau.Cells Kagome.Variational.Plane →
+  Finset (Kagome.Plateau.Spins Kagome.Variational.Plane × Kagome.Plateau.Spins Kagome.Variational.Plane) :=
+fun (f : Kagome.Plateau.Cells Kagome.Variational.Plane) =>
+  {(Kagome.Plateau.first Kagome.Variational.northStep f, Kagome.Plateau.second Kagome.Variational.eastStep f),
+    (Kagome.Plateau.second Kagome.Variational.eastStep f, Kagome.Plateau.third f),
+    (Kagome.Plateau.third f, Kagome.Plateau.first Kagome.Variational.northStep f)}
+def Kagome.Variational.bonds29 : Finset
+  (Kagome.Plateau.Spins Kagome.Variational.Plane × Kagome.Plateau.Spins Kagome.Variational.Plane) :=
+Kagome.Variational.faces29.biUnion Kagome.Variational.localBonds
+def Kagome.Variational.inside29 : Finset
+  (Kagome.Plateau.Spins Kagome.Variational.Plane × Kagome.Plateau.Spins Kagome.Variational.Plane) :=
+{b ∈ Kagome.Variational.bonds29 | b.1 ∈ Kagome.Variational.patch29 ∧ b.2 ∈ Kagome.Variational.patch29}
+def Kagome.Variational.outward29 : Finset
+  (Kagome.Plateau.Spins Kagome.Variational.Plane × Kagome.Plateau.Spins Kagome.Variational.Plane) :=
+{b ∈ Kagome.Variational.bonds29 | (b.1 ∈ Kagome.Variational.patch29) ≠ (b.2 ∈ Kagome.Variational.patch29)}
+Kagome.Variational.mem_faces {f : Kagome.Plateau.Cells Kagome.Variational.Plane} :
+  f ∈ Kagome.Variational.faces29 ↔
+    ∃ i ∈ Kagome.Variational.patch29,
+      (Kagome.Projection.Periodic.torus Kagome.Variational.eastStep Kagome.Variational.northStep).onFace f i
+Kagome.Variational.patch_in_halo : Kagome.Variational.patch29 ⊆ Kagome.Variational.halo
+def Kagome.Variational.InBox : Kagome.Variational.Plane → Prop :=
+fun (z : Kagome.Variational.Plane) => -3 ≤ z.1 ∧ z.1 ≤ 3 ∧ -3 ≤ z.2 ∧ z.2 ≤ 5
+Kagome.Variational.chart_box :
+  (∀ f ∈ Kagome.Variational.faces29, Kagome.Variational.InBox f.1) ∧
+    ∀ i ∈ Kagome.Variational.halo, Kagome.Variational.InBox (Kagome.Projection.Periodic.up i)
+Kagome.Variational.chart_counts :
+  Kagome.Variational.patch29.card = 29 ∧
+    Kagome.Variational.faces29.card = 24 ∧
+      (Kagome.Variational.halo \ Kagome.Variational.patch29).card = 14 ∧
+        Kagome.Variational.bonds29.card = 72 ∧
+          Kagome.Variational.inside29.card = 44 ∧ Kagome.Variational.outward29.card = 28
+def Kagome.Variational.reducePoint : (L : ℕ) → Kagome.Variational.Plane →+ Kagome.Variational.Sq L :=
+fun (L : ℕ) => { toFun := fun (z : Kagome.Variational.Plane) => (↑z.1, ↑z.2), map_zero' := ⋯, map_add' := ⋯ }
+def Kagome.Variational.point : {L : ℕ} → Kagome.Variational.Sq L → Kagome.Variational.Plane → Kagome.Variational.Sq L :=
+fun {L : ℕ} (x : Kagome.Variational.Sq L) (z : Kagome.Variational.Plane) => x + (Kagome.Variational.reducePoint L) z
+def Kagome.Variational.siteMap : {L : ℕ} →
+  Kagome.Variational.Sq L →
+    Kagome.Plateau.Spins Kagome.Variational.Plane → Kagome.Plateau.Spins (Kagome.Variational.Sq L) :=
+fun {L : ℕ} (x : Kagome.Variational.Sq L) (x_1 : Kagome.Plateau.Spins Kagome.Variational.Plane) =>
+  match x_1 with
+  | Sum.inl z => Kagome.Variational.east (Kagome.Variational.point x z)
+  | Sum.inr (Sum.inl z) => Kagome.Variational.north (Kagome.Variational.point x z)
+  | Sum.inr (Sum.inr z) => Kagome.Variational.diag (Kagome.Variational.point x z)
+def Kagome.Variational.faceMap : {L : ℕ} →
+  Kagome.Variational.Sq L →
+    Kagome.Plateau.Cells Kagome.Variational.Plane → Kagome.Plateau.Cells (Kagome.Variational.Sq L) :=
+fun {L : ℕ} (x : Kagome.Variational.Sq L) (f : Kagome.Plateau.Cells Kagome.Variational.Plane) =>
+  (Kagome.Variational.point x f.1, f.2)
+Kagome.Variational.reduce_e {L : ℕ} :
+  (Kagome.Variational.reducePoint L) Kagome.Variational.eastStep = Kagome.Variational.ex L
+Kagome.Variational.reduce_n {L : ℕ} :
+  (Kagome.Variational.reducePoint L) Kagome.Variational.northStep = Kagome.Variational.ey L
+Kagome.Variational.short_coord {L : ℕ} (big : 9 ≤ L) {a b : ℤ} (lo : -3 ≤ a) (hi : a ≤ 5) (lo' : -3 ≤ b) (hi' : b ≤ 5)
+  (e : ↑a = ↑b) : a = b
+Kagome.Variational.point_inj {L : ℕ} (x : Kagome.Variational.Sq L) (big : 9 ≤ L) {p q : Kagome.Variational.Plane}
+  (a : Kagome.Variational.InBox p) (b : Kagome.Variational.InBox q)
+  (e : Kagome.Variational.point x p = Kagome.Variational.point x q) : p = q
+Kagome.Variational.site_inj {L : ℕ} (x : Kagome.Variational.Sq L) (big : 9 ≤ L) :
+  Set.InjOn (Kagome.Variational.siteMap x) ↑Kagome.Variational.halo
+Kagome.Variational.patch_inj {L : ℕ} (x : Kagome.Variational.Sq L) (big : 9 ≤ L) :
+  Set.InjOn (Kagome.Variational.siteMap x) ↑Kagome.Variational.patch29
+Kagome.Variational.face_inj {L : ℕ} (x : Kagome.Variational.Sq L) (big : 9 ≤ L) :
+  Set.InjOn (Kagome.Variational.faceMap x) ↑Kagome.Variational.faces29
+Kagome.Variational.chart_image {L : ℕ} (x : Kagome.Variational.Sq L) :
+  Finset.image (Kagome.Variational.siteMap x) Kagome.Variational.patch29 =
+    Kagome.Variational.block (Kagome.Variational.ex L) (Kagome.Variational.ey L) x
+Kagome.Variational.block_card {L : ℕ} (x : Kagome.Variational.Sq L) (big : 9 ≤ L) :
+  (Kagome.Variational.block (Kagome.Variational.ex L) (Kagome.Variational.ey L) x).card = 29
+Kagome.Variational.map_triangle {L : ℕ} (x : Kagome.Variational.Sq L)
+  (f : Kagome.Plateau.Cells Kagome.Variational.Plane) :
+  Kagome.Plateau.first (Kagome.Variational.ey L) (Kagome.Variational.faceMap x f) =
+      Kagome.Variational.siteMap x (Kagome.Plateau.first Kagome.Variational.northStep f) ∧
+    Kagome.Plateau.second (Kagome.Variational.ex L) (Kagome.Variational.faceMap x f) =
+        Kagome.Variational.siteMap x (Kagome.Plateau.second Kagome.Variational.eastStep f) ∧
+      Kagome.Plateau.third (Kagome.Variational.faceMap x f) = Kagome.Variational.siteMap x (Kagome.Plateau.third f)
+Kagome.Variational.map_incident {L : ℕ} (x : Kagome.Variational.Sq L)
+  (i : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  Kagome.Variational.faceMap x (Kagome.Projection.Periodic.up i, false) =
+      (Kagome.Projection.Periodic.up (Kagome.Variational.siteMap x i), false) ∧
+    Kagome.Variational.faceMap x
+        (Kagome.Projection.Periodic.down Kagome.Variational.eastStep Kagome.Variational.northStep i, true) =
+      (Kagome.Projection.Periodic.down (Kagome.Variational.ex L) (Kagome.Variational.ey L)
+          (Kagome.Variational.siteMap x i),
+        true)
+Kagome.Variational.hits_chart {L : ℕ} (x : Kagome.Variational.Sq L) {f : Kagome.Plateau.Cells (Kagome.Variational.Sq L)}
+  {i : Kagome.Plateau.Spins (Kagome.Variational.Sq L)}
+  (m : i ∈ Finset.image (Kagome.Variational.siteMap x) Kagome.Variational.patch29)
+  (h : (Kagome.Projection.Periodic.torus (Kagome.Variational.ex L) (Kagome.Variational.ey L)).onFace f i) :
+  f ∈ Finset.image (Kagome.Variational.faceMap x) Kagome.Variational.faces29
+@[reducible] def Kagome.Variational.PatchState : Type :=
+Kagome.Spin.State (Kagome.Plateau.Spins Kagome.Variational.Plane)
+def Kagome.Variational.faceValue : Kagome.Variational.PatchState →
+  ℝ → Kagome.Plateau.Cells Kagome.Variational.Plane → ℝ :=
+fun (p : Kagome.Variational.PatchState) (Δ : ℝ) (f : Kagome.Plateau.Cells Kagome.Variational.Plane) =>
+  Kagome.Variational.localBond Kagome.Variational.patch29 p Δ (Kagome.Plateau.first Kagome.Variational.northStep f)
+        (Kagome.Plateau.second Kagome.Variational.eastStep f) +
+      Kagome.Variational.localBond Kagome.Variational.patch29 p Δ (Kagome.Plateau.second Kagome.Variational.eastStep f)
+        (Kagome.Plateau.third f) +
+    Kagome.Variational.localBond Kagome.Variational.patch29 p Δ (Kagome.Plateau.third f)
+      (Kagome.Plateau.first Kagome.Variational.northStep f)
+def Kagome.Variational.patchValue : Kagome.Variational.PatchState → ℝ → ℝ :=
+fun (p : Kagome.Variational.PatchState) (Δ : ℝ) => ∑ f ∈ Kagome.Variational.faces29, Kagome.Variational.faceValue p Δ f
+Kagome.Variational.chart_term {L : ℕ} [NeZero L] {p : Kagome.Variational.PatchState} (x : Kagome.Variational.Sq L)
+  (Δ : ℝ) (big : 9 ≤ L) (a : Kagome.Variational.On Kagome.Variational.patch29 p)
+  {f : Kagome.Plateau.Cells Kagome.Variational.Plane} (m : f ∈ Kagome.Variational.faces29) :
+  Kagome.Plateau.form
+      (Kagome.Variational.tri (Kagome.Variational.interaction Δ)
+        (Kagome.Plateau.first (Kagome.Variational.ey L) (Kagome.Variational.faceMap x f))
+        (Kagome.Plateau.second (Kagome.Variational.ex L) (Kagome.Variational.faceMap x f))
+        (Kagome.Plateau.third (Kagome.Variational.faceMap x f)))
+      (Kagome.Variational.lift Kagome.Variational.patch29 (Kagome.Variational.siteMap x) p) =
+    Kagome.Variational.faceValue p Δ f
+Kagome.Variational.outside_term {L : ℕ} [NeZero L] (x : Kagome.Variational.Sq L) (Δ : ℝ)
+  (p : Kagome.Variational.PatchState) {f : Kagome.Plateau.Cells (Kagome.Variational.Sq L)}
+  (out : f ∉ Finset.image (Kagome.Variational.faceMap x) Kagome.Variational.faces29) :
+  Kagome.Plateau.form
+      (Kagome.Variational.tri (Kagome.Variational.interaction Δ) (Kagome.Plateau.first (Kagome.Variational.ey L) f)
+        (Kagome.Plateau.second (Kagome.Variational.ex L) f) (Kagome.Plateau.third f))
+      (Kagome.Variational.lift Kagome.Variational.patch29 (Kagome.Variational.siteMap x) p) =
+    0
+Kagome.Variational.exchange_chart {L : ℕ} [NeZero L] {p : Kagome.Variational.PatchState} (x : Kagome.Variational.Sq L)
+  (Δ : ℝ) (big : 9 ≤ L) (a : Kagome.Variational.On Kagome.Variational.patch29 p) :
+  Kagome.Plateau.form
+      (Kagome.Variational.periodicSum (Kagome.Variational.ex L) (Kagome.Variational.ey L)
+        (Kagome.Variational.interaction Δ))
+      (Kagome.Variational.lift Kagome.Variational.patch29 (Kagome.Variational.siteMap x) p) =
+    Kagome.Variational.patchValue p Δ
+Kagome.Variational.one_block {L : ℕ} [NeZero L] {p : Kagome.Variational.PatchState} (x : Kagome.Variational.Sq L)
+  (Δ : ℝ) (big : 9 ≤ L) (a : Kagome.Variational.On Kagome.Variational.patch29 p) (s : Kagome.Spin.Sector 5 p)
+  (pos : 0 < Kagome.Variational.weightD Kagome.Variational.patch29 p) :
+  Kagome.Variational.Attains (Kagome.Variational.ex L) (Kagome.Variational.ey L) Δ
+    (Kagome.Variational.block (Kagome.Variational.ex L) (Kagome.Variational.ey L) x) 5
+    ((5 * Kagome.Variational.weightD Kagome.Variational.patch29 p + Kagome.Variational.patchValue p Δ) /
+      Kagome.Variational.weightD Kagome.Variational.patch29 p)
+Kagome.Variational.local_affine (Δ : ℝ) (p : Kagome.Variational.PatchState)
+  (i j : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  Kagome.Variational.localBond Kagome.Variational.patch29 p Δ i j =
+    Kagome.Variational.localBond Kagome.Variational.patch29 p 0 i j +
+      Δ *
+        (Kagome.Variational.localBond Kagome.Variational.patch29 p 1 i j -
+          Kagome.Variational.localBond Kagome.Variational.patch29 p 0 i j)
+Kagome.Variational.patch_affine (Δ : ℝ) (p : Kagome.Variational.PatchState) :
+  Kagome.Variational.patchValue p Δ =
+    Kagome.Variational.patchValue p 0 + Δ * (Kagome.Variational.patchValue p 1 - Kagome.Variational.patchValue p 0)
+@[reducible] def Kagome.Variational.Word : Type :=
+Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)
+@[reducible] def Kagome.Variational.Coeff : Type :=
+Kagome.Variational.Word → ℤ
+def Kagome.Variational.coeff5 : Kagome.Variational.Coeff → Kagome.Variational.Word → ℤ :=
+fun (c : Kagome.Variational.Coeff) (w : Kagome.Variational.Word) =>
+  if w ⊆ Kagome.Variational.patch29 ∧ Finset.card w = 5 then c w else 0
+def Kagome.Variational.vector5 : Kagome.Variational.Coeff → Kagome.Variational.PatchState :=
+fun (c : Kagome.Variational.Coeff) (w : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)) =>
+  ↑(Kagome.Variational.coeff5 c w)
+def Kagome.Variational.removed : Kagome.Variational.Coeff →
+  Kagome.Plateau.Spins Kagome.Variational.Plane → Kagome.Variational.Word → ℤ :=
+fun (c : Kagome.Variational.Coeff) (i : Kagome.Plateau.Spins Kagome.Variational.Plane) (w : Kagome.Variational.Word) =>
+  if i ∈ w then 0 else Kagome.Variational.coeff5 c (insert i w)
+def Kagome.Variational.occupied : Kagome.Variational.Coeff →
+  Kagome.Plateau.Spins Kagome.Variational.Plane → Kagome.Variational.Word → ℤ :=
+fun (c : Kagome.Variational.Coeff) (i : Kagome.Plateau.Spins Kagome.Variational.Plane) (w : Kagome.Variational.Word) =>
+  if i ∈ w then Kagome.Variational.coeff5 c w else 0
+def Kagome.Variational.intD : Kagome.Variational.Coeff → ℤ :=
+fun (c : Kagome.Variational.Coeff) =>
+  ∑ w ∈ Finset.powersetCard 5 Kagome.Variational.patch29, Kagome.Variational.coeff5 c w * Kagome.Variational.coeff5 c w
+def Kagome.Variational.swapSum : Kagome.Variational.Coeff →
+  Kagome.Plateau.Spins Kagome.Variational.Plane → Kagome.Plateau.Spins Kagome.Variational.Plane → ℤ :=
+fun (c : Kagome.Variational.Coeff) (i j : Kagome.Plateau.Spins Kagome.Variational.Plane) =>
+  ∑ w ∈ Finset.powersetCard 4 Kagome.Variational.patch29,
+    Kagome.Variational.removed c i w * Kagome.Variational.removed c j w
+def Kagome.Variational.pairSum : Kagome.Variational.Coeff →
+  Kagome.Plateau.Spins Kagome.Variational.Plane → Kagome.Plateau.Spins Kagome.Variational.Plane → ℤ :=
+fun (c : Kagome.Variational.Coeff) (i j : Kagome.Plateau.Spins Kagome.Variational.Plane) =>
+  ∑ w ∈ Finset.powersetCard 5 Kagome.Variational.patch29,
+    Kagome.Variational.occupied c i w * Kagome.Variational.occupied c j w
+def Kagome.Variational.intFace : (Kagome.Plateau.Spins Kagome.Variational.Plane →
+    Kagome.Plateau.Spins Kagome.Variational.Plane → ℤ) →
+  Kagome.Plateau.Cells Kagome.Variational.Plane → ℤ :=
+fun (z : Kagome.Plateau.Spins Kagome.Variational.Plane → Kagome.Plateau.Spins Kagome.Variational.Plane → ℤ)
+    (f : Kagome.Plateau.Cells Kagome.Variational.Plane) =>
+  z (Kagome.Plateau.first Kagome.Variational.northStep f) (Kagome.Plateau.second Kagome.Variational.eastStep f) +
+      z (Kagome.Plateau.second Kagome.Variational.eastStep f) (Kagome.Plateau.third f) +
+    z (Kagome.Plateau.third f) (Kagome.Plateau.first Kagome.Variational.northStep f)
+def Kagome.Variational.intT : Kagome.Variational.Coeff → ℤ :=
+fun (c : Kagome.Variational.Coeff) =>
+  ∑ f ∈ Kagome.Variational.faces29, Kagome.Variational.intFace (Kagome.Variational.swapSum c) f
+def Kagome.Variational.intP : Kagome.Variational.Coeff → ℤ :=
+fun (c : Kagome.Variational.Coeff) =>
+  ∑ f ∈ Kagome.Variational.faces29, Kagome.Variational.intFace (Kagome.Variational.pairSum c) f
+Kagome.Variational.vector_on (c : Kagome.Variational.Coeff) :
+  Kagome.Variational.On Kagome.Variational.patch29 (Kagome.Variational.vector5 c)
+Kagome.Variational.vector_sector (c : Kagome.Variational.Coeff) : Kagome.Spin.Sector 5 (Kagome.Variational.vector5 c)
+Kagome.Variational.int_bra (r t : Kagome.Variational.Coeff) (k : ℕ)
+  (s : ∀ (w : Kagome.Variational.Word), Finset.card w ≠ k → r w = 0) :
+  (Kagome.Variational.localBra Kagome.Variational.patch29
+      (fun (w : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)) => ↑(r w))
+      fun (w : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)) => ↑(t w)) =
+    ↑(∑ w ∈ Finset.powersetCard k Kagome.Variational.patch29, r w * t w)
+Kagome.Variational.int_mass (c : Kagome.Variational.Coeff) :
+  Kagome.Variational.weightD Kagome.Variational.patch29 (Kagome.Variational.vector5 c) = ↑(Kagome.Variational.intD c)
+Kagome.Variational.int_hop (c : Kagome.Variational.Coeff) (i j : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  Kagome.Variational.localBra Kagome.Variational.patch29 ((Kagome.Spin.raise i) (Kagome.Variational.vector5 c))
+      ((Kagome.Spin.raise j) (Kagome.Variational.vector5 c)) =
+    ↑(Kagome.Variational.swapSum c i j)
+Kagome.Variational.int_pair (c : Kagome.Variational.Coeff) (i j : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  Kagome.Variational.localBra Kagome.Variational.patch29 ((Kagome.Spin.number i) (Kagome.Variational.vector5 c))
+      ((Kagome.Spin.number j) (Kagome.Variational.vector5 c)) =
+    ↑(Kagome.Variational.pairSum c i j)
+Kagome.Variational.int_bond (c : Kagome.Variational.Coeff) (Δ : ℝ)
+  (i j : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  Kagome.Variational.localBond Kagome.Variational.patch29 (Kagome.Variational.vector5 c) Δ i j =
+    ↑(Kagome.Variational.swapSum c i j) + Δ * ↑(Kagome.Variational.pairSum c i j)
+Kagome.Variational.int_energy (c : Kagome.Variational.Coeff) (Δ : ℝ) :
+  Kagome.Variational.patchValue (Kagome.Variational.vector5 c) Δ =
+    ↑(Kagome.Variational.intT c) + Δ * ↑(Kagome.Variational.intP c)
+def Kagome.Variational.Certificate : ℤ → ℤ → ℤ → Prop :=
+fun (D T P : ℤ) =>
+  ∃ (c : Kagome.Variational.Coeff),
+    Kagome.Variational.intD c = D ∧ Kagome.Variational.intT c = T ∧ Kagome.Variational.intP c = P
+def Kagome.Variational.quotient : ℝ → ℤ → ℤ → ℤ → ℝ :=
+fun (Δ : ℝ) (D T P : ℤ) => (5 * ↑D + ↑T + Δ * ↑P) / ↑D
+Kagome.Variational.certificate_block {D T P : ℤ} (pos : 0 < D) (cert : Kagome.Variational.Certificate D T P) (Δ : ℝ)
+  (n : ℕ) (x : Kagome.Variational.Sq (Kagome.Variational.side n)) :
+  Kagome.Variational.Attains (Kagome.Variational.ex (Kagome.Variational.side n))
+    (Kagome.Variational.ey (Kagome.Variational.side n)) Δ
+    (Kagome.Variational.block (Kagome.Variational.ex (Kagome.Variational.side n))
+      (Kagome.Variational.ey (Kagome.Variational.side n)) x)
+    5 (Kagome.Variational.quotient Δ D T P)
+Kagome.Variational.both_widths {D T P : ℤ} (pos : 0 < D) (cert : Kagome.Variational.Certificate D T P) {Δ : ℝ}
+  (range : -(1 / 2) ≤ Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ Kagome.Variational.quotient Δ D T P
+Kagome.Variational.heisenberg_if (cert : Kagome.Variational.Certificate 24209798462 (-117005909084) 1037375469)
+  (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n 1) (Kagome.Variational.bulkWidth 1) ≤ 5080458695 / 24209798462 ∧
+    5080458695 / 24209798462 < 210 / 1000
+Kagome.Variational.xxz_if (cert : Kagome.Variational.Certificate 19423135533 (-91148538298) 0) {Δ : ℝ}
+  (range : -(1 / 2) < Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533 ∧
+    5967139367 / 19423135533 < 308 / 1000
+def Kagome.Local29.positions : List Kagome.Local29.Site :=
+[Kagome.Variational.east (0, 0), Kagome.Variational.north (0, 0), Kagome.Variational.diag (-1, 0),
+  Kagome.Variational.east (-1, 0), Kagome.Variational.north (0, -1), Kagome.Variational.diag (0, -1),
+  Kagome.Variational.east (1, 1), Kagome.Variational.north (1, 1), Kagome.Variational.diag (0, 1),
+  Kagome.Variational.east (0, 1), Kagome.Variational.north (1, 0), Kagome.Variational.diag (1, 0),
+  Kagome.Variational.east (-1, 2), Kagome.Variational.north (-1, 2), Kagome.Variational.diag (-2, 2),
+  Kagome.Variational.east (-2, 2), Kagome.Variational.north (-1, 1), Kagome.Variational.diag (-1, 1),
+  Kagome.Variational.east (0, 3), Kagome.Variational.north (0, 3), Kagome.Variational.diag (-1, 3),
+  Kagome.Variational.east (-1, 3), Kagome.Variational.north (0, 2), Kagome.Variational.diag (0, 2),
+  Kagome.Variational.diag (0, 0), Kagome.Variational.east (-1, 1), Kagome.Variational.east (0, 2),
+  Kagome.Variational.north (0, 1), Kagome.Variational.diag (-1, 2)]
+def Kagome.Local29.mode : {α : Type} → [DecidableEq α] → Finset α → Finset α → α → Kagome.Local29.Gate :=
+fun {α : Type} [DecidableEq α] (L R : Finset α) (x : α) =>
+  if x ∈ L then if x ∈ R then Kagome.Local29.Gate.both else Kagome.Local29.Gate.left
+  else if x ∈ R then Kagome.Local29.Gate.right else Kagome.Local29.Gate.free
+structure Kagome.Local29.Layout (xs : List Kagome.Local29.Site) (t : Kagome.Local29.Tree) : Prop
+number of parameters: 2
+fields:
+  Kagome.Local29.Layout.unique : xs.Nodup
+  Kagome.Local29.Layout.sites : xs.toFinset = Kagome.Variational.patch29
+  Kagome.Local29.Layout.sector : Kagome.Local29.five t 0 = true
+constructor:
+  Kagome.Local29.Layout.mk {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} (unique : xs.Nodup)
+    (sites : xs.toFinset = Kagome.Variational.patch29) (sector : Kagome.Local29.five t 0 = true) :
+    Kagome.Local29.Layout xs t
+Kagome.Local29.contraction {α : Type} [DecidableEq α] (xs : List α) (nd : xs.Nodup) (L R : Finset α)
+  (t u : Kagome.Local29.Tree) :
+  Kagome.Local29.contract (List.map (Kagome.Local29.mode L R) xs) t u =
+    ∑ w ∈ (xs.toFinset \ (L ∪ R)).powerset, Kagome.Local29.read xs t (w ∪ L) * Kagome.Local29.read xs u (w ∪ R)
+Kagome.Local29.Layout.norm {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} (ok : Kagome.Local29.Layout xs t) :
+  Kagome.Variational.intD (Kagome.Local29.read xs t) = Kagome.Local29.score (List.map (Kagome.Local29.mode ∅ ∅) xs) t
+Kagome.Local29.Layout.hop {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} {i j : Kagome.Local29.Site}
+  (ok : Kagome.Local29.Layout xs t) (a : i ∈ Kagome.Variational.patch29) (b : j ∈ Kagome.Variational.patch29) :
+  Kagome.Variational.swapSum (Kagome.Local29.read xs t) i j =
+    Kagome.Local29.score (List.map (Kagome.Local29.mode {i} {j}) xs) t
+Kagome.Local29.Layout.pair {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} {i j : Kagome.Local29.Site}
+  (ok : Kagome.Local29.Layout xs t) (a : i ∈ Kagome.Variational.patch29) (b : j ∈ Kagome.Variational.patch29) :
+  Kagome.Variational.pairSum (Kagome.Local29.read xs t) i j =
+    Kagome.Local29.score (List.map (Kagome.Local29.mode {i, j} {i, j}) xs) t
+Kagome.Local29.outward {i j : Kagome.Local29.Site} (c : Kagome.Variational.Coeff)
+  (out : i ∉ Kagome.Variational.patch29 ∨ j ∉ Kagome.Variational.patch29) :
+  Kagome.Variational.swapSum c i j = 0 ∧ Kagome.Variational.pairSum c i j = 0
+Kagome.Local29.geometry :
+  List.map (fun (p : Kagome.Local29.Site × Kagome.Local29.Site) => Kagome.Local29.mark p.1 p.2)
+      Kagome.Local29.oriented =
+    Kagome.Local29.codes
+Kagome.Local29.Batch.physical {t : Kagome.Local29.Tree} {a b : ℤ} (h : Kagome.Local29.Batch t Kagome.Local29.codes a b)
+  (ok : Kagome.Local29.Layout Kagome.Local29.positions t) :
+  Kagome.Variational.intT (Kagome.Local29.read Kagome.Local29.positions t) = a ∧
+    Kagome.Variational.intP (Kagome.Local29.read Kagome.Local29.positions t) = b
+Kagome.Local29.witness : Kagome.Local29.Tree
+Kagome.Local29.table_length : (Kagome.Local29.entries Kagome.Local29.witness).length = 32425
+def Kagome.Local29.Valid : Kagome.Variational.Word → Prop :=
+fun (w : Kagome.Variational.Word) =>
+  w ⊆ Kagome.Variational.patch29 ∧ Finset.card w = 5 ∧ ∀ i ∈ w, ∀ j ∈ w, ¬Kagome.Local29.adjacent i j
+def Kagome.Local29.adjacent : Kagome.Local29.Site → Kagome.Local29.Site → Prop :=
+fun (x y : Kagome.Local29.Site) => (x, y) ∈ Kagome.Variational.bonds29 ∨ (y, x) ∈ Kagome.Variational.bonds29
+Kagome.Local29.encodes (x : Kagome.Plateau.Spins Kagome.Variational.Plane) :
+  x ∈ Kagome.Variational.patch29 →
+    ∀ y ∈ Kagome.Variational.patch29,
+      (Kagome.Local29.mask x).testBit (Kagome.Local29.bit y) = true ↔ Kagome.Local29.adjacent x y
+Kagome.Local29.covered {w : Kagome.Variational.Word} (sub : w ⊆ Kagome.Variational.patch29) :
+  Kagome.Local29.present Kagome.Local29.positions Kagome.Local29.witness w = true ↔ Kagome.Local29.Valid w
+Kagome.Local29.outside_table {w : Kagome.Variational.Word} (h : ¬Kagome.Local29.Valid w) :
+  Kagome.Variational.coeff5 Kagome.Local29.amplitudes w = 0
+Kagome.Local29.rank_bijective : Function.Bijective Kagome.Local29.rank
+Kagome.Local29.numbering : Kagome.Local29.Allowed ≃ Fin 32425
+Kagome.Local29.lexicographic {u v : Kagome.Local29.Allowed}
+  (e : Kagome.Local29.earlier Kagome.Local29.positions ↑u ↑v) : Kagome.Local29.numbering u < Kagome.Local29.numbering v
+Kagome.Local29.lookup (w : Kagome.Local29.Allowed) :
+  (Kagome.Local29.entries Kagome.Local29.witness)[↑(Kagome.Local29.numbering w)]? =
+    some (Kagome.Variational.coeff5 Kagome.Local29.amplitudes ↑w)
+def Kagome.Local29.amplitudes : Kagome.Variational.Coeff :=
+Kagome.Local29.read Kagome.Local29.positions Kagome.Local29.witness
+Kagome.Local29.sums :
+  Kagome.Variational.intD Kagome.Local29.amplitudes = 19423135533 ∧
+    Kagome.Variational.intT Kagome.Local29.amplitudes = -91148538298 ∧
+      Kagome.Variational.intP Kagome.Local29.amplitudes = 0
+Kagome.Local29.certified : Kagome.Variational.Certificate 19423135533 (-91148538298) 0
+Kagome.Local29.xxz_upper {Δ : ℝ} (range : -(1 / 2) < Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533 ∧
+    5967139367 / 19423135533 < 308 / 1000
+Kagome.Local29.xxz_closed {Δ : ℝ} (range : -(1 / 2) ≤ Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533
+def Kagome.Isotropic.radix : ℕ :=
+18446744073709551616
+def Kagome.Isotropic.encode : ℤ → ℕ :=
+fun (a : ℤ) =>
+  Int.casesOn a (fun (n : ℕ) => n) fun (n : ℕ) => Nat.sub 18446744073709551615 (n.mod Kagome.Isotropic.radix)
+def Kagome.Isotropic.scan : Kagome.Local29.Tree → ℕ → ℕ → Bool :=
+fun (x : Kagome.Local29.Tree) (x_1 x_2 : ℕ) =>
+  Kagome.Local29.Tree.brecOn (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) x
+    (fun (x : Kagome.Local29.Tree)
+        (f : Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) x) (x_3 x_4 : ℕ) =>
+      (match (motive :=
+          (x : Kagome.Local29.Tree) →
+            ℕ → ℕ → Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) x → Bool)
+          x, x_3, x_4 with
+        | Kagome.Local29.Tree.absent, n, k =>
+          fun
+            (x :
+              Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool)
+                Kagome.Local29.Tree.absent) =>
+          decide (5 < k ∨ k + n < 5)
+        | Kagome.Local29.Tree.value a, n, k =>
+          fun
+            (x :
+              Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool)
+                (Kagome.Local29.Tree.value a)) =>
+          n == 0 && k == 5 && decide (-4096 ≤ a ∧ a ≤ 4096)
+        | l.fork r, n, k =>
+          fun (x : Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) (l.fork r)) =>
+          n != 0 && x.1.1 (n - 1) k && x.2.1 (n - 1) (k + 1))
+        f)
+    x_1 x_2
+structure Kagome.Isotropic.Chunk (t : Kagome.Local29.Tree) (n k c d : ℕ) : Prop
+number of parameters: 5
+fields:
+  Kagome.Isotropic.Chunk.valid : Kagome.Isotropic.scan t n k = true
+  Kagome.Isotropic.Chunk.count : Kagome.Local29.leafCount t = c
+  Kagome.Isotropic.Chunk.norm : Kagome.Isotropic.square n t = d
+constructor:
+  Kagome.Isotropic.Chunk.mk {t : Kagome.Local29.Tree} {n k c d : ℕ} (valid : Kagome.Isotropic.scan t n k = true)
+    (count : Kagome.Local29.leafCount t = c) (norm : Kagome.Isotropic.square n t = d) : Kagome.Isotropic.Chunk t n k c d
+Kagome.Isotropic.stateTree : Kagome.Local29.Tree
+Kagome.Isotropic.chunk : Kagome.Isotropic.Chunk Kagome.Isotropic.stateTree 29 0 118755 24209798462
+Kagome.Isotropic.bounded : Kagome.Isotropic.Bounded Kagome.Isotropic.stateTree
+Kagome.Isotropic.membership {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} {w : Kagome.Variational.Word}
+  {k : ℕ} (nd : xs.Nodup) (ok : Kagome.Isotropic.scan t xs.length k = true) (s : w ⊆ xs.toFinset) :
+  Kagome.Local29.present xs t w = true ↔ k + Finset.card w = 5
+@[reducible] def Kagome.Isotropic.SectorWord : Type :=
+{ w : Kagome.Variational.Word // w ∈ Finset.powersetCard 5 Kagome.Variational.patch29 }
+Kagome.Isotropic.sector_card : Fintype.card Kagome.Isotropic.SectorWord = 118755
+Kagome.Isotropic.rank_bijective : Function.Bijective Kagome.Isotropic.rank
+Kagome.Isotropic.numbering : Kagome.Isotropic.SectorWord ≃ Fin 118755
+Kagome.Isotropic.lexicographic {u v : Kagome.Isotropic.SectorWord}
+  (e : Kagome.Local29.earlier Kagome.Local29.positions ↑u ↑v) :
+  Kagome.Isotropic.numbering u < Kagome.Isotropic.numbering v
+Kagome.Isotropic.lookup (w : Kagome.Isotropic.SectorWord) :
+  (Kagome.Local29.entries Kagome.Isotropic.stateTree)[↑(Kagome.Isotropic.numbering w)]? =
+    some (Kagome.Variational.coeff5 Kagome.Isotropic.amplitudes ↑w)
+Kagome.Isotropic.table_length : (Kagome.Local29.entries Kagome.Isotropic.stateTree).length = 118755
+Kagome.Isotropic.residue (xs : List Kagome.Local29.Gate) (t : Kagome.Local29.Tree) :
+  ↑(Kagome.Isotropic.twin xs t % Kagome.Isotropic.radix) = Kagome.Local29.score xs t % ↑Kagome.Isotropic.radix
+Kagome.Isotropic.magnitude (xs : List Kagome.Local29.Gate) {t u : Kagome.Local29.Tree} (a : Kagome.Isotropic.Bounded t)
+  (b : Kagome.Isotropic.Bounded u) : (Kagome.Local29.contract xs t u).natAbs ≤ 2 ^ xs.length * (4096 * 4096)
+Kagome.Isotropic.lift_residue {a b : ℤ} (aSmall : a.natAbs ≤ 9007199254740992) (bSmall : b.natAbs ≤ 9007199254740992)
+  (eq : a % ↑Kagome.Isotropic.radix = b % ↑Kagome.Isotropic.radix) : a = b
+Kagome.Isotropic.signed {t : Kagome.Local29.Tree} (a : Kagome.Isotropic.Bounded t) {xs : List Kagome.Local29.Gate}
+  {m : ℕ} (raw : Kagome.Isotropic.twin xs t % Kagome.Isotropic.radix = m) (z : ℤ) (len : xs.length = 29)
+  (small : z.natAbs ≤ 9007199254740992) (target : ↑m = z % ↑Kagome.Isotropic.radix) : Kagome.Local29.score xs t = z
+def Kagome.Isotropic.amplitudes : Kagome.Variational.Coeff :=
+Kagome.Local29.read Kagome.Local29.positions Kagome.Isotropic.stateTree
+Kagome.Isotropic.norm : Kagome.Variational.intD Kagome.Isotropic.amplitudes = 24209798462
+Kagome.Isotropic.bonds : Kagome.Local29.Batch Kagome.Isotropic.stateTree Kagome.Local29.codes (-117005909084) 1037375469
+Kagome.Isotropic.sums :
+  Kagome.Variational.intD Kagome.Isotropic.amplitudes = 24209798462 ∧
+    Kagome.Variational.intT Kagome.Isotropic.amplitudes = -117005909084 ∧
+      Kagome.Variational.intP Kagome.Isotropic.amplitudes = 1037375469
+Kagome.Isotropic.certified : Kagome.Variational.Certificate 24209798462 (-117005909084) 1037375469
+Kagome.Isotropic.heisenberg_upper (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n 1) (Kagome.Variational.bulkWidth 1) ≤ 5080458695 / 24209798462 ∧
+    5080458695 / 24209798462 < 210 / 1000
+Kagome.Isotropic.below_210 (n : ℕ) :
+  Kagome.Variational.finiteWidth n 1 < 210 / 1000 ∧ Kagome.Variational.bulkWidth 1 < 210 / 1000
+Kagome.Isotropic.two_witnesses {Δ : ℝ} (range : -(1 / 2) ≤ Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤
+    min ((4043083226 + 1037375469 * Δ) / 24209798462) (5967139367 / 19423135533)
+Kagome.Isotropic.easy_plane {Δ : ℝ} (lo : -(1 / 2) ≤ Δ) (hi : Δ ≤ 1) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) < 210 / 1000
+Kagome.Isotropic.finite_gain (n : ℕ) {μ : ℝ} (h : 5080458695 / 24209798462 < μ) :
+  Kagome.Variational.difference n 1 μ < 0
+Kagome.Isotropic.density_gain (n : ℕ) (even : 2 ∣ Kagome.Variational.side n) (μ : ℝ) :
+  Kagome.Variational.difference n 1 μ / ↑(Kagome.Variational.volume n) ≤ (5080458695 / 24209798462 - μ) / 36

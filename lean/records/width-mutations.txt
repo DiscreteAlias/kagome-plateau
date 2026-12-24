@@ -1,0 +1,6 @@
+PASS  Frozen.bond_element original accepted. Altered proof rejected (halve the longitudinal contribution).
+PASS  star_bonds original accepted. Altered proof rejected (omit one shared bond).
+PASS  energy_join original accepted. Altered proof rejected (subtract the polarized reference twice).
+PASS  trial_energy original accepted. Altered proof rejected (reverse the field shift).
+PASS  int_bond original accepted. Altered proof rejected (count each hop twice).
+PASS  heisenberg_if original accepted. Altered proof rejected (tighten the decimal threshold past the witness).

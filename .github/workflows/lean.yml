@@ -17,9 +17,9 @@ permissions:
 
 jobs:
   lean:
-    name: Build, replay and audit the bulk theorem
+    name: Build, replay and audit the bulk and variational proofs
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: lean
@@ -41,7 +41,16 @@ jobs:
           use-github-cache: 'false'
       - name: Build and replay Lean, audit axioms and reproduce records
         run: python3 verify.py --fetch --records --jobs 2
+      - name: Regenerate the Heisenberg data and proof blocks
+        run: python3 heisenberg_rebuild.py
+      - name: Check concrete coefficient and field-offset examples
+        run: |
+          lake env lean -DwarningAsError=true CertificateExamples.lean
+          lake env lean -DwarningAsError=true HeisenbergExamples.lean
       - name: Exercise deliberate proof errors in temporary copies
         run: |
           python3 quantum_mutations.py
           python3 plateau_mutations.py
+          python3 width_mutations.py
+          python3 certificate_mutations.py
+          python3 heisenberg_mutations.py
