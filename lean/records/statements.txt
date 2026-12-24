@@ -6006,3 +6006,93 @@ Kagome.Local29.xxz_upper {Δ : ℝ} (range : -(1 / 2) < Δ) (n : ℕ) :
     5967139367 / 19423135533 < 308 / 1000
 Kagome.Local29.xxz_closed {Δ : ℝ} (range : -(1 / 2) ≤ Δ) (n : ℕ) :
   max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤ 5967139367 / 19423135533
+def Kagome.Isotropic.radix : ℕ :=
+18446744073709551616
+def Kagome.Isotropic.encode : ℤ → ℕ :=
+fun (a : ℤ) =>
+  Int.casesOn a (fun (n : ℕ) => n) fun (n : ℕ) => Nat.sub 18446744073709551615 (n.mod Kagome.Isotropic.radix)
+def Kagome.Isotropic.scan : Kagome.Local29.Tree → ℕ → ℕ → Bool :=
+fun (x : Kagome.Local29.Tree) (x_1 x_2 : ℕ) =>
+  Kagome.Local29.Tree.brecOn (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) x
+    (fun (x : Kagome.Local29.Tree)
+        (f : Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) x) (x_3 x_4 : ℕ) =>
+      (match (motive :=
+          (x : Kagome.Local29.Tree) →
+            ℕ → ℕ → Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) x → Bool)
+          x, x_3, x_4 with
+        | Kagome.Local29.Tree.absent, n, k =>
+          fun
+            (x :
+              Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool)
+                Kagome.Local29.Tree.absent) =>
+          decide (5 < k ∨ k + n < 5)
+        | Kagome.Local29.Tree.value a, n, k =>
+          fun
+            (x :
+              Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool)
+                (Kagome.Local29.Tree.value a)) =>
+          n == 0 && k == 5 && decide (-4096 ≤ a ∧ a ≤ 4096)
+        | l.fork r, n, k =>
+          fun (x : Kagome.Local29.Tree.below (motive := fun (x : Kagome.Local29.Tree) => ℕ → ℕ → Bool) (l.fork r)) =>
+          n != 0 && x.1.1 (n - 1) k && x.2.1 (n - 1) (k + 1))
+        f)
+    x_1 x_2
+structure Kagome.Isotropic.Chunk (t : Kagome.Local29.Tree) (n k c d : ℕ) : Prop
+number of parameters: 5
+fields:
+  Kagome.Isotropic.Chunk.valid : Kagome.Isotropic.scan t n k = true
+  Kagome.Isotropic.Chunk.count : Kagome.Local29.leafCount t = c
+  Kagome.Isotropic.Chunk.norm : Kagome.Isotropic.square n t = d
+constructor:
+  Kagome.Isotropic.Chunk.mk {t : Kagome.Local29.Tree} {n k c d : ℕ} (valid : Kagome.Isotropic.scan t n k = true)
+    (count : Kagome.Local29.leafCount t = c) (norm : Kagome.Isotropic.square n t = d) : Kagome.Isotropic.Chunk t n k c d
+Kagome.Isotropic.stateTree : Kagome.Local29.Tree
+Kagome.Isotropic.chunk : Kagome.Isotropic.Chunk Kagome.Isotropic.stateTree 29 0 118755 24209798462
+Kagome.Isotropic.bounded : Kagome.Isotropic.Bounded Kagome.Isotropic.stateTree
+Kagome.Isotropic.membership {xs : List Kagome.Local29.Site} {t : Kagome.Local29.Tree} {w : Kagome.Variational.Word}
+  {k : ℕ} (nd : xs.Nodup) (ok : Kagome.Isotropic.scan t xs.length k = true) (s : w ⊆ xs.toFinset) :
+  Kagome.Local29.present xs t w = true ↔ k + Finset.card w = 5
+@[reducible] def Kagome.Isotropic.SectorWord : Type :=
+{ w : Kagome.Variational.Word // w ∈ Finset.powersetCard 5 Kagome.Variational.patch29 }
+Kagome.Isotropic.sector_card : Fintype.card Kagome.Isotropic.SectorWord = 118755
+Kagome.Isotropic.rank_bijective : Function.Bijective Kagome.Isotropic.rank
+Kagome.Isotropic.numbering : Kagome.Isotropic.SectorWord ≃ Fin 118755
+Kagome.Isotropic.lexicographic {u v : Kagome.Isotropic.SectorWord}
+  (e : Kagome.Local29.earlier Kagome.Local29.positions ↑u ↑v) :
+  Kagome.Isotropic.numbering u < Kagome.Isotropic.numbering v
+Kagome.Isotropic.lookup (w : Kagome.Isotropic.SectorWord) :
+  (Kagome.Local29.entries Kagome.Isotropic.stateTree)[↑(Kagome.Isotropic.numbering w)]? =
+    some (Kagome.Variational.coeff5 Kagome.Isotropic.amplitudes ↑w)
+Kagome.Isotropic.table_length : (Kagome.Local29.entries Kagome.Isotropic.stateTree).length = 118755
+Kagome.Isotropic.residue (xs : List Kagome.Local29.Gate) (t : Kagome.Local29.Tree) :
+  ↑(Kagome.Isotropic.twin xs t % Kagome.Isotropic.radix) = Kagome.Local29.score xs t % ↑Kagome.Isotropic.radix
+Kagome.Isotropic.magnitude (xs : List Kagome.Local29.Gate) {t u : Kagome.Local29.Tree} (a : Kagome.Isotropic.Bounded t)
+  (b : Kagome.Isotropic.Bounded u) : (Kagome.Local29.contract xs t u).natAbs ≤ 2 ^ xs.length * (4096 * 4096)
+Kagome.Isotropic.lift_residue {a b : ℤ} (aSmall : a.natAbs ≤ 9007199254740992) (bSmall : b.natAbs ≤ 9007199254740992)
+  (eq : a % ↑Kagome.Isotropic.radix = b % ↑Kagome.Isotropic.radix) : a = b
+Kagome.Isotropic.signed {t : Kagome.Local29.Tree} (a : Kagome.Isotropic.Bounded t) {xs : List Kagome.Local29.Gate}
+  {m : ℕ} (raw : Kagome.Isotropic.twin xs t % Kagome.Isotropic.radix = m) (z : ℤ) (len : xs.length = 29)
+  (small : z.natAbs ≤ 9007199254740992) (target : ↑m = z % ↑Kagome.Isotropic.radix) : Kagome.Local29.score xs t = z
+def Kagome.Isotropic.amplitudes : Kagome.Variational.Coeff :=
+Kagome.Local29.read Kagome.Local29.positions Kagome.Isotropic.stateTree
+Kagome.Isotropic.norm : Kagome.Variational.intD Kagome.Isotropic.amplitudes = 24209798462
+Kagome.Isotropic.bonds : Kagome.Local29.Batch Kagome.Isotropic.stateTree Kagome.Local29.codes (-117005909084) 1037375469
+Kagome.Isotropic.sums :
+  Kagome.Variational.intD Kagome.Isotropic.amplitudes = 24209798462 ∧
+    Kagome.Variational.intT Kagome.Isotropic.amplitudes = -117005909084 ∧
+      Kagome.Variational.intP Kagome.Isotropic.amplitudes = 1037375469
+Kagome.Isotropic.certified : Kagome.Variational.Certificate 24209798462 (-117005909084) 1037375469
+Kagome.Isotropic.heisenberg_upper (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n 1) (Kagome.Variational.bulkWidth 1) ≤ 5080458695 / 24209798462 ∧
+    5080458695 / 24209798462 < 210 / 1000
+Kagome.Isotropic.below_210 (n : ℕ) :
+  Kagome.Variational.finiteWidth n 1 < 210 / 1000 ∧ Kagome.Variational.bulkWidth 1 < 210 / 1000
+Kagome.Isotropic.two_witnesses {Δ : ℝ} (range : -(1 / 2) ≤ Δ) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) ≤
+    min ((4043083226 + 1037375469 * Δ) / 24209798462) (5967139367 / 19423135533)
+Kagome.Isotropic.easy_plane {Δ : ℝ} (lo : -(1 / 2) ≤ Δ) (hi : Δ ≤ 1) (n : ℕ) :
+  max (Kagome.Variational.finiteWidth n Δ) (Kagome.Variational.bulkWidth Δ) < 210 / 1000
+Kagome.Isotropic.finite_gain (n : ℕ) {μ : ℝ} (h : 5080458695 / 24209798462 < μ) :
+  Kagome.Variational.difference n 1 μ < 0
+Kagome.Isotropic.density_gain (n : ℕ) (even : 2 ∣ Kagome.Variational.side n) (μ : ℝ) :
+  Kagome.Variational.difference n 1 μ / ↑(Kagome.Variational.volume n) ≤ (5080458695 / 24209798462 - μ) / 36

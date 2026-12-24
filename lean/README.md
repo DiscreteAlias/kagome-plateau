@@ -6,9 +6,9 @@
 
 ## New variational results
 
-[Physical reduction](VARIATIONAL.md) · [XXZ certificate](CERTIFICATE.md) · [Unconditional theorem](Kagome/Certificate/Result.lean) · [Coefficient indexing](Kagome/Certificate/Order.lean)
+[Physical reduction](VARIATIONAL.md) · [Heisenberg certificate](HEISENBERG.md) · [XXZ certificate](CERTIFICATE.md) · [Endpoint theorems](Kagome/Heisenberg/Result.lean) · [Full coefficient indexing](Kagome/Heisenberg/Index.lean)
 
-The 29-site work is separate from the bulk lower bound. For $\Delta>-1/2$, `Kagome.Local29.xxz_upper` proves that both widths are at most $5967139367/19423135533 < 0.308$ on the specified square-period family. All integer inputs for the nonadjacent witness are proved in Lean. The tighter $0.210$ bound at $\Delta=1$ remains conditional. See [the certificate guide](CERTIFICATE.md) for the precise limits and a worked bond.
+The 29-site work is separate from the bulk lower bound. For square periods $L=9,12,15,\ldots$, `Kagome.Isotropic.heisenberg_upper` proves the finite and bulk widths at $\Delta=1$ are at most $5080458695/24209798462<0.210$. The bulk width uses agreement of the energy density with the close-packed line along that sequence. Both integer certificates are proved in Lean. Their combination gives an upper bound below $0.210$ throughout $-1/2\le\Delta\le1$ and below $0.308$ for every $\Delta\ge-1/2$.
 
 ## What is proved?
 
@@ -48,8 +48,8 @@ The default axiom check uses one process and gives Lean the complete [Audit.lean
 
 1. Check the pinned Lean and Mathlib versions and build `Kagome` with warnings fatal.
 2. [Replay](Replay.lean) reads the compiled project declarations and checks them in a fresh environment containing only external imports. It rejects project axioms, incomplete proofs, partial and unsafe declarations. One shared generated helper is accepted only after its type and proof match exactly. This uses the same Lean kernel as the build.
-3. Request transitive dependencies for 1,481 named theorems and 495 supporting declarations. The allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Replay covers 4,108 declarations from 200 modules, including generated declarations.
-4. With `--records`, compare Lean output byte for byte, run nine Python control suites including an entry-by-entry comparison with the compiled integer witness and compile the quantum, exterior and plateau applications. The proof has no dependency on these Python calculations.
+3. Request transitive dependencies for 1,701 named theorems and 518 supporting declarations. The allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Replay covers 4,690 declarations from 220 modules, including generated declarations.
+4. With `--records`, compare Lean output byte for byte, run ten Python control suites including entry-by-entry comparisons with both compiled integer witnesses and compile the quantum, exterior and plateau applications. The proof has no dependency on these Python calculations.
 
 ### A short review path
 
@@ -76,6 +76,10 @@ lake env lean -DwarningAsError=true CertificateExamples.lean
 python3 certificate_check.py --compiled
 python3 width_mutations.py
 python3 certificate_mutations.py
+lake env lean -DwarningAsError=true HeisenbergExamples.lean
+python3 heisenberg_check.py --compiled
+python3 heisenberg_rebuild.py
+python3 heisenberg_mutations.py
 ```
 
 The mutation scripts alter temporary copies. Each original must elaborate and each change must fail at the intended theorem. The finite calculations test formulas and conventions on small examples outside the large-period regime. They do not test the large-period conclusion by extrapolation.
@@ -87,11 +91,11 @@ The mutation scripts alter temporary copies. Each original must elaborate and ea
 3. [Color geometry](COLOR.md) and [routing rigidity (D)](COVER.md) relate the signed deficit to failures, switches and inadmissible patches.
 4. [Quantum ambiguity (Q)](QUANTUM.md) charges the switch and ambiguity terms to physical triangle rows and a summable residual. This closes the uniform sector bound.
 5. [The plateau argument](PLATEAU.md) constructs normalized crystals, proves the field shift and sector decomposition, and controls open boundaries.
-6. The [variational reduction](VARIATIONAL.md) and [integer certificate](CERTIFICATE.md) give a separate upper bound for the square-period XXZ family.
+6. The [variational reduction](VARIATIONAL.md) and the [nonadjacent](CERTIFICATE.md) and [full-sector](HEISENBERG.md) integer certificates give upper bounds for the square-period family.
 
 ## Provenance
 
-The base release v0.9.1 integrates the 0.8.0 quantum work and the 0.9.0 plateau work. This branch leaves the original modules under `Kagome/` and the kernel replay code unchanged. The upper-bound proofs are in `Kagome/Variational/` and `Kagome/Certificate/`. The [additional quantum examples](ExteriorExamples.lean), [exterior test](exterior_check.py) and [its recorded output](records/exterior.txt) are the original 0.8.0 files under new names.
+The base release v0.9.1 integrates the 0.8.0 quantum work and the 0.9.0 plateau work. This branch leaves the original modules under `Kagome/` and the kernel replay code unchanged. The upper-bound proofs are in `Kagome/Variational/`, `Kagome/Certificate/` and `Kagome/Heisenberg/`. The [additional quantum examples](ExteriorExamples.lean), [exterior test](exterior_check.py) and [its recorded output](records/exterior.txt) are the original 0.8.0 files under new names.
 
 The two distributions differ in the internal quantum proofs. During integration we also built the 0.9.0 project with all 16 files under `Kagome/Quantum/` replaced by their 0.8.0 versions. This alternate build passed kernel replay and the plateau applications. The quantum bound, the main theorem and the Pauli formulation all reported only the three allowed axioms. The distributed records refer to the primary build. This comparison tests compatibility of implementations that share much of their reasoning.
 

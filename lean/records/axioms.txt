@@ -1974,3 +1974,246 @@
 'Kagome.Local29.lexicographic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kagome.Local29.table_length' depends on axioms: [propext]
 'Kagome.Local29.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.radix' does not depend on any axioms
+'Kagome.Isotropic.encode' does not depend on any axioms
+'Kagome.Isotropic.Kernel' does not depend on any axioms
+'Kagome.Isotropic.product' does not depend on any axioms
+'Kagome.Isotropic.matchBoth' does not depend on any axioms
+'Kagome.Isotropic.takeLeft' does not depend on any axioms
+'Kagome.Isotropic.takeRight' does not depend on any axioms
+'Kagome.Isotropic.takeBoth' does not depend on any axioms
+'Kagome.Isotropic.act' does not depend on any axioms
+'Kagome.Isotropic.cross' does not depend on any axioms
+'Kagome.Isotropic.twinFree' does not depend on any axioms
+'Kagome.Isotropic.twinBoth' does not depend on any axioms
+'Kagome.Isotropic.twin' does not depend on any axioms
+'Kagome.Isotropic.stateTree' does not depend on any axioms
+'Kagome.Isotropic.scan' does not depend on any axioms
+'Kagome.Isotropic.square' does not depend on any axioms
+'Kagome.Isotropic.splitNode' does not depend on any axioms
+'Kagome.Isotropic.Chunk' does not depend on any axioms
+'Kagome.Isotropic.join' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.scan_weight' depends on axioms: [propext]
+'Kagome.Isotropic.chunk0000000000000' does not depend on any axioms
+'Kagome.Isotropic.chunk0000000000001' does not depend on any axioms
+'Kagome.Isotropic.chunk000000000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000000000001' does not depend on any axioms
+'Kagome.Isotropic.chunk00000000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00000000001' does not depend on any axioms
+'Kagome.Isotropic.chunk0000000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0000000001' does not depend on any axioms
+'Kagome.Isotropic.chunk000000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000000001' does not depend on any axioms
+'Kagome.Isotropic.chunk00000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000000010' does not depend on any axioms
+'Kagome.Isotropic.chunk000000011' does not depend on any axioms
+'Kagome.Isotropic.chunk00000001' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000000100' does not depend on any axioms
+'Kagome.Isotropic.chunk000000101' does not depend on any axioms
+'Kagome.Isotropic.chunk00000010' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00000011' does not depend on any axioms
+'Kagome.Isotropic.chunk0000001' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000001000' does not depend on any axioms
+'Kagome.Isotropic.chunk000001001' does not depend on any axioms
+'Kagome.Isotropic.chunk00000100' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00000101' does not depend on any axioms
+'Kagome.Isotropic.chunk0000010' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0000011' does not depend on any axioms
+'Kagome.Isotropic.chunk000001' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000010000' does not depend on any axioms
+'Kagome.Isotropic.chunk000010001' does not depend on any axioms
+'Kagome.Isotropic.chunk00001000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00001001' does not depend on any axioms
+'Kagome.Isotropic.chunk0000100' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0000101' does not depend on any axioms
+'Kagome.Isotropic.chunk000010' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000011' does not depend on any axioms
+'Kagome.Isotropic.chunk00001' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000100000' does not depend on any axioms
+'Kagome.Isotropic.chunk000100001' does not depend on any axioms
+'Kagome.Isotropic.chunk00010000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00010001' does not depend on any axioms
+'Kagome.Isotropic.chunk0001000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0001001' does not depend on any axioms
+'Kagome.Isotropic.chunk000100' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000101' does not depend on any axioms
+'Kagome.Isotropic.chunk00010' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00011' does not depend on any axioms
+'Kagome.Isotropic.chunk0001' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk001000000' does not depend on any axioms
+'Kagome.Isotropic.chunk001000001' does not depend on any axioms
+'Kagome.Isotropic.chunk00100000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00100001' does not depend on any axioms
+'Kagome.Isotropic.chunk0010000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0010001' does not depend on any axioms
+'Kagome.Isotropic.chunk001000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk001001' does not depend on any axioms
+'Kagome.Isotropic.chunk00100' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00101' does not depend on any axioms
+'Kagome.Isotropic.chunk0010' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0011' does not depend on any axioms
+'Kagome.Isotropic.chunk001' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk00' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk010000000' does not depend on any axioms
+'Kagome.Isotropic.chunk010000001' does not depend on any axioms
+'Kagome.Isotropic.chunk01000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk01000001' does not depend on any axioms
+'Kagome.Isotropic.chunk0100000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0100001' does not depend on any axioms
+'Kagome.Isotropic.chunk010000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk010001' does not depend on any axioms
+'Kagome.Isotropic.chunk01000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk01001' does not depend on any axioms
+'Kagome.Isotropic.chunk0100' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0101' does not depend on any axioms
+'Kagome.Isotropic.chunk010' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk011' does not depend on any axioms
+'Kagome.Isotropic.chunk01' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk0' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk100000000' does not depend on any axioms
+'Kagome.Isotropic.chunk100000001' does not depend on any axioms
+'Kagome.Isotropic.chunk10000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk10000001' does not depend on any axioms
+'Kagome.Isotropic.chunk1000000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk1000001' does not depend on any axioms
+'Kagome.Isotropic.chunk100000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk100001' does not depend on any axioms
+'Kagome.Isotropic.chunk10000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk10001' does not depend on any axioms
+'Kagome.Isotropic.chunk1000' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk1001' does not depend on any axioms
+'Kagome.Isotropic.chunk100' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk101' does not depend on any axioms
+'Kagome.Isotropic.chunk10' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk11' does not depend on any axioms
+'Kagome.Isotropic.chunk1' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.chunk' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.encode_eq' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.cross_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.twin_eq' does not depend on any axioms
+'Kagome.Isotropic.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.Bounded' does not depend on any axioms
+'Kagome.Isotropic.scan_bound' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.terminal_bound' does not depend on any axioms
+'Kagome.Isotropic.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.lift_residue' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.bounded' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.amplitudes' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.SectorWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.present_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.subset_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.sector_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.rank_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.lexicographic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.table_length' depends on axioms: [propext, Quot.sound]
+'Kagome.Isotropic.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.hop_1_0' does not depend on any axioms
+'Kagome.Isotropic.pair_1_0' does not depend on any axioms
+'Kagome.Isotropic.hop_1_2' does not depend on any axioms
+'Kagome.Isotropic.pair_1_2' does not depend on any axioms
+'Kagome.Isotropic.hop_3_2' does not depend on any axioms
+'Kagome.Isotropic.pair_3_2' does not depend on any axioms
+'Kagome.Isotropic.hop_3_4' does not depend on any axioms
+'Kagome.Isotropic.pair_3_4' does not depend on any axioms
+'Kagome.Isotropic.hop_5_0' does not depend on any axioms
+'Kagome.Isotropic.pair_5_0' does not depend on any axioms
+'Kagome.Isotropic.hop_5_4' does not depend on any axioms
+'Kagome.Isotropic.pair_5_4' does not depend on any axioms
+'Kagome.Isotropic.hop_7_6' does not depend on any axioms
+'Kagome.Isotropic.pair_7_6' does not depend on any axioms
+'Kagome.Isotropic.hop_7_8' does not depend on any axioms
+'Kagome.Isotropic.pair_7_8' does not depend on any axioms
+'Kagome.Isotropic.hop_9_8' does not depend on any axioms
+'Kagome.Isotropic.pair_9_8' does not depend on any axioms
+'Kagome.Isotropic.hop_9_10' does not depend on any axioms
+'Kagome.Isotropic.pair_9_10' does not depend on any axioms
+'Kagome.Isotropic.hop_11_6' does not depend on any axioms
+'Kagome.Isotropic.pair_11_6' does not depend on any axioms
+'Kagome.Isotropic.hop_11_10' does not depend on any axioms
+'Kagome.Isotropic.pair_11_10' does not depend on any axioms
+'Kagome.Isotropic.hop_13_12' does not depend on any axioms
+'Kagome.Isotropic.pair_13_12' does not depend on any axioms
+'Kagome.Isotropic.hop_13_14' does not depend on any axioms
+'Kagome.Isotropic.pair_13_14' does not depend on any axioms
+'Kagome.Isotropic.hop_15_14' does not depend on any axioms
+'Kagome.Isotropic.pair_15_14' does not depend on any axioms
+'Kagome.Isotropic.hop_15_16' does not depend on any axioms
+'Kagome.Isotropic.pair_15_16' does not depend on any axioms
+'Kagome.Isotropic.hop_17_12' does not depend on any axioms
+'Kagome.Isotropic.pair_17_12' does not depend on any axioms
+'Kagome.Isotropic.hop_17_16' does not depend on any axioms
+'Kagome.Isotropic.pair_17_16' does not depend on any axioms
+'Kagome.Isotropic.hop_19_18' does not depend on any axioms
+'Kagome.Isotropic.pair_19_18' does not depend on any axioms
+'Kagome.Isotropic.hop_19_20' does not depend on any axioms
+'Kagome.Isotropic.pair_19_20' does not depend on any axioms
+'Kagome.Isotropic.hop_21_20' does not depend on any axioms
+'Kagome.Isotropic.pair_21_20' does not depend on any axioms
+'Kagome.Isotropic.hop_21_22' does not depend on any axioms
+'Kagome.Isotropic.pair_21_22' does not depend on any axioms
+'Kagome.Isotropic.hop_23_18' does not depend on any axioms
+'Kagome.Isotropic.pair_23_18' does not depend on any axioms
+'Kagome.Isotropic.hop_23_22' does not depend on any axioms
+'Kagome.Isotropic.pair_23_22' does not depend on any axioms
+'Kagome.Isotropic.hop_0_24' does not depend on any axioms
+'Kagome.Isotropic.pair_0_24' does not depend on any axioms
+'Kagome.Isotropic.hop_24_1' does not depend on any axioms
+'Kagome.Isotropic.pair_24_1' does not depend on any axioms
+'Kagome.Isotropic.hop_24_9' does not depend on any axioms
+'Kagome.Isotropic.pair_24_9' does not depend on any axioms
+'Kagome.Isotropic.hop_10_24' does not depend on any axioms
+'Kagome.Isotropic.pair_10_24' does not depend on any axioms
+'Kagome.Isotropic.hop_25_1' does not depend on any axioms
+'Kagome.Isotropic.pair_25_1' does not depend on any axioms
+'Kagome.Isotropic.hop_2_25' does not depend on any axioms
+'Kagome.Isotropic.pair_2_25' does not depend on any axioms
+'Kagome.Isotropic.hop_16_25' does not depend on any axioms
+'Kagome.Isotropic.pair_16_25' does not depend on any axioms
+'Kagome.Isotropic.hop_25_17' does not depend on any axioms
+'Kagome.Isotropic.pair_25_17' does not depend on any axioms
+'Kagome.Isotropic.hop_26_7' does not depend on any axioms
+'Kagome.Isotropic.pair_26_7' does not depend on any axioms
+'Kagome.Isotropic.hop_8_26' does not depend on any axioms
+'Kagome.Isotropic.pair_8_26' does not depend on any axioms
+'Kagome.Isotropic.hop_22_26' does not depend on any axioms
+'Kagome.Isotropic.pair_22_26' does not depend on any axioms
+'Kagome.Isotropic.hop_26_23' does not depend on any axioms
+'Kagome.Isotropic.pair_26_23' does not depend on any axioms
+'Kagome.Isotropic.hop_8_27' does not depend on any axioms
+'Kagome.Isotropic.pair_8_27' does not depend on any axioms
+'Kagome.Isotropic.hop_27_9' does not depend on any axioms
+'Kagome.Isotropic.pair_27_9' does not depend on any axioms
+'Kagome.Isotropic.hop_12_27' does not depend on any axioms
+'Kagome.Isotropic.pair_12_27' does not depend on any axioms
+'Kagome.Isotropic.hop_27_17' does not depend on any axioms
+'Kagome.Isotropic.pair_27_17' does not depend on any axioms
+'Kagome.Isotropic.hop_12_28' does not depend on any axioms
+'Kagome.Isotropic.pair_12_28' does not depend on any axioms
+'Kagome.Isotropic.hop_28_13' does not depend on any axioms
+'Kagome.Isotropic.pair_28_13' does not depend on any axioms
+'Kagome.Isotropic.hop_28_21' does not depend on any axioms
+'Kagome.Isotropic.pair_28_21' does not depend on any axioms
+'Kagome.Isotropic.hop_22_28' does not depend on any axioms
+'Kagome.Isotropic.pair_22_28' does not depend on any axioms
+'Kagome.Isotropic.bonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.heisenberg_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.below_210' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.two_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.easy_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.finite_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Isotropic.density_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

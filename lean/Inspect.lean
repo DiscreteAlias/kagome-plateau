@@ -1535,3 +1535,35 @@ set_option pp.funBinderTypes true
 #check Kagome.Local29.certified
 #check Kagome.Local29.xxz_upper
 #check Kagome.Local29.xxz_closed
+
+-- All five-subsets, exact lifting and both 29-site upper bounds
+#print Kagome.Isotropic.radix
+#print Kagome.Isotropic.encode
+#print Kagome.Isotropic.scan
+#print Kagome.Isotropic.Chunk
+#check Kagome.Isotropic.stateTree
+#check Kagome.Isotropic.chunk
+#check Kagome.Isotropic.bounded
+#check Kagome.Isotropic.membership
+#print Kagome.Isotropic.SectorWord
+#check Kagome.Isotropic.sector_card
+#check Kagome.Isotropic.rank_bijective
+#check Kagome.Isotropic.numbering
+#check Kagome.Isotropic.lexicographic
+#check Kagome.Isotropic.lookup
+#check Kagome.Isotropic.table_length
+#check Kagome.Isotropic.residue
+#check Kagome.Isotropic.magnitude
+#check Kagome.Isotropic.lift_residue
+#check Kagome.Isotropic.signed
+#print Kagome.Isotropic.amplitudes
+#check Kagome.Isotropic.norm
+#check Kagome.Isotropic.bonds
+#check Kagome.Isotropic.sums
+#check Kagome.Isotropic.certified
+#check Kagome.Isotropic.heisenberg_upper
+#check Kagome.Isotropic.below_210
+#check Kagome.Isotropic.two_witnesses
+#check Kagome.Isotropic.easy_plane
+#check Kagome.Isotropic.finite_gain
+#check Kagome.Isotropic.density_gain

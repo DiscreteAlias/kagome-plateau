@@ -54,8 +54,8 @@ def original():
     return list(zip(words, vector, strict=True)), edges
 
 
-def source_rows():
-    text = (SRC / "Vector.lean").read_text(encoding="utf-8")
+def source_rows(directory=SRC):
+    text = (directory / "Vector.lean").read_text(encoding="utf-8")
     tokens = iter(text.split('let s := "', 1)[1].split('"', 1)[0].split())
     rows = []
 
@@ -77,9 +77,9 @@ def source_rows():
     return rows
 
 
-def compiled_rows():
+def compiled_rows(*options):
     result = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "--run",
-                             "DumpWitness.lean"], cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                             "DumpWitness.lean", *options], cwd=ROOT, text=True, stdout=subprocess.PIPE,
                             check=True)
     return [tuple(map(int, line.split())) for line in result.stdout.splitlines()]
 

@@ -6,10 +6,14 @@ external provenance check. It contributes no premise to the proof. -/
 set_option autoImplicit false
 open Lean
 
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let (data, _) ← readModuleData (← findOLean `Kagome.Certificate.Vector)
-  let some info := data.constants.find? (·.name == `Kagome.Local29.witness)
+  let (source, target) ← match args with
+    | [] => pure (`Kagome.Certificate.Vector, `Kagome.Local29.witness)
+    | ["--heisenberg"] => pure (`Kagome.Heisenberg.Vector, `Kagome.Isotropic.stateTree)
+    | _ => throw <| IO.userError "usage: DumpWitness.lean [--heisenberg]"
+  let (data, _) ← readModuleData (← findOLean source)
+  let some info := data.constants.find? (·.name == target)
     | throw <| IO.userError "missing witness"
   let some root := info.value? | throw <| IO.userError "missing constructor data"
   let mut stack : List (Expr × Nat × Nat) := [(root,0,0)]

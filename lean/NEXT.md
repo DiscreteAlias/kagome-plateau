@@ -11,9 +11,13 @@ The most useful checks involve the meaning of the hypotheses and observables. A 
 3. Check the quantifiers of [the thermodynamic statement](Kagome/Plateau/Limit.lean). Verify the induced free boundary, the inactive coordinates and the normalization by $3xy/2$. The limit requires both sides to diverge.
 4. Compare the geometry and constants in [the bulk guide](https://github.com/DiscreteAlias/kagome-plateau/blob/f704d4e65b9dfcbbed92cc1976deb43da0c0ddc2/paper/kagome-bulk-guide.pdf) with the Lean proof. The exterior accounting and the padding argument are alternate derivations. A discrepancy with an intermediate line of the guide requires tracing the actual dependency in Lean.
 
-## Next step for the 29-site upper bound
+## Interpretation checks for both 29-site witnesses
 
-The [nonadjacent certificate](CERTIFICATE.md) is complete. Next, discharge `heisenberg_if` in [Result](Kagome/Variational/Result.lean) using the [118,755-entry Heisenberg vector](width29/heisenberg.i16.gz). Its table contains every five-subset. The general contraction theorem, site ordering, exterior proof and bond schedule apply unchanged. The pair sum is positive for this vector, so all three sums must be recomputed. Split the large tree into smaller prefix subtrees if needed to limit memory, keeping the prefix cross terms in the hopping calculation.
+Both the [nonadjacent](CERTIFICATE.md) and [full-sector](HEISENBERG.md) integer premises have now been discharged. The main interpretation questions concern how the isolated trial is used.
+
+1. Inspect [the physical bond list](Kagome/Certificate/Sites.lean) and [operator identity](Kagome/Variational/XXZ.lean) at the saturation field. Check the factor of two in the hopping term and how shared exterior spins enter.
+2. Check [the packing proof](Kagome/Variational/Packing.lean) and [tiling](Kagome/Variational/Tile.lean). On even sides verify that four ordinary magnons become five flips per block and that one can use $N/36$ such blocks.
+3. Compare the target physical claim with [the width definitions](Kagome/Variational/Width.lean). The bulk result excludes convergence to zero along the given sequence by a strict energy-density gain on a subsequence. Extending the statement to a different definition or family of shapes requires justification.
 
 ## Separate question about the ground space
 

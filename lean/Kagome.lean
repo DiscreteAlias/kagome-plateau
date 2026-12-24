@@ -15,5 +15,6 @@ import Kagome.Cover.Counting
 import Kagome.Plateau.Pauli
 import Kagome.Variational.Result
 import Kagome.Certificate.Order
+import Kagome.Heisenberg.Result
 
-/-! Physical counting (D), routing rigidity, three-color geometry, signed deficits, patch projections, failure bounds, cut-product bases, the bulk 7/9 plateau and the 29-site XXZ width bound. -/
+/-! Physical counting (D), routing rigidity, three-color geometry, signed deficits, patch projections, failure bounds, cut-product bases, the bulk 7/9 plateau and the 29-site Heisenberg and XXZ width bounds. -/

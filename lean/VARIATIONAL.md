@@ -1,12 +1,12 @@
 # The 29-site upper bound in Lean
 
-**Status.** The [nonadjacent witness](CERTIFICATE.md) now gives a Lean proof of the XXZ upper bound below $0.308$ without a numerical premise. The sharper Heisenberg estimate below $0.210$ still has one explicit `Certificate` hypothesis. External programs check the provenance of the compiled data and reproduce both sets of integer sums.
+**Status.** Lean proves both upper bounds without numerical assumptions. The [full five-flip witness](HEISENBERG.md) gives the Heisenberg bound below $0.210$. The [nonadjacent witness](CERTIFICATE.md) gives the XXZ bound below $0.308$. External programs check the provenance of both compiled vectors and reproduce both sets of integer sums.
 
 The starting point is the [four-page note and original vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1). The 29-site trial was motivated by [Kou Misaki’s suggestion in Section 9](https://hexagonmath.org/pdf/2612.06198v1#page=33). The [bulk existence proof](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/v0.9.1) is unchanged. This branch uses the same Lean 4.24.0 toolchain and Mathlib revision. Development used AI assistance.
 
 ## Fast review
 
-Start with [the certified XXZ theorem](Kagome/Certificate/Result.lean). The [general reduction](Kagome/Variational/Result.lean) accepts a certificate for either vector. [Integer.lean](Kagome/Variational/Integer.lean) defines the three sums. Read [Width.lean](Kagome/Variational/Width.lean) to check the ground energy, reference line, supremum, and sequence of sizes.
+Start with [the Heisenberg and combined bounds](Kagome/Heisenberg/Result.lean) and [the nonadjacent XXZ theorem](Kagome/Certificate/Result.lean). The [general reduction](Kagome/Variational/Result.lean) accepts a certificate for either vector. [Integer.lean](Kagome/Variational/Integer.lean) defines the three sums. Read [Width.lean](Kagome/Variational/Width.lean) to check the ground energy, reference line, supremum, and sequence of sizes.
 
 Run these commands in `lean/`. The standalone integer calculation uses Python 3.10+ and the standard library.
 
@@ -95,9 +95,11 @@ The reduction needs one integer coefficient function with all three indicated su
 
 | Original witness | $D$ | $T$ | $P$ | Conclusion and Lean status |
 |---|---:|---:|---:|---|
-| Heisenberg (conditional) | 24,209,798,462 | −117,005,909,084 | 1,037,375,469 | $\max(w_L(1),w(1))\le5080458695/24209798462<0.210$ |
-| No adjacent pair (proved) | 19,423,135,533 | −91,148,538,298 | 0 | $\max(w_L(\Delta),w(\Delta))\le5967139367/19423135533<0.308$ for $\Delta>-1/2$ |
+| Heisenberg (proved) | 24,209,798,462 | −117,005,909,084 | 1,037,375,469 | $\max(w_L(1),w(1))\le5080458695/24209798462<0.210$ |
+| No adjacent pair (proved) | 19,423,135,533 | −91,148,538,298 | 0 | $\max(w_L(\Delta),w(\Delta))\le5967139367/19423135533<0.308$ for $\Delta\ge-1/2$ |
 
 [width_check.py](width_check.py) verifies the two compressed input digests and evaluates these sums directly. Files under [width29](width29/) are byte copies of the two `original/` files in `width-29-v1`. The order consists of the centers $0,a,b,a+b$, each with the six entries in `ring` order, then the five entries in `bridges` order. Signed little-endian 16-bit amplitudes follow lexicographic five-subsets. The second file omits adjacent pairs, whose coefficients are zero.
+
+For the full vector, [Index](Kagome/Heisenberg/Index.lean) proves the indexing of all 118,755 five-subsets and [Assembly](Kagome/Heisenberg/Assembly.lean) supplies the signed sums. The [guide](HEISENBERG.md) explains the exact residue calculation, the positive pair term and the combined estimate for XXZ.
 
 For the nonadjacent vector, [Order](Kagome/Certificate/Order.lean) proves the indexing bijection and [Result](Kagome/Certificate/Result.lean) supplies the certificate. The [walkthrough](CERTIFICATE.md) explains the high-first traversal, the four-spectator identity and the relation to the distributed bytes. The sharper alternative vectors in the note are outside this package.

@@ -65,7 +65,12 @@ KEY = {"Kagome.Guide.uniformFromModel", "Kagome.Guide.oneExtraFromModel",
        "Kagome.Variational.heisenberg_if", "Kagome.Variational.xxz_if",
        "Kagome.Local29.witness", "Kagome.Local29.numbering", "Kagome.Local29.lookup",
        "Kagome.Local29.rank_bijective", "Kagome.Local29.sums", "Kagome.Local29.certified",
-       "Kagome.Local29.xxz_upper", "Kagome.Local29.xxz_closed"}
+       "Kagome.Local29.xxz_upper", "Kagome.Local29.xxz_closed",
+       "Kagome.Isotropic.stateTree", "Kagome.Isotropic.chunk", "Kagome.Isotropic.signed",
+       "Kagome.Isotropic.numbering", "Kagome.Isotropic.rank_bijective", "Kagome.Isotropic.lookup",
+       "Kagome.Isotropic.sums", "Kagome.Isotropic.certified", "Kagome.Isotropic.heisenberg_upper",
+       "Kagome.Isotropic.below_210", "Kagome.Isotropic.two_witnesses",
+       "Kagome.Isotropic.finite_gain", "Kagome.Isotropic.density_gain"}
 
 
 def require(ok, msg):
@@ -75,9 +80,10 @@ def require(ok, msg):
 
 def run(*cmd, capture=False):
     print("+", " ".join(cmd), flush=True)
-    if capture and Path(cmd[-1]).name.startswith("Audit") and cmd[-1].endswith(".lean"):
-        # Printing transitive dependencies can take several minutes. Keep the
-        # progress messages separate from the byte-for-byte Lean record.
+    if "Replay.lean" in cmd or (capture and Path(cmd[-1]).name.startswith("Audit")
+                                and cmd[-1].endswith(".lean")):
+        # Keep progress messages outside the byte-for-byte Lean records.
+        label = "Kernel replay" if "Replay.lean" in cmd else Path(cmd[-1]).name
         start = time.monotonic()
         with subprocess.Popen(cmd, cwd=ROOT, text=True, encoding="utf-8",
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:
@@ -87,7 +93,9 @@ def run(*cmd, capture=False):
                     break
                 except subprocess.TimeoutExpired:
                     elapsed = round(time.monotonic()-start)
-                    print(f"  {Path(cmd[-1]).name} still running ({elapsed} s).", flush=True)
+                    print(f"  {label} still running ({elapsed} s).", flush=True)
+        if not capture:
+            print(output, end="", flush=True)
         result = subprocess.CompletedProcess(cmd, proc.returncode, output)
     else:
         result = subprocess.run(cmd, cwd=ROOT, text=True, encoding="utf-8",
@@ -244,9 +252,16 @@ def main():
         if args.verbose:
             print(table, end="")
         print("PASS  Compiled Lean witness and ordered signed coefficients match the original.")
+        trial = run(sys.executable, "heisenberg_check.py", "--compiled", capture=True)
+        require(trial == (ROOT / "records/heisenberg.txt").read_text(encoding="utf-8"),
+                "Heisenberg comparison differs from records/heisenberg.txt")
+        if args.verbose:
+            print(trial, end="")
+        print("PASS  All 118,755 Heisenberg entries and 89 integer rows independently matched.")
     print("Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.")
     print("       Open rectangles as both sides grow. No exact ground-space count claimed.")
-    print("       XXZ width below 0.308 for Delta > -1/2. The tighter 0.210 bound at Delta = 1 remains conditional.")
+    print("       Square-period widths on L = 9, 12, ... and bulk along that sequence.")
+    print("       XXZ below 0.308 for Delta >= -1/2 and below 0.210 for -1/2 <= Delta <= 1.")
 
 
 if __name__ == "__main__":

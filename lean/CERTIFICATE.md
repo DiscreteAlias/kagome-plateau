@@ -17,7 +17,7 @@ $$
 
 The [width definitions](Kagome/Variational/Width.lean) compare the minimum over the full spin space with the close-packed energy line. The finite width is the supremum of nonnegative offsets giving equality on that torus. The bulk width uses offsets at which the difference **per spin** tends to zero along the entire sequence of square periods $L=9,12,15,\ldots$. At every larger offset the trial beats the line in finite volume. On even sides the difference per spin is at most $(5\,967\,139\,367/19\,423\,135\,533-\mu)/36$. One infinite subsequence suffices to rule out convergence to zero. [Lean examples](CertificateExamples.lean) check both comparisons directly.
 
-`xxz_closed` also gives the rational upper inequality at $\Delta=-1/2$. Equality at $\mu=0$ suffices for the supremum argument. There is no claim here that the plateau has positive width at that endpoint or throughout the XXZ family. The separate [Heisenberg bulk lower bound](PLATEAU.md) uses different size hypotheses. At $\Delta=1$ the present estimate still applies. Proving the tighter $0.210$ estimate requires the other vector.
+`xxz_closed` also gives the rational upper inequality at $\Delta=-1/2$. Equality at $\mu=0$ suffices for the supremum argument. There is no claim here that the plateau has positive width at that endpoint or throughout the XXZ family. The separate [Heisenberg bulk lower bound](PLATEAU.md) uses different size hypotheses. At $\Delta=1$ the present estimate still applies. The [full five-flip vector](HEISENBERG.md) proves the tighter $0.210$ estimate.
 
 ## What the kernel checks
 

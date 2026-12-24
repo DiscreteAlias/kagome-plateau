@@ -1,3 +1,79 @@
+Selected output for the 118,755-entry Heisenberg certificate
+
+This verification used the pinned dependencies and an existing build cache.
+Replay checks the compiled project declarations in a fresh environment
+using Lean's kernel and the external imports.
+
+Command in lean/
+python3 verify.py --records --jobs 4
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2577 jobs).
+PASS  Shared helper Pi.uniqueOfIsEmpty.congr_simp has the same type and proof.
+PASS  Kernel replay of 4690 declarations from 220 project modules.
+PASS  1701 theorems and 518 supporting definitions audited.
+PASS  Only allowed axioms found (Classical.choice, Quot.sound, propext).
+PASS  Axiom and statement records match Lean output.
+PASS  Exact Pauli and support checks match records/spin.txt.
+PASS  Exact projection and overlap checks match records/projection.txt.
+PASS  Three-color and signed deficit checks match records/color.txt.
+PASS  Routing, hole coverage and shell checks match records/cover.txt.
+PASS  Quantum checks match records/quantum.txt.
+PASS  Quantum applications elaborated.
+PASS  Exterior checks match records/exterior.txt.
+PASS  Exterior applications elaborated.
+PASS  Plateau checks match records/plateau.txt.
+PASS  Plateau applications elaborated.
+PASS  External 29-site calculations match records/width.txt.
+PASS  Compiled Lean witness and ordered signed coefficients match the original.
+PASS  All 118,755 Heisenberg entries and 89 integer rows independently matched.
+Scope  Physical 7/9 plateau for compatible tori with systole >= 100 * 2^100.
+       Open rectangles as both sides grow. No exact ground-space count claimed.
+       Square-period widths on L = 9, 12, ... and bulk along that sequence.
+       XXZ below 0.308 for Delta >= -1/2 and below 0.210 for -1/2 <= Delta <= 1.
+
+Additional checks in lean/
+lake env lean -DwarningAsError=true CertificateExamples.lean
+lake env lean -DwarningAsError=true HeisenbergExamples.lean
+Both completed without diagnostics.
+
+python3 heisenberg_check.py --compiled
+PASS  All 118,755 five-subsets and signed amplitudes, including 14,296 zeros.
+PASS  Compiled stateTree matches every entry of heisenberg.i16.gz.
+PASS  All 44 swaps and 44 pair rows match the signed and residue targets.
+PASS  D=24209798462, T=-117005909084, P=1037375469.
+PASS  Direct sum of all 24 triangle forms gives twice the energy numerator 10160917390.
+PASS  5080458695/24209798462 < 210/1000. Cross-product margin 3598982020.
+
+python3 heisenberg_rebuild.py
+Chart: 29 active sites, 24 triangles, 44 internal and 28 outward bonds, 14 neighbours.
+PASS  Rebuilt all 118,755 leaves, 99 prefix proofs and 88 bond proofs in 13 files.
+
+python3 heisenberg_mutations.py
+PASS  chunk11 rejected a modified table (change the first nonzero amplitude).
+PASS  chunk11 rejected a modified table (remove an allowed adjacent configuration).
+PASS  lift_residue rejected a changed proof (allow a full modulus of ambiguity).
+PASS  bonds rejected a changed proof (misread a negative hopping residue).
+PASS  sums rejected a changed proof (ignore the pair contribution).
+PASS  heisenberg_upper rejected a changed proof (claim less than 0.2098).
+PASS  two_witnesses rejected a changed proof (drop anisotropy dependence).
+
+The prior width, certificate, quantum and plateau mutation scripts were
+also rerun. Their 19 rejections matched the earlier records. Five further
+controls from color_mutations.py and cover_mutations.py follow.
+
+PASS  Quotient original checked, deliberate change rejected (omega could not prove).
+PASS  Faces original checked, deliberate change rejected (unsolved goals).
+PASS  Loads original checked, deliberate change rejected (unsolved goals).
+PASS  Bill original checked, deliberate change rejected (unsolved goals).
+PASS  Counting original checked, deliberate change rejected (linarith failed).
+
+The 15 manuscript calculation groups passed from the repository root
+using python3 reproduce.py --working-copy. The release manifests are
+generated and verified separately during packaging.
+
+Historical output follows. Scope and counts below refer to earlier revisions.
+
 Selected output for the nonadjacent XXZ certificate
 
 The build used the pinned dependencies and a populated cache.

@@ -19,9 +19,11 @@
 
 ## The 29-site upper bound
 
-[Review the variational proof](lean/VARIATIONAL.md) · [Check the integer certificate](lean/CERTIFICATE.md) · [Read the endpoint theorems](lean/Kagome/Certificate/Result.lean) · [Original note and vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1)
+[Physical reduction](lean/VARIATIONAL.md) · [Heisenberg certificate](lean/HEISENBERG.md) · [XXZ certificate](lean/CERTIFICATE.md) · [Theorems](lean/Kagome/Heisenberg/Result.lean) · [Original note and vectors](https://github.com/DiscreteAlias/kagome-plateau/releases/tag/width-29-v1)
 
-**Lean proves the XXZ width is at most $5967139367/19423135533 < 0.308$** in units of the transverse exchange, for $\Delta>-1/2$. This applies to each square torus of period $9,12,15,\ldots$ and to bulk energy-density agreement along that sequence. The proof verifies the [indexing](lean/Kagome/Certificate/Order.lean) and all three integer sums of the original 32,425-entry nonadjacent witness. The stronger $0.210$ bound at $\Delta=1$ still has an explicit certificate hypothesis in Lean. The bulk lower bound above uses neither vector.
+**Lean proves the Heisenberg width is at most $5080458695/24209798462 < 0.210$** in units of the exchange. This applies to each square torus of period $9,12,15,\ldots$ and to bulk energy-density agreement along that sequence. The proof checks the indexing and all three sums for the 118,755-entry vector. The two upper bounds have no outstanding numerical assumptions.
+
+For XXZ with transverse exchange one, the same vector gives a bound below $0.210$ throughout $-1/2\le\Delta\le1$. The 32,425-entry nonadjacent vector gives a bound below $0.308$ for all $\Delta\ge-1/2$. These are upper bounds. The bulk lower bound above uses neither vector.
 
 ## Verify the formal proof
 
@@ -33,7 +35,7 @@ sha256sum -c SHA256SUMS
 python3 verify.py --fetch --records --jobs 4
 ```
 
-The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 4,108 declarations across 200 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
+The [verifier](lean/verify.py) builds the pinned Lean 4.24.0 project, replays 4,690 declarations across 220 modules in a fresh kernel environment, audits dependencies and compares the recorded results. Use `--jobs 1` for lower memory use. [Setup and tests](lean/README.md) · [Printed statements](lean/records/statements.txt) · [Axiom report](lean/records/axioms.txt)
 
 ## The single extra flip
 
